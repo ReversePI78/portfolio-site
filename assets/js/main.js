@@ -6,7 +6,7 @@
  */
 
 const header = document.querySelector('#header');
-const menuButton = header.querySelector('.header-toggle');
+const menuButton = document.querySelector('.header-toggle');
 const menuIcon = menuButton.querySelector('i');
 const sidebarLinks = header.querySelectorAll('a[href^="#"]');
 const navItems = Array.from(document.querySelectorAll('#navmenu a'), link => ({
@@ -43,7 +43,7 @@ document.addEventListener('keydown', event => {
   }
 });
 
-window.matchMedia('(min-width: 1200px)').addEventListener('change', () => setMenuOpen(false));
+window.matchMedia('(min-width: 992px)').addEventListener('change', () => setMenuOpen(false));
 
 function updateNavigation() {
   const atBottom = window.scrollY > 0 &&
