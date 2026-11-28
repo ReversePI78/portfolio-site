@@ -134,14 +134,17 @@ a { color: inherit; text-decoration: none; }
 .project-media { display: grid; place-content: center; justify-items: center; gap: 6px; background: #242937; color: var(--muted); }
 .project-media i { font-size: 28px; }
 .project-card { height: 100%; overflow: hidden; border: 1px solid #454b5a; border-radius: 10px; background: var(--alt); }
-.project-media { aspect-ratio: 16/9; border-bottom: 1px solid #454b5a; text-align: center; }
-.project-media:has(img) { display: block; }
-.project-media img { width: 100%; height: 100%; object-fit: cover; }
+.project-media { aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid #454b5a; text-align: center; }
+.project-media:has(img, canvas) { display: block; }
+.project-media :is(img, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; }
 .project-body { padding: 24px; }
 .project-body h3 { margin-bottom: 12px; color: var(--yellow); font-size: 22px; }
 .project-body dl { margin-bottom: 0; font-size: 15px; }
 .project-body dd { color: #bac3d1; }
 .project-body dd:last-child { margin-bottom: 0; }
+.project-body a { color: #a2d0f0; text-decoration: underline; }
+.project-body a:hover { color: var(--yellow); }
+.project-details { display: inline-block; margin-top: 14px; font-weight: 700; }
 .contact-panel { display: flex; gap: 16px; height: 100%; padding: 30px; border-radius: 10px; background: var(--alt); box-shadow: 0 0 24px #0002; }
 .contact-panel > i { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #7133a3; font-size: 20px; }
 .contact-panel h3 { margin: 0 0 5px; color: var(--teal); font-size: 22px; }
