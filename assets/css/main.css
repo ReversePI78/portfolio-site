@@ -128,7 +128,7 @@ a { color: inherit; text-decoration: none; }
 }
 .story-portrait { display: block; width: min(100%, 250px); height: auto; margin-inline: auto; border: 1px solid #53657b; border-radius: 10px; }
 @media (min-width: 768px) {
-  .story-layout { grid-template-columns: minmax(0, 1fr) min(34%, 250px); }
+  .story-layout { grid-template-columns: minmax(0, 1fr) min(34%, 250px); align-items: center; }
   .story-portrait { width: 100%; margin-inline: 0; }
 }
 .project-media { display: grid; place-content: center; justify-items: center; gap: 6px; background: #242937; color: var(--muted); }
