@@ -44,7 +44,7 @@
           <li><a href="#story" lang="en"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Story</a></li>
           <li><a href="#skills" lang="en"><i class="bi bi-code-slash" aria-hidden="true"></i>Skills</a></li>
           <li><a href="#about" lang="en"><i class="bi bi-person-badge" aria-hidden="true"></i>About</a></li>
-          <li><a href="#portfolio" lang="en"><i class="bi bi-grid" aria-hidden="true"></i>Portfolio</a></li>
+          <li><a href="#portfolio"><i class="bi bi-grid" aria-hidden="true"></i>포트폴리오</a></li>
           <li><a href="#contact"><i class="bi bi-envelope" aria-hidden="true"></i>연락처</a></li>
         </ul>
       </nav>
@@ -169,33 +169,18 @@
       </div>
     </section>
 
-    <section id="portfolio" aria-labelledby="portfolio-title" tabindex="-1" lang="en">
+    <section id="portfolio" aria-labelledby="portfolio-title" tabindex="-1">
       <div class="container">
-        <h2 class="section-title" id="portfolio-title">Portfolio</h2>
-        <div class="row row-cols-1 row-cols-md-2 g-4" data-reveal="up">
-          <div class="col">
-            <a class="project-card" href="https://app.notion.com/p/Tunic-3e2a2b6210b380c0b97ad9074132ddc1?source=copy_link" aria-labelledby="project-tunic-title project-tunic-link">
-              <div class="project-card-meta"><i class="bi bi-controller" aria-hidden="true"></i>Solo project · Unity (C#) · 2 weeks</div>
-              <h3 id="project-tunic-title">Tunic Recreation</h3>
-              <p>A single-player recreation of Tunic’s isometric Soulslike combat.</p>
-              <ul>
-                <li>Used a hierarchical state machine to manage movement, dodges, and attack combos.</li>
-                <li>Built boss AI with Unity Behavior Graph and separated health and stamina logic from the UI using MVP.</li>
-              </ul>
-              <span class="project-card-link" id="project-tunic-link">View on Notion <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
-            </a>
-          </div>
-          <div class="col">
-            <a class="project-card" href="https://app.notion.com/p/PUN2-Infect-Stellar-40aa2b6210b380459e31e1049f22a7f2?source=copy_link" aria-labelledby="project-infect-title project-infect-link">
-              <div class="project-card-meta"><i class="bi bi-broadcast" aria-hidden="true"></i>3-person team · Unity (C#) · Photon PUN 2 · 2 weeks</div>
-              <h3 id="project-infect-title">Infect Stellar</h3>
-              <p>A sci-fi extraction game for up to four players, where one player is randomly infected.</p>
-              <ul>
-                <li>Implemented remote player synchronization with snapshot interpolation and extrapolation.</li>
-                <li>Packed snapshots into 41-byte payloads and adjusted update rates based on distance to viewed characters.</li>
-              </ul>
-              <span class="project-card-link" id="project-infect-link">View on Notion <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
-            </a>
+        <h2 class="section-title" id="portfolio-title">포트폴리오</h2>
+        <div class="row g-4" data-reveal="up">
+          <!-- 프로젝트를 추가할 때 아래 열 블록을 복사합니다. -->
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <div class="project-media"><i class="bi bi-image" aria-hidden="true"></i><span>[프로젝트 스크린샷]</span></div>
+              <div class="project-body"><h3>[프로젝트 이름]</h3><p>[프로젝트 소개]</p>
+                <dl><dt>기간 및 팀 구성</dt><dd>[기간 · 팀 구성]</dd><dt>담당 역할 및 사용 기술</dt><dd>[담당 역할 · 기술]</dd><dt>구현 내용 및 결과</dt><dd>[구현 내용 · 결과]</dd><dt>관련 링크</dt><dd>[플레이 영상 · 저장소]</dd></dl>
+              </div>
+            </article>
           </div>
         </div>
       </div>
