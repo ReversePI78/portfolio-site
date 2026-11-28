@@ -71,16 +71,15 @@ updateNavigation();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('.steam-intro');
-if (!reducedMotion.matches && (!window.location.hash || window.location.hash === '#hero')) {
-  intro.showModal();
-  const introTimer = window.setTimeout(() => intro.close(), 3500);
-  const closeForReducedMotion = event => { if (event.matches) intro.close(); };
-  reducedMotion.addEventListener('change', closeForReducedMotion);
-  intro.addEventListener('close', () => {
-    window.clearTimeout(introTimer);
-    reducedMotion.removeEventListener('change', closeForReducedMotion);
-  }, { once: true });
-}
+const banner = intro.closest('.library-banner');
+const bannerContent = banner.querySelector('.library-banner-content');
+intro.hidden = false;
+bannerContent.setAttribute('aria-hidden', 'true');
+window.setTimeout(() => {
+  bannerContent.removeAttribute('aria-hidden');
+  intro.classList.add('is-finished');
+}, 3500);
+
 const revealObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;

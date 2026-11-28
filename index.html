@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unity 게임 클라이언트 개발자 포트폴리오</title>
   <meta name="description" content="Unity 게임 클라이언트 개발자 취업용 포트폴리오">
+  <script>
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300..700&family=Poppins:wght@600&display=swap" rel="stylesheet">
@@ -17,9 +24,6 @@
        License: https://bootstrapmade.com/license/ -->
 </head>
 <body>
-  <dialog class="steam-intro" aria-label="포트폴리오 시작 화면">
-    <div class="steam-intro-mark" aria-hidden="true"><img src="assets/img/steam-intro-logo.svg" width="120" height="120" alt=""></div>
-  </dialog>
   <button type="button" class="header-toggle d-xl-none" aria-controls="sidebar-content" aria-expanded="false" aria-label="목차 열기"><i class="bi bi-list" aria-hidden="true"></i></button>
   <header id="header" class="header">
     <div id="sidebar-content">
@@ -51,8 +55,13 @@
       <div class="library-panel">
         <h1 id="hero-title" class="visually-hidden">Unity 게임 클라이언트 개발자 포트폴리오</h1>
         <div class="library-banner">
-          <!-- 게임 이미지를 받으면 아래 자리표시를 img 태그로 교체합니다. -->
-          <span class="library-banner-placeholder"><i class="bi bi-image" aria-hidden="true"></i><span>게임 배너 이미지</span></span>
+          <div class="library-banner-content">
+            <!-- 게임 이미지를 받으면 아래 자리표시를 img 태그로 교체합니다. -->
+            <span class="library-banner-placeholder"><i class="bi bi-image" aria-hidden="true"></i><span>게임 배너 이미지</span></span>
+          </div>
+          <div class="steam-intro" hidden aria-hidden="true">
+            <div class="steam-intro-mark"><img src="assets/img/steam-intro-logo.svg" width="120" height="120" alt="" fetchpriority="high"></div>
+          </div>
         </div>
         <div class="library-actions">
           <a class="hero-cta" href="#portfolio" lang="en"><i class="bi bi-play-fill" aria-hidden="true"></i>Explore my portfolio</a>
