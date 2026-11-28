@@ -147,15 +147,60 @@ selectStoryTab(0);
 
 const portfolioFilters = document.querySelector('.portfolio-filters');
 const portfolioButtons = portfolioFilters.querySelectorAll('[data-portfolio-filter]');
-const portfolioCards = document.querySelectorAll('#portfolio-grid > [data-portfolio-category]');
+const portfolioCards = [...document.querySelectorAll('#portfolio-grid > [data-portfolio-category]')];
+let portfolioAnimations = [];
+let portfolioTransition = 0;
 
-portfolioButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.portfolioFilter;
-    portfolioButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-    portfolioCards.forEach(card => {
-      card.hidden = filter !== 'all' && card.dataset.portfolioCategory !== filter;
+async function selectPortfolioFilter(button) {
+  if (button.getAttribute('aria-pressed') === 'true') return;
+  const transition = ++portfolioTransition;
+  portfolioAnimations.forEach(animation => animation.cancel());
+  portfolioAnimations = [];
+  portfolioCards.forEach(card => { card.inert = false; });
+
+  const filter = button.dataset.portfolioFilter;
+  const matches = card => filter === 'all' || card.dataset.portfolioCategory === filter;
+  portfolioButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+  if (reducedMotion.matches) {
+    portfolioCards.forEach(card => { card.hidden = !matches(card); });
+    return;
+  }
+
+  const exiting = portfolioCards.filter(card => !card.hidden && !matches(card));
+  if (exiting.length) {
+    portfolioAnimations = exiting.map(card => {
+      card.inert = true;
+      return card.animate([
+        { opacity: 1, transform: 'translateY(0) scale(1)' },
+        { opacity: 0, transform: 'translateY(-10px) scale(.96)' },
+      ], { duration: 160, easing: 'ease-in', fill: 'forwards' });
     });
+    await Promise.allSettled(portfolioAnimations.map(animation => animation.finished));
+    if (transition !== portfolioTransition) return;
+  }
+
+  const visible = portfolioCards.filter(matches);
+  const entering = visible.filter(card => card.hidden);
+  const previous = new Map(visible.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()]));
+  portfolioCards.forEach(card => {
+    card.hidden = !matches(card);
+    card.inert = false;
   });
-});
+  portfolioAnimations.forEach(animation => animation.cancel());
+
+  portfolioAnimations = visible.map((card, index) => {
+    const before = previous.get(card);
+    const after = card.getBoundingClientRect();
+    const x = before ? before.left - after.left : 0;
+    const y = before ? before.top - after.top : 16;
+    const changed = entering.length > 0 || exiting.length > 0;
+    if (before && !x && !y && changed) return null;
+    return card.animate([
+      { opacity: before ? 1 : 0, transform: `translate(${x}px, ${changed ? y : 10}px)${before ? '' : ' scale(.97)'}` },
+      { opacity: 1, transform: 'translate(0, 0) scale(1)' },
+    ], { duration: 300, delay: before && changed ? 0 : Math.min(index * 48, 144), easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'backwards' });
+  }).filter(Boolean);
+}
+
+portfolioButtons.forEach(button => button.addEventListener('click', () => selectPortfolioFilter(button)));
 portfolioFilters.hidden = false;
