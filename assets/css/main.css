@@ -80,11 +80,12 @@ a { color: inherit; text-decoration: none; }
 .timeline-item h4 { color: var(--yellow); font-size: 20px; }
 .timeline-item p { margin: 0; }
 .timeline-item .period { display: inline-block; margin-bottom: 8px; padding: 4px 12px; background: var(--alt); font-size: 16px; }
+.resume-link { color: var(--teal); text-decoration: underline; text-underline-offset: .2em; }
+.resume-portrait { display: block; width: min(100%, 340px); height: auto; margin: 12px auto 0; border: 1px solid #454b5a; border-radius: 10px; }
 .about-copy h3 { margin-bottom: 12px; color: var(--yellow); font-size: 24px; font-weight: 700; }
 .about-copy p { margin-bottom: 28px; font-size: 20px; }
-.portrait-slot, .project-media { display: grid; place-content: center; justify-items: center; gap: 6px; background: #242937; color: var(--muted); }
-.portrait-slot { width: min(100%, 340px); min-height: 230px; margin: auto; border: 1px solid #454b5a; border-radius: 10px; }
-.portrait-slot i, .project-media i { font-size: 28px; }
+.project-media { display: grid; place-content: center; justify-items: center; gap: 6px; background: #242937; color: var(--muted); }
+.project-media i { font-size: 28px; }
 .project-card { height: 100%; overflow: hidden; border: 1px solid #454b5a; border-radius: 10px; background: var(--alt); }
 .project-media { aspect-ratio: 16/9; border-bottom: 1px solid #454b5a; text-align: center; }
 .project-media:has(img) { display: block; }
