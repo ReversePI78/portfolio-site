@@ -115,8 +115,7 @@ a { color: inherit; text-decoration: none; }
 .story-tabs { display: flex; flex-wrap: wrap; gap: 4px 14px; border-bottom: 1px solid #365571; }
 .story-tab { padding: 10px 6px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #a8afbf; font: 650 1rem/1.5 system-ui, sans-serif; text-align: left; }
 .story-tab:hover { color: #dce9f5; }
-.story-tab[aria-selected='true'] { border-bottom-color: #a2d0f0; color: #fff; }
-.story-tab[aria-selected='true'] { scale: 1.045; transform-origin: center bottom; }
+.story-tab[aria-selected='true'] { border-bottom-color: #a2d0f0; color: #ffab66; scale: 1.045; transform-origin: center bottom; }
 @media (prefers-reduced-motion: no-preference) {
   .story-tab { transition: color .2s ease, scale .2s ease, border-color .2s ease; }
   .story-panel[role='tabpanel']:not([hidden]) { animation: story-panel-in .28s ease-out; }
