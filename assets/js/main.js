@@ -98,6 +98,7 @@ const storyTablist = document.createElement('div');
 storyTablist.className = 'story-tabs';
 storyTablist.setAttribute('role', 'tablist');
 storyTablist.setAttribute('aria-label', 'Story 소제목');
+storyTablist.setAttribute('aria-orientation', 'vertical');
 
 const storyTabs = storyPanels.map(panel => {
   const heading = panel.querySelector('h3');
