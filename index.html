@@ -4,151 +4,124 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unity 게임 클라이언트 개발자 포트폴리오</title>
-  <meta name="description" content="Unity 게임 클라이언트 개발자 취업용 이력서, 자기소개서, 프로젝트 포트폴리오">
+  <meta name="description" content="Unity 게임 클라이언트 개발자 취업용 포트폴리오">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300..700&family=Poppins:wght@600&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/css/main.css" rel="stylesheet">
   <script src="assets/js/main.js" defer></script>
-
-  <!-- =======================================================
-  * Template Name: iPortfolio
-  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-  * Updated: Nov 20 2026 with Bootstrap v5.3.9
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <!-- iPortfolio · BootstrapMade.com
+       https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+       License: https://bootstrapmade.com/license/ -->
 </head>
-<body class="index-page">
-  <button type="button" class="header-toggle d-lg-none" aria-controls="sidebar-content" aria-expanded="false" aria-label="목차 열기">
-    <i class="bi bi-list" aria-hidden="true"></i>
-  </button>
+<body>
+  <button type="button" class="header-toggle d-xl-none" aria-controls="sidebar-content" aria-expanded="false" aria-label="목차 열기"><i class="bi bi-list" aria-hidden="true"></i></button>
   <header id="header" class="header">
     <div id="sidebar-content">
-      <div class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true"><i class="bi bi-box"></i></span>
-        <div><strong>GAME CLIENT</strong><span>DEVELOPER PORTFOLIO</span></div>
-      </div>
-      <div class="profile-block">
-        <!-- 사진을 추가할 때 아래 자리표시를 img 태그로 바꿉니다. -->
-        <div class="profile-img">
-          <div class="profile-photo-slot" role="img" aria-label="프로필 사진 자리"><i class="bi bi-person" aria-hidden="true"></i></div>
-        </div>
-        <a href="#hero" class="profile-name">[이름]</a>
-        <p class="profile-role">Unity 게임 클라이언트 개발자</p>
+      <div class="profile">
+        <!-- 실제 사진을 넣을 때 아래 원형 자리표시를 img 태그로 바꿉니다. -->
+        <div class="profile-photo" role="img" aria-label="프로필 사진 자리"><i class="bi bi-person" aria-hidden="true"></i></div>
+        <a class="profile-name" href="#hero">[이름]</a>
+        <p class="profile-title">Unity 게임 클라이언트 개발자</p>
         <div class="social-links">
-          <!-- 주소를 입력할 때 각 a에 href를 추가하고 role, aria-disabled 및 ‘주소 미입력’ 문구를 제거합니다. -->
+          <!-- 실제 주소를 넣을 때 href를 추가하고 role과 aria-disabled를 제거합니다. -->
           <a class="github" role="link" aria-disabled="true" aria-label="GitHub (주소 미입력)" title="GitHub 주소 미입력"><i class="bi bi-github" aria-hidden="true"></i></a>
           <a class="youtube" role="link" aria-disabled="true" aria-label="YouTube (주소 미입력)" title="YouTube 주소 미입력"><i class="bi bi-youtube" aria-hidden="true"></i></a>
         </div>
       </div>
-      <nav id="navmenu" class="navmenu" aria-label="페이지 목차">
-        <p class="nav-caption type-label">INDEX</p>
+      <nav id="navmenu" class="nav-menu" aria-label="페이지 목차">
         <ul>
-          <li><a href="#hero" class="active" aria-current="location"><i class="bi bi-house navicon" aria-hidden="true"></i>홈<span aria-hidden="true">01</span></a></li>
-          <li><a href="#resume"><i class="bi bi-file-earmark-text navicon" aria-hidden="true"></i>이력서<span aria-hidden="true">02</span></a></li>
-          <li><a href="#about"><i class="bi bi-person navicon" aria-hidden="true"></i>자기소개서<span aria-hidden="true">03</span></a></li>
-          <li><a href="#portfolio"><i class="bi bi-collection-play navicon" aria-hidden="true"></i>포트폴리오<span aria-hidden="true">04</span></a></li>
-          <li><a href="#contact"><i class="bi bi-envelope navicon" aria-hidden="true"></i>연락처<span aria-hidden="true">05</span></a></li>
+          <li><a href="#hero" class="active" aria-current="location"><i class="bi bi-house" aria-hidden="true"></i>홈</a></li>
+          <li><a href="#resume"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>이력서</a></li>
+          <li><a href="#about"><i class="bi bi-person" aria-hidden="true"></i>자기소개서</a></li>
+          <li><a href="#portfolio"><i class="bi bi-grid" aria-hidden="true"></i>포트폴리오</a></li>
+          <li><a href="#contact"><i class="bi bi-envelope" aria-hidden="true"></i>연락처</a></li>
         </ul>
       </nav>
-      <p class="sidebar-footer type-label" lang="en"><i class="bi bi-braces" aria-hidden="true"></i> UNITY DEVELOPMENT</p>
     </div>
   </header>
 
-  <main class="main">
-    <section id="hero" class="intro-section" aria-labelledby="hero-title" tabindex="-1">
-      <div class="site-bar">
-        <div class="site-frame"><span><i class="bi bi-grid" aria-hidden="true"></i> Portfolio</span><span class="type-label site-bar-tag"><i class="bi bi-circle-fill" aria-hidden="true"></i> UNITY / GAME CLIENT</span></div>
+  <main id="main">
+    <section id="hero" aria-labelledby="hero-title" tabindex="-1">
+      <div class="hero-container">
+        <p class="hero-code" aria-hidden="true"><span class="keyword">using</span> <span class="identifier">System</span>;<br><span class="keyword">using</span> <span class="identifier">System.Collections</span>;<br><span class="keyword">using</span> <span class="identifier">UnityEngine</span>;</p>
+        <h1 id="hero-title" class="hero-heading"><span aria-hidden="true"><span class="keyword">public class</span> </span><span class="identifier">[이름]</span><span aria-hidden="true"> : <span class="type">MonoBehaviour</span></span></h1>
+        <div class="hero-code">
+          <div aria-hidden="true">{</div>
+          <div class="indent" aria-hidden="true"><span class="keyword">private</span> <span class="identifier">void</span> <span class="method">Start</span>()<br>{</div>
+          <div class="indent-double"><span aria-hidden="true"><span class="identifier">Debug</span>.<span class="method">Log</span>(</span><br><span class="string">&quot;[한 줄 소개]&quot;</span><span aria-hidden="true">);</span></div>
+          <div class="indent" aria-hidden="true">}</div>
+          <div aria-hidden="true">}</div>
+        </div>
+        <a class="hero-cta" href="#portfolio" lang="en">Explore my portfolio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <div class="site-frame">
-        <div class="intro-panel">
-          <div class="intro-copy">
-            <p class="type-label intro-label" lang="en"><span aria-hidden="true"></span> GAME CLIENT PORTFOLIO</p>
-            <h1 id="hero-title">[이름]</h1>
-            <p class="intro-role">Unity 게임 클라이언트 개발자</p>
-            <p class="entry-slot intro-note">[한 줄 소개를 입력하세요]</p>
-            <div class="intro-actions">
-              <a class="action-link action-primary" href="#portfolio">프로젝트 보기 <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
-              <a class="action-link" href="#contact"><i class="bi bi-envelope" aria-hidden="true"></i> 연락처</a>
-            </div>
+    </section>
+
+    <section id="resume" class="resume" aria-labelledby="resume-title" tabindex="-1">
+      <div class="container">
+        <h2 class="section-title" id="resume-title">이력서</h2>
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <h3 class="subheading">경력 및 활동</h3>
+            <div class="timeline-item"><h4>[회사 또는 기관 · 역할]</h4><p class="period">[기간]</p><p>[주요 업무 또는 활동 내용]</p></div>
+            <h3 class="subheading">기술 스택</h3>
+            <div class="timeline-item"><h4>[기술 및 도구]</h4><p>[직접 사용한 기술과 활용 내용]</p></div>
           </div>
-          <div class="intro-scene" aria-hidden="true">
-            <img src="assets/img/scene-grid.svg" alt="" width="560" height="470" fetchpriority="high">
-            <div class="scene-legend type-label"><span>FIG. 01</span><span>SCENE VIEW</span></div>
+          <div class="col-lg-6">
+            <h3 class="subheading">학력 및 교육</h3>
+            <div class="timeline-item"><h4>[학교 또는 교육기관 · 전공 또는 과정]</h4><p class="period">[기간]</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="resume" class="content-section" aria-labelledby="resume-title" tabindex="-1">
-      <div class="site-frame">
-        <div class="section-heading"><p class="type-label" lang="en">02 / RESUME</p><h2 id="resume-title">이력서</h2></div>
-        <div class="resume-grid">
-          <div class="content-card">
-            <i class="bi bi-briefcase card-icon" aria-hidden="true"></i>
-            <h3>경력 및 활동</h3>
-            <p class="entry-slot">[기간 · 회사 또는 기관 · 역할]</p>
-            <p class="entry-slot">[주요 업무 또는 활동 내용]</p>
+    <section id="about" class="section-alt" aria-labelledby="about-title" tabindex="-1">
+      <div class="container">
+        <h2 class="section-title" id="about-title">자기소개서</h2>
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-8 about-copy">
+            <h3>개발 계기와 지원 동기</h3><p>[개발 계기 및 지원 동기]</p>
+            <h3>개발 경험과 일하는 방식</h3><p>[문제 해결 또는 협업 경험]</p>
           </div>
-          <div class="content-card">
-            <i class="bi bi-mortarboard card-icon" aria-hidden="true"></i>
-            <h3>학력 및 교육</h3>
-            <p class="entry-slot">[기간 · 학교 또는 교육기관 · 전공 또는 과정]</p>
-          </div>
-          <div class="content-card">
-            <i class="bi bi-code-slash card-icon" aria-hidden="true"></i>
-            <h3>기술 스택</h3>
-            <p class="entry-slot">[직접 사용한 기술과 도구를 입력하세요]</p>
+          <div class="col-lg-4">
+            <div class="portrait-slot"><i class="bi bi-person" aria-hidden="true"></i><span>[소개 사진]</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="content-section" aria-labelledby="about-title" tabindex="-1">
-      <div class="site-frame">
-        <div class="section-heading"><p class="type-label" lang="en">03 / ABOUT</p><h2 id="about-title">자기소개서</h2></div>
-        <div class="about-grid">
-          <div class="content-card"><h3>개발 계기와 지원 동기</h3><p class="entry-slot">[게임 클라이언트 개발에 관심을 갖게 된 계기와 지원 동기를 입력하세요]</p></div>
-          <div class="content-card"><h3>개발 경험과 일하는 방식</h3><p class="entry-slot">[문제 해결 또는 협업 경험과 배운 점을 입력하세요]</p></div>
+    <section id="portfolio" aria-labelledby="portfolio-title" tabindex="-1">
+      <div class="container">
+        <h2 class="section-title" id="portfolio-title">포트폴리오</h2>
+        <div class="row g-4">
+          <!-- 프로젝트를 추가할 때 아래 열 블록을 복사합니다. -->
+          <div class="col-md-6 col-lg-4">
+            <article class="project-card">
+              <div class="project-media"><i class="bi bi-image" aria-hidden="true"></i><span>[프로젝트 스크린샷]</span></div>
+              <div class="project-body"><h3>[프로젝트 이름]</h3><p>[프로젝트 소개]</p>
+                <dl><dt>기간 및 팀 구성</dt><dd>[기간 · 팀 구성]</dd><dt>담당 역할 및 사용 기술</dt><dd>[담당 역할 · 기술]</dd><dt>구현 내용 및 결과</dt><dd>[구현 내용 · 결과]</dd><dt>관련 링크</dt><dd>[플레이 영상 · 저장소]</dd></dl>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="portfolio" class="content-section" aria-labelledby="portfolio-title" tabindex="-1">
-      <div class="site-frame">
-        <div class="section-heading"><p class="type-label" lang="en">04 / PROJECTS</p><h2 id="portfolio-title">포트폴리오</h2></div>
-        <!-- 프로젝트를 추가할 때 article 블록을 복사합니다. -->
-        <article class="content-card project-card">
-          <!-- 스크린샷을 준비하면 아래 span 두 개를 img 태그로 교체합니다. -->
-          <div class="project-media"><span class="project-media-icon" aria-hidden="true"><i class="bi bi-image"></i></span><span class="entry-slot">[프로젝트 스크린샷]</span></div>
-          <div class="project-copy">
-            <h3>[프로젝트 이름]</h3>
-            <p class="entry-slot">[프로젝트 한 줄 소개]</p>
-            <dl>
-              <div><dt>기간 및 구성</dt><dd class="entry-slot">[개발 기간 · 개인 또는 팀 · 팀 규모]</dd></div>
-              <div><dt>담당 역할 및 사용 기술</dt><dd class="entry-slot">[직접 담당한 기능과 사용한 기술]</dd></div>
-              <div><dt>구현 내용 및 결과</dt><dd class="entry-slot">[구현 과정, 해결한 문제, 결과]</dd></div>
-              <div><dt>관련 링크</dt><dd class="entry-slot">[플레이 영상 또는 저장소 링크]</dd></div>
-            </dl>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="content-section" aria-labelledby="contact-title" tabindex="-1">
-      <div class="site-frame">
-        <div class="section-heading"><p class="type-label" lang="en">05 / CONTACT</p><h2 id="contact-title">연락처</h2></div>
-        <div class="content-card contact-card">
-          <i class="bi bi-envelope card-icon" aria-hidden="true"></i>
-          <dl><dt>이메일</dt><dd class="entry-slot">[공개할 이메일 주소를 입력하세요]</dd></dl>
+    <section id="contact" class="section-alt" aria-labelledby="contact-title" tabindex="-1">
+      <div class="container">
+        <h2 class="section-title" id="contact-title">연락처</h2>
+        <div class="row g-4">
+          <div class="col-lg-6"><div class="contact-panel"><i class="bi bi-envelope" aria-hidden="true"></i><div><h3>이메일</h3><p>[공개 이메일 주소]</p></div></div></div>
+          <div class="col-lg-6"><div class="contact-panel"><i class="bi bi-link-45deg" aria-hidden="true"></i><div><h3>소셜 링크</h3><p>[GitHub 주소]<br>[YouTube 주소]</p></div></div></div>
         </div>
       </div>
     </section>
   </main>
-
-  <footer id="footer" class="footer">
-    <div class="site-frame"><div class="credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> &amp; <a href="https://foliopage.com">FolioPage</a></div></div>
+  <footer id="footer">
+    <div class="credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> &amp; <a href="https://foliopage.com">FolioPage</a></div>
   </footer>
-  <a href="#hero" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="맨 위로 이동"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
+  <a href="#hero" id="scroll-top" class="scroll-top" aria-label="맨 위로 이동"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 </body>
 </html>
