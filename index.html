@@ -45,7 +45,7 @@
           <li><a href="#story" lang="en"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Story</a></li>
           <li><a href="#skills" lang="en"><i class="bi bi-code-slash" aria-hidden="true"></i>Skills</a></li>
           <li><a href="#about" lang="en"><i class="bi bi-person-badge" aria-hidden="true"></i>About</a></li>
-          <li><a href="#portfolio"><i class="bi bi-grid" aria-hidden="true"></i>포트폴리오</a></li>
+          <li><a href="#portfolio" lang="en"><i class="bi bi-grid" aria-hidden="true"></i>Portfolio</a></li>
           <li><a href="#contact"><i class="bi bi-envelope" aria-hidden="true"></i>연락처</a></li>
         </ul>
       </nav>
@@ -172,45 +172,40 @@
 
     <section id="portfolio" aria-labelledby="portfolio-title" tabindex="-1">
       <div class="container">
-        <h2 class="section-title" id="portfolio-title">포트폴리오</h2>
+        <h2 class="section-title" id="portfolio-title" lang="en">Portfolio</h2>
         <div class="row g-4" data-reveal="up">
           <div class="col-md-6 col-lg-4">
-            <article class="project-card">
+            <a class="project-card" href="assets/docs/tunic.pdf" target="_blank" rel="noopener" aria-labelledby="project-tunic-title" aria-describedby="project-link-description">
               <div class="project-media" data-pdf="assets/docs/tunic.pdf" data-pdf-cover="0.1244 0.1551 0.7822 0.3646" data-cover-label="Tunic 모작 게임 시작 화면">
                 <i class="bi bi-image" aria-hidden="true"></i><span>Tunic 모작</span>
               </div>
               <div class="project-body">
-                <h3>Tunic 모작</h3>
+                <h3 id="project-tunic-title">Tunic 모작</h3>
                 <p>쿼터뷰 소울라이크 게임 Tunic을 재현한 싱글 플레이 프로젝트입니다.</p>
                 <dl>
                   <dt>기간 및 팀 구성</dt><dd>2026.08.28–09.10 (2주) · 1인 개발</dd>
                   <dt>담당 역할 및 사용 기술</dt><dd>게임 시스템 설계·구현 · Unity, C#</dd>
-                  <dt>구현 내용 및 결과</dt><dd>HFSM으로 플레이어 상태 전이 중복을 줄이고, Behavior Graph로 보스 행동을 구현했습니다. MVP로 전투 수치와 게이지 표시를 분리했습니다.</dd>
-                  <dt>관련 링크</dt><dd><a href="https://github.com/ReversePI78/Tunic">GitHub 저장소</a></dd>
                 </dl>
-                <a class="project-details" href="assets/docs/tunic.pdf" target="_blank" rel="noopener" aria-label="View Details: Tunic 모작 PDF (새 탭)" lang="en">View Details <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
               </div>
-            </article>
+            </a>
           </div>
           <div class="col-md-6 col-lg-4">
-            <article class="project-card">
+            <a class="project-card" href="assets/docs/infect-stellar.pdf" target="_blank" rel="noopener" aria-labelledby="project-infect-title" aria-describedby="project-link-description">
               <div class="project-media" data-pdf="assets/docs/infect-stellar.pdf" data-pdf-cover="0.12085 0.1551 0.75982 0.32755" data-cover-label="Infect Stellar 대표 이미지">
                 <i class="bi bi-image" aria-hidden="true"></i><span>Infect Stellar</span>
               </div>
               <div class="project-body">
-                <h3 lang="en">Infect Stellar</h3>
+                <h3 id="project-infect-title" lang="en">Infect Stellar</h3>
                 <p>우주 기지에서 아이템을 팔아 목표 골드를 모으고, 무작위로 정해지는 감염자를 피해 탈출하는 최대 4인 멀티플레이 게임입니다.</p>
                 <dl>
                   <dt>기간 및 팀 구성</dt><dd>2026.10.12–10.23 (2주) · 3인 팀</dd>
                   <dt>담당 역할 및 사용 기술</dt><dd>플레이어 제작·네트워크 동기화 · Unity, C#, Photon PUN2</dd>
-                  <dt>구현 내용 및 결과</dt><dd>스냅샷 보간·외삽으로 원격 움직임을 재생하고, 전송 데이터를 41바이트 배열로 묶었습니다. 관전 대상과의 거리에 따라 갱신 빈도를 조절했습니다.</dd>
-                  <dt>관련 링크</dt><dd><a href="https://enzeun.itch.io/infectstella">itch.io</a> · <a href="https://github.com/ReversePI78/Infectstellar_NetworkTeamProject">GitHub 저장소</a></dd>
                 </dl>
-                <a class="project-details" href="assets/docs/infect-stellar.pdf" target="_blank" rel="noopener" aria-label="View Details: Infect Stellar PDF (새 탭)" lang="en">View Details <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
               </div>
-            </article>
+            </a>
           </div>
         </div>
+        <span id="project-link-description" hidden>프로젝트 상세 문서를 새 탭에서 엽니다.</span>
       </div>
     </section>
 
