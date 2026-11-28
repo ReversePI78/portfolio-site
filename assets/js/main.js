@@ -144,3 +144,18 @@ storyTabs.forEach((tab, index) => {
 });
 story.prepend(storyTablist);
 selectStoryTab(0);
+
+const portfolioFilters = document.querySelector('.portfolio-filters');
+const portfolioButtons = portfolioFilters.querySelectorAll('[data-portfolio-filter]');
+const portfolioCards = document.querySelectorAll('#portfolio-grid > [data-portfolio-category]');
+
+portfolioButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.portfolioFilter;
+    portfolioButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    portfolioCards.forEach(card => {
+      card.hidden = filter !== 'all' && card.dataset.portfolioCategory !== filter;
+    });
+  });
+});
+portfolioFilters.hidden = false;

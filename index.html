@@ -173,8 +173,13 @@
     <section id="portfolio" aria-labelledby="portfolio-title" tabindex="-1">
       <div class="container">
         <h2 class="section-title" id="portfolio-title" lang="en">Portfolio</h2>
-        <div class="row g-4" data-reveal="up">
-          <div class="col-md-6 col-lg-4">
+        <div class="portfolio-filters" role="group" aria-label="포트폴리오 분류" hidden>
+          <button type="button" data-portfolio-filter="all" aria-controls="portfolio-grid" aria-pressed="true" lang="en">All</button>
+          <button type="button" data-portfolio-filter="ai" aria-controls="portfolio-grid" aria-pressed="false" lang="en">AI</button>
+          <button type="button" data-portfolio-filter="projects" aria-controls="portfolio-grid" aria-pressed="false" lang="en">Projects</button>
+        </div>
+        <div id="portfolio-grid" class="row g-4" data-reveal="up">
+          <div class="col-md-6 col-lg-4" data-portfolio-category="projects">
             <a class="project-card" href="https://app.notion.com/p/PUN2-Infect-Stellar-40aa2b6210b380459e31e1049f22a7f2?source=copy_link" target="_blank" rel="noopener" aria-labelledby="project-infect-title" aria-describedby="project-link-description">
               <div class="project-media" data-pdf="assets/docs/infect-stellar.pdf" data-cover-label="Infect Stellar 대표 이미지">
                 <i class="bi bi-image" aria-hidden="true"></i><span>Infect Stellar</span>
@@ -189,7 +194,7 @@
               </div>
             </a>
           </div>
-          <div class="col-md-6 col-lg-4">
+          <div class="col-md-6 col-lg-4" data-portfolio-category="projects">
             <a class="project-card" href="https://app.notion.com/p/Tunic-3e2a2b6210b380c0b97ad9074132ddc1?source=copy_link" target="_blank" rel="noopener" aria-labelledby="project-tunic-title" aria-describedby="project-link-description">
               <div class="project-media" data-pdf="assets/docs/tunic.pdf" data-cover-label="Tunic 모작 게임 시작 화면">
                 <i class="bi bi-image" aria-hidden="true"></i><span>Tunic 모작</span>
