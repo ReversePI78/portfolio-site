@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs><clipPath id="face"><circle cx="60" cy="60" r="49"/></clipPath></defs>
+  <circle cx="60" cy="60" r="49" stroke="#f5f8fc" stroke-width="3"/>
+  <g clip-path="url(#face)" fill="#f5f8fc">
+    <path d="M6 54.5 48.5 72a8.6 8.6 0 0 1-6.7 15.8L6 73.3Z"/>
+    <path d="m43 71 17.8-25.7 21.8 22.5L58 85.4Z"/>
+    <circle cx="77" cy="49" r="18"/>
+    <circle cx="44.8" cy="79.5" r="14"/>
+  </g>
+  <circle cx="77" cy="49" r="12.3" stroke="#06090e" stroke-width="3.2"/>
+  <path d="M41.2 70.6a9.5 9.5 0 1 1-4.6 14" stroke="#06090e" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

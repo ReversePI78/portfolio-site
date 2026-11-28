@@ -43,22 +43,28 @@ a { color: inherit; text-decoration: none; }
 .scroll-top.active { visibility: visible; }
 .scroll-top:hover, .header-toggle:hover { background: #8642be; color: #fff; }
 
-/* 화면 높이의 코드형 첫 화면 */
-#hero { display: flex; align-items: center; justify-content: center; min-height: max(100vh, 760px); background: #1c212b; padding: 60px 0; }
-.hero-container { width: min(100% - 64px, 920px); }
-.hero-code, .hero-heading { font: 500 clamp(20px, 2.15vw, 32px)/1.5 Inconsolata, 'Noto Sans KR', monospace; }
-.hero-code { margin: 0 0 24px; }
-.hero-heading { margin: 0 0 16px; }
-.keyword, .identifier, .type { letter-spacing: 1px; }
-.keyword { color: var(--purple); }
-.identifier { color: var(--yellow); }
-.type { color: var(--teal); }
-.method { color: #ff9c67; }
-.string { color: #96e072; }
-.indent { margin-left: 1.5em; }
-.indent-double { margin-left: 3em; }
-.hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid var(--purple); border-radius: 6px; font-size: 18px; }
-.hero-cta:hover { background: #7133a3; color: #fff; }
+/* Steam 시작 화면 */
+.steam-intro[open] { display: grid; place-items: center; position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #06090e; animation: steam-intro-exit .24s ease 3.26s both; }
+.steam-intro::backdrop { background: transparent; }
+html:has(.steam-intro[open]) { overflow: hidden; }
+.steam-intro-mark { position: relative; width: clamp(122px, 14vw, 164px); aspect-ratio: 1; padding: 11px; }
+.steam-intro-mark img { display: block; width: 100%; height: auto; }
+.steam-intro-mark::before { content: ''; position: absolute; inset: 0; border: 3px solid #273340; border-top-color: #26a7ff; border-right-color: #137ed2; border-radius: 50%; filter: drop-shadow(0 0 3px #259ffc44); animation: steam-spin 1.05s linear infinite; }
+@keyframes steam-spin { to { transform: rotate(1turn); } }
+@keyframes steam-intro-exit { from { opacity: 1; } to { opacity: 0; } }
+
+/* Steam 라이브러리형 홈 */
+#hero { display: grid; align-items: center; min-height: 100svh; padding: 54px clamp(16px, 3.4vw, 54px); background: radial-gradient(ellipse at 55% 31%, #25323f, #151c25 76%); }
+.library-panel { width: min(100%, 1320px); margin-inline: auto; background: #242d38; border: 1px solid #36434f; border-top: 5px solid #161d26; box-shadow: 0 20px 52px #080b1166; }
+.library-banner { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 1; min-height: clamp(190px, 26vw, 365px); isolation: isolate; background: radial-gradient(ellipse at 70% 22%, #374c5d, transparent 68%), linear-gradient(112deg, #192632, #273845 55%, #17232d); }
+.library-banner::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #1119214d, transparent 38%); }
+.library-banner-placeholder { display: grid; justify-items: center; gap: 6px; z-index: 1; color: #becbd7; font: 500 .88rem/1.5 system-ui, sans-serif; text-align: center; }
+.library-banner-placeholder i { font-size: 27px; color: #a3b7c8; }
+.library-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.library-actions { display: flex; align-items: center; min-height: 76px; padding: 10px 16px; border-top: 1px solid #5b69736b; background: linear-gradient(180deg, #3a4651, #25303b 84%); }
+.hero-cta { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 20px; border-radius: 3px; background: linear-gradient(100deg, #84bd25, #4f9516); color: #101d09; font: 750 1rem/1.35 system-ui, sans-serif; text-align: center; box-shadow: 0 2px 5px #12192170; }
+.hero-cta i { font-size: 23px; line-height: 1; }
+.hero-cta:hover { background: linear-gradient(100deg, #9cda3b, #76b82a); color: #101d09; }
 
 /* 본문 */
 #main > section:not(#hero) { padding: 60px 0; }
@@ -107,15 +113,10 @@ a { color: inherit; text-decoration: none; }
   .header.header-show { transform: none; }
 }
 @media (max-width: 767.98px) {
-  #hero { min-height: max(100svh, 620px); }
-  .hero-container { width: calc(100% - 36px); }
-  .hero-code, .hero-heading { font-size: clamp(16px, 4.2vw, 22px); }
+  #hero { padding-block: 72px 40px; }
   .section-title { font-size: 27px; }
   .section-title::before, .section-title::after { font-size: clamp(10px, 3.2vw, 15px); }
 }
-
-.typing-toggle:not([hidden]) { display: inline-grid; place-items: center; vertical-align: middle; width: 38px; height: 38px; margin-left: 8px; padding: 0; border: 1px solid #595f70; border-radius: 6px; background: transparent; color: var(--text); }
-.typing-toggle:hover { background: #7133a3; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
@@ -125,7 +126,6 @@ a { color: inherit; text-decoration: none; }
   [data-reveal='left'] { --reveal-x: 48px; }
   .motion-enter { animation: reveal-in 1s cubic-bezier(.68, -.1, .27, 1.15); }
   .motion-enter:focus-within { animation: none; }
-  .is-typing::after { content: '|'; margin-left: .1em; color: var(--text); animation: cursor-blink .7s step-end infinite; }
   .scroll-top { opacity: 0; transition: opacity .4s, visibility .4s; }
   .scroll-top.active { opacity: 1; }
 }
@@ -135,10 +135,7 @@ a { color: inherit; text-decoration: none; }
   to { opacity: 1; transform: translate(0, 0); }
 }
 
-@keyframes cursor-blink {
-  50% { opacity: 0; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .header { transition: none; }
+  .steam-intro[open], .steam-intro-mark::before { animation: none; }
 }

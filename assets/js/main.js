@@ -70,7 +70,17 @@ window.addEventListener('hashchange', updateNavigation);
 updateNavigation();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (!reducedMotion.matches) document.querySelector('.hero-container').classList.add('motion-enter');
+const intro = document.querySelector('.steam-intro');
+if (!reducedMotion.matches && (!window.location.hash || window.location.hash === '#hero')) {
+  intro.showModal();
+  const introTimer = window.setTimeout(() => intro.close(), 3500);
+  const closeForReducedMotion = event => { if (event.matches) intro.close(); };
+  reducedMotion.addEventListener('change', closeForReducedMotion);
+  intro.addEventListener('close', () => {
+    window.clearTimeout(introTimer);
+    reducedMotion.removeEventListener('change', closeForReducedMotion);
+  }, { once: true });
+}
 const revealObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
@@ -79,55 +89,3 @@ const revealObserver = new IntersectionObserver(entries => {
   }
 }, { rootMargin: '0px 0px -24px 0px' });
 document.querySelectorAll('#main > section:not(#hero) [data-reveal]').forEach(element => revealObserver.observe(element));
-
-const typingLine = document.querySelector('#hero-typing');
-const typingToggle = document.querySelector('.typing-toggle');
-const typingIcon = typingToggle.querySelector('i');
-const initialLine = typingLine.textContent.trim().replace(/^"|"$/g, '');
-const phrases = [initialLine, ...typingLine.dataset.rotate.split('|')]
-  .map(phrase => Array.from(`"${phrase.trim()}"`));
-document.querySelector('.typing-description').textContent = initialLine;
-let phraseIndex = 0;
-let length = 0;
-let deleting = false;
-let paused = false;
-let typingTimer;
-
-function typeNext() {
-  const letters = phrases[phraseIndex];
-  length += deleting ? -1 : 1;
-  typingLine.textContent = letters.slice(0, length).join('');
-  let delay = deleting ? 50 : 100;
-  if (length === letters.length) {
-    deleting = true;
-    delay = 2000;
-  } else if (length === 0) {
-    deleting = false;
-    phraseIndex = (phraseIndex + 1) % phrases.length;
-    delay = 100;
-  }
-  typingTimer = window.setTimeout(typeNext, delay);
-}
-
-function syncTyping() {
-  window.clearTimeout(typingTimer);
-  const active = !reducedMotion.matches && !paused;
-  typingToggle.hidden = reducedMotion.matches;
-  typingToggle.setAttribute('aria-label', paused ? '타이핑 재생' : '타이핑 일시 정지');
-  typingIcon.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
-  typingLine.classList.toggle('is-typing', active);
-  if (!active) {
-    typingLine.textContent = reducedMotion.matches ? `"${initialLine}"` : phrases[phraseIndex].join('');
-    return;
-  }
-  length = 0;
-  deleting = false;
-  typeNext();
-}
-
-typingToggle.addEventListener('click', () => {
-  paused = !paused;
-  syncTyping();
-});
-reducedMotion.addEventListener('change', syncTyping);
-syncTyping();
