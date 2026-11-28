@@ -41,9 +41,9 @@
       <nav id="navmenu" class="nav-menu" aria-label="페이지 목차">
         <ul>
           <li><a href="#hero" class="active" aria-current="location"><i class="bi bi-house" aria-hidden="true"></i>홈</a></li>
-          <li><a href="#resume" lang="en"><i class="bi bi-person-badge" aria-hidden="true"></i>About</a></li>
+          <li><a href="#story" lang="en"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Story</a></li>
           <li><a href="#skills" lang="en"><i class="bi bi-code-slash" aria-hidden="true"></i>Skills</a></li>
-          <li><a href="#about"><i class="bi bi-person" aria-hidden="true"></i>자기소개서</a></li>
+          <li><a href="#about" lang="en"><i class="bi bi-person-badge" aria-hidden="true"></i>About</a></li>
           <li><a href="#portfolio"><i class="bi bi-grid" aria-hidden="true"></i>포트폴리오</a></li>
           <li><a href="#contact"><i class="bi bi-envelope" aria-hidden="true"></i>연락처</a></li>
         </ul>
@@ -72,49 +72,16 @@
       </div>
     </section>
 
-    <section id="resume" aria-labelledby="resume-title" tabindex="-1">
+    <section id="story" aria-labelledby="story-title" tabindex="-1">
       <div class="container">
-        <h2 class="section-title" id="resume-title" lang="en">About</h2>
-        <div class="about-overview">
-          <div class="about-card about-profile" data-reveal="right">
-            <h3 class="about-card-title"><i class="bi bi-person-badge" aria-hidden="true"></i>기본정보</h3>
-            <div class="about-identity">
-              <img class="about-portrait" src="assets/img/resume-portrait.svg" alt="심지태 프로필 사진" width="1085" height="1450" loading="lazy" decoding="async">
-              <p class="about-name">심지태 <span lang="en">(Jitae Shim)</span></p>
-              <p class="about-role">Unity 게임 클라이언트 개발자</p>
-              <p class="about-birthdate">
-                <i class="bi bi-calendar3" aria-hidden="true"></i>
-                <span class="visually-hidden">생년월일: </span><time datetime="2000-05-01">2000.05.01</time>
-              </p>
-            </div>
+        <h2 class="section-title" id="story-title" lang="en">Story</h2>
+        <div class="row align-items-center gy-4">
+          <div class="col-md-8 story-copy" data-reveal="right">
+            <h3>개발 계기와 지원 동기</h3><p>[개발 계기 및 지원 동기]</p>
+            <h3>개발 경험과 일하는 방식</h3><p>[문제 해결 또는 협업 경험]</p>
           </div>
-          <div class="about-history" data-reveal="left">
-            <div class="about-card">
-              <h3 class="about-card-title"><i class="bi bi-mortarboard" aria-hidden="true"></i>학력</h3>
-              <ul class="about-records">
-                <li>
-                  <div><strong>서경대학교</strong><span>소프트웨어학과 졸업 (학사)</span></div>
-                  <time datetime="2025-08">2025.08</time>
-                </li>
-                <li>
-                  <div><strong>무원고등학교</strong><span>졸업</span></div>
-                  <time datetime="2019-02">2019.02</time>
-                </li>
-              </ul>
-            </div>
-            <div class="about-card about-awards">
-              <h3 class="about-card-title"><i class="bi bi-trophy" aria-hidden="true"></i>수상</h3>
-              <ul class="about-records">
-                <li>
-                  <div><strong>디벨로켓 컨셉기획 공모전</strong><span>우수상</span></div>
-                  <time datetime="2026-08-05">2026.08.05</time>
-                </li>
-                <li>
-                  <div><strong>제8회 서경대학교 프로그래밍대회</strong><span>장려상</span></div>
-                  <time datetime="2022-12-05">2022.12.05</time>
-                </li>
-              </ul>
-            </div>
+          <div class="col-md-4" data-reveal="left">
+            <img class="story-portrait" src="assets/img/resume-portrait.svg" alt="심지태 프로필 사진" width="1085" height="1450" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -157,12 +124,34 @@
       </div>
     </section>
 
-    <section id="about" class="section-alt" aria-labelledby="about-title" tabindex="-1">
+    <section id="about" aria-labelledby="about-title" tabindex="-1">
       <div class="container">
-        <h2 class="section-title" id="about-title">자기소개서</h2>
-        <div class="about-copy" data-reveal="right">
-          <h3>개발 계기와 지원 동기</h3><p>[개발 계기 및 지원 동기]</p>
-          <h3>개발 경험과 일하는 방식</h3><p>[문제 해결 또는 협업 경험]</p>
+        <h2 class="section-title" id="about-title" lang="en">About</h2>
+        <div class="about-overview">
+          <div class="about-card" data-reveal="up">
+            <h3 class="about-card-title"><i class="bi bi-person-badge" aria-hidden="true"></i>기본정보</h3>
+            <ul class="about-records">
+              <li><div><strong>심지태</strong><span lang="en">Jitae Shim</span></div></li>
+              <li>
+                <div><strong>Unity 게임 클라이언트 개발자</strong></div>
+                <div class="about-birthdate"><i class="bi bi-calendar3" aria-hidden="true"></i><span class="visually-hidden">생년월일: </span><time datetime="2000-05-01">2000.05.01</time></div>
+              </li>
+            </ul>
+          </div>
+          <div class="about-card" data-reveal="up">
+            <h3 class="about-card-title"><i class="bi bi-mortarboard" aria-hidden="true"></i>학력</h3>
+            <ul class="about-records">
+              <li><div><strong>서경대학교</strong><span>소프트웨어학과 졸업 (학사)</span></div><time datetime="2025-08">2025.08</time></li>
+              <li><div><strong>무원고등학교</strong><span>졸업</span></div><time datetime="2019-02">2019.02</time></li>
+            </ul>
+          </div>
+          <div class="about-card about-awards" data-reveal="up">
+            <h3 class="about-card-title"><i class="bi bi-trophy" aria-hidden="true"></i>수상</h3>
+            <ul class="about-records">
+              <li><div><strong>디벨로켓 컨셉기획 공모전</strong><span>우수상</span></div><time datetime="2026-08-05">2026.08.05</time></li>
+              <li><div><strong>제8회 서경대학교 프로그래밍대회</strong><span>장려상</span></div><time datetime="2022-12-05">2022.12.05</time></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
