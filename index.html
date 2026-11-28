@@ -45,24 +45,25 @@
 
   <main id="main">
     <section id="hero" aria-labelledby="hero-title" tabindex="-1">
-      <div class="hero-container">
+      <div class="hero-container" data-reveal="in">
         <p class="hero-code" aria-hidden="true"><span class="keyword">using</span> <span class="identifier">System</span>;<br><span class="keyword">using</span> <span class="identifier">System.Collections</span>;<br><span class="keyword">using</span> <span class="identifier">UnityEngine</span>;</p>
         <h1 id="hero-title" class="hero-heading"><span aria-hidden="true"><span class="keyword">public class</span> </span><span class="identifier">[이름]</span><span aria-hidden="true"> : <span class="type">MonoBehaviour</span></span></h1>
         <div class="hero-code">
           <div aria-hidden="true">{</div>
           <div class="indent" aria-hidden="true"><span class="keyword">private</span> <span class="identifier">void</span> <span class="method">Start</span>()<br>{</div>
-          <div class="indent-double"><span aria-hidden="true"><span class="identifier">Debug</span>.<span class="method">Log</span>(</span><br><span class="string">&quot;[한 줄 소개]&quot;</span><span aria-hidden="true">);</span></div>
+          <div class="indent-double"><span aria-hidden="true"><span class="identifier">Debug</span>.<span class="method">Log</span>(</span><br><span class="visually-hidden typing-description">[한 줄 소개]</span><span id="hero-typing" class="string" aria-hidden="true" data-rotate="Unity 게임 클라이언트 개발자|[개발 관심 분야]">&quot;[한 줄 소개]&quot;</span><span aria-hidden="true">);</span></div>
           <div class="indent" aria-hidden="true">}</div>
           <div aria-hidden="true">}</div>
         </div>
         <a class="hero-cta" href="#portfolio" lang="en">Explore my portfolio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <button type="button" class="typing-toggle" aria-label="타이핑 일시 정지" aria-controls="hero-typing" hidden><i class="bi bi-pause-fill" aria-hidden="true"></i></button>
       </div>
     </section>
 
     <section id="resume" class="resume" aria-labelledby="resume-title" tabindex="-1">
       <div class="container">
         <h2 class="section-title" id="resume-title">이력서</h2>
-        <div class="row gy-4">
+        <div class="row gy-4" data-reveal="up">
           <div class="col-lg-6">
             <h3 class="subheading">경력 및 활동</h3>
             <div class="timeline-item"><h4>[회사 또는 기관 · 역할]</h4><p class="period">[기간]</p><p>[주요 업무 또는 활동 내용]</p></div>
@@ -81,11 +82,11 @@
       <div class="container">
         <h2 class="section-title" id="about-title">자기소개서</h2>
         <div class="row align-items-center gy-4">
-          <div class="col-lg-8 about-copy">
+          <div class="col-lg-8 about-copy" data-reveal="right">
             <h3>개발 계기와 지원 동기</h3><p>[개발 계기 및 지원 동기]</p>
             <h3>개발 경험과 일하는 방식</h3><p>[문제 해결 또는 협업 경험]</p>
           </div>
-          <div class="col-lg-4">
+          <div class="col-lg-4" data-reveal="left">
             <div class="portrait-slot"><i class="bi bi-person" aria-hidden="true"></i><span>[소개 사진]</span></div>
           </div>
         </div>
@@ -95,7 +96,7 @@
     <section id="portfolio" aria-labelledby="portfolio-title" tabindex="-1">
       <div class="container">
         <h2 class="section-title" id="portfolio-title">포트폴리오</h2>
-        <div class="row g-4">
+        <div class="row g-4" data-reveal="up">
           <!-- 프로젝트를 추가할 때 아래 열 블록을 복사합니다. -->
           <div class="col-md-6 col-lg-4">
             <article class="project-card">
@@ -112,7 +113,7 @@
     <section id="contact" class="section-alt" aria-labelledby="contact-title" tabindex="-1">
       <div class="container">
         <h2 class="section-title" id="contact-title">연락처</h2>
-        <div class="row g-4">
+        <div class="row g-4" data-reveal="up">
           <div class="col-lg-6"><div class="contact-panel"><i class="bi bi-envelope" aria-hidden="true"></i><div><h3>이메일</h3><p>[공개 이메일 주소]</p></div></div></div>
           <div class="col-lg-6"><div class="contact-panel"><i class="bi bi-link-45deg" aria-hidden="true"></i><div><h3>소셜 링크</h3><p>[GitHub 주소]<br>[YouTube 주소]</p></div></div></div>
         </div>
