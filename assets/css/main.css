@@ -1268,8 +1268,79 @@ section,
 }
 
 /*--------------------------------------------------------------
-# Starter Section Section
+# 단일 페이지 포트폴리오
 --------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
+:root {
+  scroll-behavior: auto;
+}
+
+.header .logo .sitename {
+  color: var(--heading-color);
+  font: 700 24px var(--heading-font);
+}
+
+.profile-photo-slot {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  width: 120px;
+  aspect-ratio: 1;
+  margin: 15px auto;
+  border: 8px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  background: var(--surface-color);
+  font-size: 0.75rem;
+}
+
+.profile-photo-slot i {
+  font-size: 1.5rem;
+}
+
+.header .social-links a[aria-disabled="true"] {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.header .header-toggle {
+  border: 0;
+}
+
+@media (max-width: 1199.98px) {
+  .header:not(.header-show) #sidebar-content {
+    visibility: hidden;
+  }
+}
+
+.hero {
+  min-height: 55vh;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.hero .hero-intro {
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.index-page .section-title {
+  padding-bottom: 1rem;
+}
+
+.entry-slot {
+  color: color-mix(in srgb, var(--default-color) 80%, var(--background-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header .header-toggle,
+  .header .social-links a,
+  .navmenu a,
+  .navmenu a:focus,
+  .scroll-top {
+    transition: none;
+  }
 }
