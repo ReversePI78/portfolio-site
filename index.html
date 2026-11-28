@@ -30,7 +30,7 @@
       <div class="profile">
         <!-- 실제 사진을 넣을 때 아래 원형 자리표시를 img 태그로 바꿉니다. -->
         <div class="profile-photo" role="img" aria-label="프로필 사진 자리"><i class="bi bi-person" aria-hidden="true"></i></div>
-        <a class="profile-name" href="#hero" lang="en">Jitae Shim</a>
+        <a class="profile-name" href="#hero">심지태 <span lang="en">(Jitae Shim)</span></a>
         <p class="profile-title">Unity 게임 클라이언트 개발자</p>
         <div class="social-links">
           <!-- 실제 주소를 넣을 때 href를 추가하고 role과 aria-disabled를 제거합니다. -->
@@ -42,6 +42,7 @@
         <ul>
           <li><a href="#hero" class="active" aria-current="location"><i class="bi bi-house" aria-hidden="true"></i>홈</a></li>
           <li><a href="#resume"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>이력서</a></li>
+          <li><a href="#skills" lang="en"><i class="bi bi-code-slash" aria-hidden="true"></i>Skills</a></li>
           <li><a href="#about"><i class="bi bi-person" aria-hidden="true"></i>자기소개서</a></li>
           <li><a href="#portfolio"><i class="bi bi-grid" aria-hidden="true"></i>포트폴리오</a></li>
           <li><a href="#contact"><i class="bi bi-envelope" aria-hidden="true"></i>연락처</a></li>
@@ -76,19 +77,13 @@
         <h2 class="section-title" id="resume-title">이력서</h2>
         <div class="row align-items-start gy-4">
           <div class="col-lg-8" data-reveal="right">
-            <h3 class="subheading" lang="en">Jitae Shim</h3>
+            <h3 class="subheading">심지태 <span lang="en">(Jitae Shim)</span></h3>
             <p>현역 제대 (2020.09 ~ 2022.03) · <a class="resume-link" href="https://itch.io/profile/reversepi" lang="en">itch.io</a></p>
             <div class="row gy-3">
               <div class="col-md-6">
                 <h3 class="subheading">학력</h3>
                 <div class="timeline-item"><h4>서경대학교 소프트웨어학과 졸업 (학사)</h4><p class="period"><time datetime="2025-08">2025.08</time></p></div>
                 <div class="timeline-item"><h4>무원고등학교 졸업</h4><p class="period"><time datetime="2019-02">2019.02</time></p></div>
-                <h3 class="subheading">기술 스택</h3>
-                <dl class="timeline-item">
-                  <dt>엔진</dt><dd>Unity</dd>
-                  <dt>언어</dt><dd>C#, Python, Java</dd>
-                  <dt>도구</dt><dd>Git, Codex(Claude), Aesprite, VSCode</dd>
-                </dl>
               </div>
               <div class="col-md-6">
                 <h3 class="subheading">수상</h3>
@@ -98,7 +93,44 @@
             </div>
           </div>
           <div class="col-lg-4" data-reveal="left">
-            <img class="resume-portrait" src="assets/img/resume-portrait.svg" alt="Jitae Shim 프로필 사진" width="1085" height="1450" loading="lazy" decoding="async">
+            <img class="resume-portrait" src="assets/img/resume-portrait.svg" alt="심지태 프로필 사진" width="1085" height="1450" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title" tabindex="-1" lang="en">
+      <div class="container">
+        <h2 class="section-title" id="skills-title">Skills</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          <div class="col skill-group" data-reveal="up">
+            <h3>Game Engines</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-unity" aria-hidden="true"></i>Unity</li>
+            </ul>
+          </div>
+          <div class="col skill-group" data-reveal="up">
+            <h3>Languages</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-filetype-cs" aria-hidden="true"></i>C#</li>
+              <li><i class="bi bi-filetype-py" aria-hidden="true"></i>Python</li>
+              <li><i class="bi bi-cup-hot" aria-hidden="true"></i>JAVA</li>
+            </ul>
+          </div>
+          <div class="col skill-group" data-reveal="up">
+            <h3>Network</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-diagram-3" aria-hidden="true"></i>Photon Pun2</li>
+            </ul>
+          </div>
+          <div class="col skill-group" data-reveal="up">
+            <h3>Tools</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-git" aria-hidden="true"></i>Git</li>
+              <li><i class="bi bi-robot" aria-hidden="true"></i>Codex(Claude)</li>
+              <li><i class="bi bi-grid" aria-hidden="true"></i>Aesprite</li>
+              <li><i class="bi bi-code-slash" aria-hidden="true"></i>VSCode</li>
+            </ul>
           </div>
         </div>
       </div>
