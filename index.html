@@ -41,7 +41,7 @@
       <nav id="navmenu" class="nav-menu" aria-label="페이지 목차">
         <ul>
           <li><a href="#hero" class="active" aria-current="location"><i class="bi bi-house" aria-hidden="true"></i>홈</a></li>
-          <li><a href="#resume"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>이력서</a></li>
+          <li><a href="#resume" lang="en"><i class="bi bi-person-badge" aria-hidden="true"></i>About</a></li>
           <li><a href="#skills" lang="en"><i class="bi bi-code-slash" aria-hidden="true"></i>Skills</a></li>
           <li><a href="#about"><i class="bi bi-person" aria-hidden="true"></i>자기소개서</a></li>
           <li><a href="#portfolio"><i class="bi bi-grid" aria-hidden="true"></i>포트폴리오</a></li>
@@ -72,27 +72,45 @@
       </div>
     </section>
 
-    <section id="resume" class="resume" aria-labelledby="resume-title" tabindex="-1">
+    <section id="resume" aria-labelledby="resume-title" tabindex="-1">
       <div class="container">
-        <h2 class="section-title" id="resume-title">이력서</h2>
-        <div class="row align-items-start gy-4">
-          <div class="col-lg-8" data-reveal="right">
-            <h3 class="subheading">심지태 <span lang="en">(Jitae Shim)</span></h3>
-            <div class="row gy-3">
-              <div class="col-md-6">
-                <h3 class="subheading">학력</h3>
-                <div class="timeline-item"><h4>서경대학교 소프트웨어학과 졸업 (학사)</h4><p class="period"><time datetime="2025-08">2025.08</time></p></div>
-                <div class="timeline-item"><h4>무원고등학교 졸업</h4><p class="period"><time datetime="2019-02">2019.02</time></p></div>
-              </div>
-              <div class="col-md-6">
-                <h3 class="subheading">수상</h3>
-                <div class="timeline-item"><h4>디벨로켓 컨셉기획 공모전 우수상</h4><p class="period"><time datetime="2026-08-05">2026.08.05</time></p></div>
-                <div class="timeline-item"><h4>제8회 서경대학교 프로그래밍대회 장려상</h4><p class="period"><time datetime="2022-12-05">2022.12.05</time></p></div>
-              </div>
+        <h2 class="section-title" id="resume-title" lang="en">About</h2>
+        <div class="about-overview">
+          <div class="about-card about-profile" data-reveal="right">
+            <h3 class="about-card-title"><i class="bi bi-person-badge" aria-hidden="true"></i>기본정보</h3>
+            <div class="about-identity">
+              <img class="about-portrait" src="assets/img/resume-portrait.svg" alt="심지태 프로필 사진" width="1085" height="1450" loading="lazy" decoding="async">
+              <p class="about-name">심지태 <span lang="en">(Jitae Shim)</span></p>
+              <p class="about-role">Unity 게임 클라이언트 개발자</p>
             </div>
           </div>
-          <div class="col-lg-4" data-reveal="left">
-            <img class="resume-portrait" src="assets/img/resume-portrait.svg" alt="심지태 프로필 사진" width="1085" height="1450" loading="lazy" decoding="async">
+          <div class="about-history" data-reveal="left">
+            <div class="about-card">
+              <h3 class="about-card-title"><i class="bi bi-mortarboard" aria-hidden="true"></i>학력</h3>
+              <ul class="about-records">
+                <li>
+                  <div><strong>서경대학교</strong><span>소프트웨어학과 졸업 (학사)</span></div>
+                  <time datetime="2025-08">2025.08</time>
+                </li>
+                <li>
+                  <div><strong>무원고등학교</strong><span>졸업</span></div>
+                  <time datetime="2019-02">2019.02</time>
+                </li>
+              </ul>
+            </div>
+            <div class="about-card about-awards">
+              <h3 class="about-card-title"><i class="bi bi-trophy" aria-hidden="true"></i>수상</h3>
+              <ul class="about-records">
+                <li>
+                  <div><strong>디벨로켓 컨셉기획 공모전</strong><span>우수상</span></div>
+                  <time datetime="2026-08-05">2026.08.05</time>
+                </li>
+                <li>
+                  <div><strong>제8회 서경대학교 프로그래밍대회</strong><span>장려상</span></div>
+                  <time datetime="2022-12-05">2022.12.05</time>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
