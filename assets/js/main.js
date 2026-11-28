@@ -81,7 +81,7 @@ window.setTimeout(() => {
   intro.classList.add('is-finished');
   bannerContent.inert = false;
   libraryActions.inert = false;
-}, 2500);
+}, 1750);
 
 const revealObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
