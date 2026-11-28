@@ -121,9 +121,8 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }
   #main > section { overflow-x: clip; }
-  .library-panel:has(.steam-intro.is-finished) .library-banner {
-    transform-origin: center bottom;
-    animation: library-banner-pop .64s both;
+  .library-panel:has(.steam-intro.is-finished) .library-reveal {
+    animation: library-panel-pop .64s both;
   }
   [data-reveal='up'] { --reveal-y: 48px; }
   [data-reveal='right'] { --reveal-x: -48px; }
@@ -134,10 +133,10 @@ a { color: inherit; text-decoration: none; }
   .scroll-top.active { opacity: 1; }
 }
 
-@keyframes library-banner-pop {
-  0% { opacity: 0; transform: scale(.95); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-  62% { opacity: 1; transform: scale(1.022); animation-timing-function: ease-in-out; }
-  82% { opacity: 1; transform: scale(.997); animation-timing-function: ease-out; }
+@keyframes library-panel-pop {
+  0% { opacity: 0; transform: scale(.55); animation-timing-function: cubic-bezier(.4, 0, .35, 1); }
+  65% { opacity: 1; transform: scale(1.035); animation-timing-function: ease-in-out; }
+  83% { opacity: 1; transform: scale(.995); animation-timing-function: ease-out; }
   100% { opacity: 1; transform: scale(1); }
 }
 
