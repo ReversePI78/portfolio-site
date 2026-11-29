@@ -74,67 +74,51 @@ a { color: inherit; text-decoration: none; }
 .library-banner { position: relative; height: clamp(298px, 31vw + 48px, 468px); isolation: isolate; background: #17232d; }
 .library-banner::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #11192138, transparent 32%); }
 .library-banner-content {
-  --bleed: clamp(23px, 2.25vw, 34px);
-  --slant: 5deg;
+  --bleed: 48px;
+  --half-column: 12.5cqw;
   position: absolute;
   inset: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
+  container-type: inline-size;
 }
 .banner-tile {
-  --side-fade: linear-gradient(to right, transparent, #000 calc(2 * var(--bleed)));
+  /* 앞 이미지가 끝나기 전에 다음 이미지의 페이드가 끝나도록 넉넉히 겹친다. */
+  --seam: calc(50% - var(--half-column));
+  --side-fade: linear-gradient(95deg, transparent calc(var(--seam) - 18px), #000 calc(var(--seam) + 18px));
   --row-fade: linear-gradient(#000, #000);
-  display: grid;
   position: relative;
   margin-inline: calc(-1 * var(--bleed));
-  overflow: hidden;
-  transform: skewX(calc(-1 * var(--slant)));
   mask-image: var(--side-fade), var(--row-fade);
   mask-composite: intersect;
 }
-.banner-carnival { --art: url('../img/banner-orange-carnival.webp'); }
-.banner-png-1 { --art: url('../img/banner-art-1.png'); }
-.banner-png-2 { --art: url('../img/banner-art-2.png'); }
-.banner-png-3 { --art: url('../img/banner-art-3.png'); }
 .banner-tile:first-child { --side-fade: linear-gradient(#000, #000); }
-.banner-art { position: relative; min-width: 0; transform: skewX(var(--slant)); }
-.banner-art::before {
-  content: '';
+.banner-tile img {
   position: absolute;
-  inset: -26px;
-  background: var(--art) center / cover no-repeat;
-  filter: blur(16px) brightness(.78);
-}
-.banner-art img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(100% - var(--bleed));
-  max-width: none;
-  height: auto;
-  transform: translate(-50%, -50%);
-  mask-image: linear-gradient(transparent, #000 14% 88%, transparent);
-}
-/* 우주 배경의 좌우 여백을 덜어 두 우주인과 제목을 크게 보여준다. */
-.banner-tile:nth-child(2) img {
-  width: calc((100% - 2 * var(--bleed)) * 1.32);
-  mask-image: linear-gradient(transparent, #000 13% 96%, transparent);
-}
-/* 마지막 그림은 물약병 캐릭터를 중심으로 풍경이 배너 끝까지 이어진다. */
-.banner-tile:last-child img {
-  width: calc(100% + 44px);
+  inset: 0;
+  display: block;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 51% 60%;
-  mask-image: none;
+  object-position: var(--focus);
 }
+.banner-tile:nth-child(1) { --focus: 10% 50%; }
+.banner-tile:nth-child(2) { --focus: 74% 55%; }
+.banner-tile:nth-child(3) { --focus: 8% 42%; }
+.banner-tile:nth-child(4) { --focus: 51% 60%; }
 @media (max-width: 767px) {
   .library-banner { height: clamp(298px, 83vw, 468px); }
-  .library-banner-content { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
-  .banner-tile { margin-block: -10px; }
+  .library-banner-content {
+    --bleed: 32px;
+    --half-column: 25cqw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .banner-tile { margin-block: -12px; }
   .banner-tile:nth-child(3) { --side-fade: linear-gradient(#000, #000); }
-  .banner-tile:nth-child(n + 3) { --row-fade: linear-gradient(transparent, #000 20px); }
+  .banner-tile:nth-child(n + 3) { --row-fade: linear-gradient(transparent 4px, #000 20px); }
 }
 .library-actions { display: flex; align-items: center; min-height: 76px; padding: 10px 16px; border-top: 1px solid #5b69736b; background: linear-gradient(180deg, #3a4651, #25303b 84%); }
 .hero-cta { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 20px; border-radius: 3px; background: linear-gradient(100deg, #84bd25, #4f9516); color: #101d09; font: 750 1rem/1.35 system-ui, sans-serif; text-align: center; box-shadow: 0 2px 5px #12192170; }
