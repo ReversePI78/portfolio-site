@@ -71,12 +71,71 @@ a { color: inherit; text-decoration: none; }
 /* Steam 라이브러리형 홈 */
 #hero { display: grid; align-items: center; padding: clamp(48px, 6vw, 80px) clamp(16px, 3.4vw, 54px); background: radial-gradient(ellipse at 55% 31%, #25323f, #151c25 76%); }
 .library-panel { position: relative; isolation: isolate; width: min(100%, 1320px); margin-inline: auto; background: #242d38; border: 1px solid #36434f; border-top: 5px solid #161d26; box-shadow: 0 20px 52px #080b1166; }
-.library-banner { position: relative; display: grid; place-items: center; height: clamp(298px, 31vw + 48px, 468px); isolation: isolate; background: radial-gradient(ellipse at 70% 22%, #374c5d, transparent 68%), linear-gradient(112deg, #192632, #273845 55%, #17232d); }
-.library-banner::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #1119214d, transparent 38%); }
-.library-banner-content { position: absolute; inset: 0; display: grid; place-items: center; }
-.library-banner-placeholder { display: grid; justify-items: center; gap: 6px; z-index: 1; color: #becbd7; font: 500 .88rem/1.5 system-ui, sans-serif; text-align: center; }
-.library-banner-placeholder i { font-size: 27px; color: #a3b7c8; }
-.library-banner-content img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.library-banner { position: relative; height: clamp(298px, 31vw + 48px, 468px); isolation: isolate; background: #17232d; }
+.library-banner::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #11192138, transparent 32%); }
+.library-banner-content {
+  --bleed: clamp(23px, 2.25vw, 34px);
+  --slant: 5deg;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+}
+.banner-tile {
+  --side-fade: linear-gradient(to right, transparent, #000 calc(2 * var(--bleed)));
+  --row-fade: linear-gradient(#000, #000);
+  display: grid;
+  position: relative;
+  margin-inline: calc(-1 * var(--bleed));
+  overflow: hidden;
+  transform: skewX(calc(-1 * var(--slant)));
+  mask-image: var(--side-fade), var(--row-fade);
+  mask-composite: intersect;
+}
+.banner-carnival { --art: url('../img/banner-orange-carnival.webp'); }
+.banner-png-1 { --art: url('../img/banner-art-1.png'); }
+.banner-png-2 { --art: url('../img/banner-art-2.png'); }
+.banner-png-3 { --art: url('../img/banner-art-3.png'); }
+.banner-tile:first-child { --side-fade: linear-gradient(#000, #000); }
+.banner-art { position: relative; min-width: 0; transform: skewX(var(--slant)); }
+.banner-art::before {
+  content: '';
+  position: absolute;
+  inset: -26px;
+  background: var(--art) center / cover no-repeat;
+  filter: blur(16px) brightness(.78);
+}
+.banner-art img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% - var(--bleed));
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(transparent, #000 14% 88%, transparent);
+}
+/* 우주 배경의 좌우 여백을 덜어 두 우주인과 제목을 크게 보여준다. */
+.banner-tile:nth-child(2) img {
+  width: calc((100% - 2 * var(--bleed)) * 1.32);
+  mask-image: linear-gradient(transparent, #000 13% 96%, transparent);
+}
+/* 마지막 그림은 물약병 캐릭터를 중심으로 풍경이 배너 끝까지 이어진다. */
+.banner-tile:last-child img {
+  width: calc(100% + 44px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 51% 60%;
+  mask-image: none;
+}
+@media (max-width: 767px) {
+  .library-banner { height: clamp(298px, 83vw, 468px); }
+  .library-banner-content { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .banner-tile { margin-block: -10px; }
+  .banner-tile:nth-child(3) { --side-fade: linear-gradient(#000, #000); }
+  .banner-tile:nth-child(n + 3) { --row-fade: linear-gradient(transparent, #000 20px); }
+}
 .library-actions { display: flex; align-items: center; min-height: 76px; padding: 10px 16px; border-top: 1px solid #5b69736b; background: linear-gradient(180deg, #3a4651, #25303b 84%); }
 .hero-cta { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 10px 20px; border-radius: 3px; background: linear-gradient(100deg, #84bd25, #4f9516); color: #101d09; font: 750 1rem/1.35 system-ui, sans-serif; text-align: center; box-shadow: 0 2px 5px #12192170; }
 .hero-cta i { font-size: 23px; line-height: 1; }

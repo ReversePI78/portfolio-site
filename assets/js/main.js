@@ -74,6 +74,19 @@ const intro = document.querySelector('.steam-intro');
 const libraryPanel = intro.closest('.library-panel');
 const bannerContent = libraryPanel.querySelector('.library-banner-content');
 const libraryActions = libraryPanel.querySelector('.library-actions');
+
+// 파일명이 비슷한 PNG는 원본 화면 비율로 구분해 왼쪽부터 배치한다.
+const bannerTiles = [...bannerContent.querySelectorAll('.banner-tile')].slice(1);
+const bannerImages = bannerTiles.map(tile => tile.querySelector('img'));
+Promise.allSettled(bannerImages.map(image => image.decode())).then(() => {
+  if (!bannerImages.every(image => image.naturalHeight)) return;
+  const aspect = tile => {
+    const image = tile.querySelector('img');
+    return image.naturalWidth / image.naturalHeight;
+  };
+  bannerContent.append(...bannerTiles.sort((a, b) => aspect(b) - aspect(a)));
+});
+
 intro.hidden = false;
 bannerContent.inert = true;
 libraryActions.inert = true;
