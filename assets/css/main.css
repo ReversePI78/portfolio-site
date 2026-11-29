@@ -28,9 +28,16 @@ a { color: inherit; text-decoration: none; }
 .profile-name { display: inline-block; color: #fff; font: 600 24px/1.2 Poppins, sans-serif; }
 .profile-name:hover { color: #fff; }
 .profile-title { margin: 10px 0 0; color: var(--teal); font-size: 16px; }
-.social-links { display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
-.social-links a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #212431; color: #fff; font-size: 18px; }
-.social-links a[href]:hover { background: #7133a3; }
+.social-links { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+.social-links a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #212431; color: #fff; font-size: 18px; line-height: 1; }
+.social-links svg { width: 20px; height: 20px; }
+.social-links .github:is(:hover, :focus-visible) { background: #6e40aa; }
+.social-links .notion:is(:hover, :focus-visible) { background: #f5f3ee; color: #191a20; }
+.social-links .youtube:is(:hover, :focus-visible) { background: #c90016; }
+@media (prefers-reduced-motion: no-preference) {
+  .social-links a { transition: transform .18s ease, background-color .18s ease, color .18s ease; }
+  .social-links a:is(:hover, :focus-visible) { transform: scale(1.12); }
+}
 .nav-menu { padding-top: 30px; }
 .nav-menu ul { list-style: none; margin: 0; padding: 0; }
 .nav-menu a { display: flex; align-items: center; gap: 8px; padding: 12px 15px; margin-bottom: 8px; color: #a8a9b4; font-size: 15px; }
