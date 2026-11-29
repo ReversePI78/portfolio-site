@@ -23,8 +23,17 @@ a { color: inherit; text-decoration: none; }
 /* 프로필과 고정 목차 */
 .header { position: fixed; inset: 0 auto 0 0; z-index: 10; width: var(--sidebar-width); padding: 0 15px 90px; overflow-y: auto; background: var(--sidebar); }
 .profile { text-align: center; }
-.profile :is(.profile-photo, img) { display: grid; place-items: center; width: 120px; aspect-ratio: 1; margin: 15px auto; border: 8px solid #343a46; border-radius: 50%; background: #262a33; object-fit: cover; }
-.profile-photo { color: var(--muted); font-size: 38px; }
+.profile-photo {
+  display: block;
+  width: 124px;
+  height: 124px;
+  margin: 15px auto;
+  border: 3px solid #414956;
+  border-radius: 50%;
+  background: #262a33;
+  object-fit: cover;
+  object-position: center 8%;
+}
 .profile-name { display: inline-block; color: #fff; font: 600 24px/1.2 Poppins, sans-serif; }
 .profile-name:hover { color: #fff; }
 .profile-title { margin: 10px 0 0; color: var(--teal); font-size: 16px; }
