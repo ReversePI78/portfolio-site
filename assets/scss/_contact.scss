@@ -3,59 +3,50 @@
 
 .contact-panel {
   height: 100%;
-  padding: clamp(18px, 2.5vw, 30px);
-  border: 1px solid #525b70;
-  border-radius: 14px;
-  background: var(--alt);
-  box-shadow: 0 10px 26px #080b1138;
-  &:is(:hover, :focus-within) {
-    border-color: t.$accent-purple;
-  }
+  padding: t.$space-5;
+  @include m.surface;
 }
 .contact-heading {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: t.$space-3;
+  margin-bottom: t.$space-4;
   > i {
     @include m.grid-center;
     flex: none;
-    @include m.square(48px);
-    border-radius: 12px;
+    @include m.square(40px);
+    border-radius: t.$radius-md;
     background: #3c2d55;
     color: t.$accent-lavender;
-    font-size: 22px;
+    font-size: 18px;
   }
   h3 {
     margin: 0;
     color: var(--teal);
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
-    word-break: keep-all;
   }
 }
 .contact-panel a, .contact-phone {
   color: #f5f6fa;
-  font-size: 1.0625rem;
-  font-weight: 650;
+  font-size: 16px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 .contact-panel a {
   text-decoration: underline;
-  text-underline-offset: .2em;
-}
-.contact-panel a:hover {
-  color: t.$accent-lavender;
+  text-decoration-color: t.$section-border;
+  text-underline-offset: .25em;
 }
 .contact-social {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 12px;
+  gap: t.$space-2 t.$space-3;
   margin: 0;
   a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: t.$space-2;
   }
   a :is(i, svg) {
     flex: none;
@@ -65,15 +56,13 @@
   }
 }
 #footer {
-  padding: 15px;
+  padding: t.$space-4;
+  border-top: 1px solid t.$divider;
   background: var(--sidebar);
   text-align: center;
-  color: #eaebf0;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 12px;
   a {
     color: var(--yellow);
-  }
-  a:hover {
-    text-decoration: underline;
   }
 }

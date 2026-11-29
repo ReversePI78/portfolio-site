@@ -1,36 +1,49 @@
 @use 'tokens' as t;
 @use 'mixins' as m;
 
-/* 본문 */
+/* 본문 공통: 섹션 간격과 번호가 붙은 제목 */
+#main {
+  counter-reset: section;
+}
 #main > section:not(#hero) {
-  padding: 60px 0;
+  padding: clamp(64px, 8vw, 112px) 0;
+  border-top: 1px solid t.$divider;
 }
 #main > section > .container {
-  padding-inline: clamp(22px, 3vw, 40px);
+  max-width: 1120px;
+  padding-inline: clamp(20px, 3vw, 40px);
 }
 .section-alt {
-  background: var(--alt);
+  background: var(--body);
 }
 .section-title {
-  margin: 0 0 24px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #365571;
+  counter-increment: section;
+  display: flex;
+  align-items: baseline;
+  gap: t.$space-3;
+  margin: 0 0 clamp(24px, 3vw, 40px);
   color: t.$heading;
-  font: 700 clamp(28px, 2.5vw, 34px)/1.35 t.$system-font;
+  font: 700 clamp(28px, 2.6vw, 36px)/1.25 t.$system-font;
   text-align: left;
+  // &::before {
+  //   content: counter(section, decimal-leading-zero);
+  //   color: var(--teal);
+  //   @include m.mono-label(15px);
+  // }
 }
 
 .about-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  font: 400 15px/1.5 t.$system-font;
+  gap: t.$space-4;
+  font-size: 15px;
+  line-height: 1.5;
 }
 .about-card {
   --about-accent: #{t.$accent-blue};
   min-width: 0;
-  padding: clamp(16px, 2vw, 24px);
-  @include m.surface(12px);
+  padding: t.$space-5;
+  @include m.surface;
 }
 .about-awards {
   --about-accent: #f4ca83;
@@ -38,30 +51,31 @@
 .about-card-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0;
+  gap: t.$space-3;
+  margin: 0 0 t.$space-2;
   color: t.$heading;
   font-size: 17px;
   font-weight: 700;
   i {
-    display: grid;
+    @include m.grid-center;
     flex: none;
-    place-items: center;
-    @include m.square(34px);
-    border-radius: 8px;
+    @include m.square(36px);
+    border-radius: t.$radius-md;
     background: color-mix(in srgb, var(--about-accent) 12%, transparent);
     color: var(--about-accent);
+    font-size: 18px;
   }
 }
 .about-birthdate {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-top: t.$space-1;
   color: var(--about-accent);
 }
 .about-records {
   display: grid;
-  margin: 10px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   li {
@@ -69,8 +83,8 @@
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 4px 12px;
-    padding: 10px 0;
+    gap: t.$space-1 t.$space-3;
+    padding: t.$space-3 0;
   }
   li + li {
     border-top: 1px solid t.$surface-border;
@@ -84,8 +98,7 @@
 }
 .about-records strong {
   color: t.$heading;
-  font-weight: 650;
-  word-break: keep-all;
+  font-weight: 600;
 }
 .about-records li > div > span:not(.visually-hidden) {
   margin-top: 2px;
@@ -97,7 +110,7 @@
 }
 .about-records time {
   color: #bac8da;
-  font: 500 13px/1.5 ui-monospace, monospace;
+  @include m.mono-label(13px);
   white-space: nowrap;
 }
 @include m.up(lg) {

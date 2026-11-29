@@ -31,8 +31,14 @@
   object-fit: cover;
 }
 
-@mixin surface($radius) {
+@mixin surface($radius: tokens.$radius-lg) {
   border: 1px solid tokens.$surface-border;
   border-radius: $radius;
   background: tokens.$surface;
+}
+
+// 기술명·날짜·섹션 번호 같은 보조 라벨
+@mixin mono-label($size: 13px) {
+  font: 600 #{$size}/1.4 tokens.$mono-font;
+  letter-spacing: .04em;
 }

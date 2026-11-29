@@ -14,8 +14,15 @@ body {
   background: var(--body);
   color: var(--text);
   font-family: t.$body-font;
-  font-size: 18px;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -.01em;
   overflow-wrap: anywhere;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  letter-spacing: -.02em;
 }
 a {
   color: inherit;
@@ -23,5 +30,6 @@ a {
 }
 :focus-visible {
   outline: 2px solid var(--teal);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  border-radius: t.$radius-xs;
 }

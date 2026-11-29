@@ -46,6 +46,11 @@
 @keyframes steam-spin { to { transform: rotate(1turn); } }
 
 /* Steam 라이브러리형 홈 */
+@include m.up(lg) {
+  #hero {
+    min-height: min(100vh, 860px);
+  }
+}
 #hero {
   display: grid;
   align-items: center;
@@ -57,10 +62,11 @@
   isolation: isolate;
   width: min(100%, 1320px);
   margin-inline: auto;
-  background: #242d38;
+  overflow: hidden;
   border: 1px solid #36434f;
-  border-top: 5px solid #161d26;
-  box-shadow: 0 20px 52px #080b1166;
+  border-radius: t.$radius-lg;
+  background: #242d38;
+  box-shadow: 0 24px 48px #080b1159;
 }
 .library-banner {
   position: relative;
@@ -137,7 +143,7 @@
   display: flex;
   align-items: center;
   min-height: 76px;
-  padding: 10px 16px;
+  padding: t.$space-3 t.$space-5;
   border-top: 1px solid #5b69736b;
   background: linear-gradient(180deg, #3a4651, #25303b 84%);
 }
@@ -145,21 +151,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: t.$space-2;
   min-height: 48px;
-  padding: 10px 20px;
-  border-radius: 3px;
+  padding: t.$space-2 t.$space-5;
+  border-radius: t.$radius-md;
   background: linear-gradient(100deg, #84bd25, #4f9516);
   color: #101d09;
-  font: 750 1rem/1.35 t.$system-font;
+  font: 700 1rem/1.35 t.$system-font;
   text-align: center;
   box-shadow: 0 2px 5px #12192170;
   i {
-    font-size: 23px;
+    font-size: 22px;
     line-height: 1;
-  }
-  &:hover {
-    background: linear-gradient(100deg, #9cda3b, #76b82a);
-    color: #101d09;
   }
 }

@@ -1,5 +1,5 @@
 $theme: (
-  'sidebar-width': 300px,
+  'sidebar-width': 280px,
   'sidebar': #191c24,
   'body': #1d212b,
   'alt': #292f3d,
@@ -13,13 +13,34 @@ $theme: (
 $surface: #222b38;
 $surface-border: #384558;
 $section-border: #454b5a;
+$divider: #2a303c;
 $heading: #edf3fa;
 $accent-blue: #a2d0f0;
 $accent-purple: #bd8bff;
 $accent-lavender: #e2caff;
+$accent-orange: #ffab66;
 $filter-active: #6823a8;
-$system-font: system-ui, sans-serif;
-$body-font: Inconsolata, 'Noto Sans KR', monospace;
+$button-purple: #7133a3;
+
+// 본문은 한글 가독성이 좋은 Pretendard, 라벨·날짜 같은 보조 정보는 기존 Inconsolata를 사용합니다.
+$system-font: Pretendard Variable, Pretendard, system-ui, -apple-system, 'Noto Sans KR', sans-serif;
+$body-font: $system-font;
+$mono-font: Inconsolata, ui-monospace, monospace;
+
+// 모서리 반경: 4px 단위 체계. 원형은 프로필 사진에만 사용합니다.
+$radius-xs: 4px;  // 작은 배지
+$radius-sm: 6px;  // 칩, 세그먼트 버튼
+$radius-md: 8px;  // 버튼, 목차 항목, 아이콘 상자
+$radius-lg: 12px; // 카드, 패널
+
+// 간격: 4px 배수
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
 
 // Bootstrap 그리드에 맞추되, 배너의 기존 전환점은 따로 유지합니다.
 $breakpoints: (banner: 767px, md: 768px, lg: 992px, xl: 1200px);

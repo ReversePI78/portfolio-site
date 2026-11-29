@@ -10,7 +10,7 @@
   .library-panel:has(.steam-intro.is-finished) .library-reveal {
     animation: library-panel-pop .64s both;
   }
-  $reveal-offsets: ((up, y, 48px), (right, x, -48px), (left, x, 48px));
+  $reveal-offsets: ((up, y, 24px), (right, x, -24px), (left, x, 24px));
 
   @each $direction, $axis, $offset in $reveal-offsets {
     [data-reveal='#{$direction}'] {
@@ -18,7 +18,7 @@
     }
   }
   .motion-enter {
-    animation: reveal-in 1s cubic-bezier(.68, -.1, .27, 1.15);
+    animation: reveal-in .6s cubic-bezier(.2, .7, .2, 1);
   }
   .motion-enter:focus-within {
     animation: none;
