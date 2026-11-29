@@ -1,0 +1,27 @@
+@use 'tokens' as t;
+
+:root {
+  color-scheme: dark;
+
+  @each $name, $value in t.$theme {
+    --#{$name}: #{$value};
+  }
+
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--body);
+  color: var(--text);
+  font-family: t.$body-font;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}

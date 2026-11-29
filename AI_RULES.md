@@ -3,10 +3,10 @@
 ## 현재 상태와 기술 구성
 - BootstrapMade iPortfolio 무료판을 바탕으로 한 개인 취업 포트폴리오 프로젝트입니다.
 - 현재 화면에는 원본 템플릿의 예시 인물, 예시 경력, 예시 이미지가 들어 있습니다. 실제 사용자의 정보로 취급하지 마세요.
-- HTML, Bootstrap 5, CSS, 일반 JavaScript를 사용합니다. 사용자 요청 없이 React 등으로 다시 작성하지 마세요.
-- index.html이 메인 페이지이며, assets/css/main.css와 assets/js/main.js에서 스타일과 동작을 관리합니다.
+- HTML, Bootstrap 5, SCSS, 일반 JavaScript를 사용합니다. 사용자 요청 없이 React 등으로 다시 작성하지 마세요.
+- index.html이 메인 페이지이며, assets/scss/main.scss와 섹션별 Sass 모듈에서 스타일을, assets/js/main.js에서 동작을 관리합니다.
 - portfolio-details.html 등 다른 HTML은 원본 템플릿의 상세 페이지 예시입니다.
-- package.json의 npm run dev는 Vite 개발 서버를 실행합니다. npm run build는 원본 HTML과 에셋 경로를 보존한 정적 배포 파일을 dist에 만듭니다.
+- Vite는 개발 중 SCSS를 처리합니다. 정적 빌드는 dist/assets/css/main.css를 생성하고 배포 HTML이 해당 CSS를 참조하게 합니다.
 
 ## 사용자 목적과 선호
 - Unity 게임 클라이언트 개발자 취업을 위한 이력서, 자기소개서, 프로젝트 포트폴리오를 보여줍니다.

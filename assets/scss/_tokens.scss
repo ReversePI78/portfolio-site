@@ -1,0 +1,25 @@
+$theme: (
+  'sidebar-width': 300px,
+  'sidebar': #191c24,
+  'body': #1d212b,
+  'alt': #292f3d,
+  'text': #d5ced9,
+  'muted': #a8afbf,
+  'purple': #a74ded,
+  'yellow': #ffda4c,
+  'teal': #0be8c6,
+);
+
+$surface: #222b38;
+$surface-border: #384558;
+$section-border: #454b5a;
+$heading: #edf3fa;
+$accent-blue: #a2d0f0;
+$accent-purple: #bd8bff;
+$accent-lavender: #e2caff;
+$filter-active: #6823a8;
+$system-font: system-ui, sans-serif;
+$body-font: Inconsolata, 'Noto Sans KR', monospace;
+
+// Bootstrap 그리드에 맞추되, 배너의 기존 전환점은 따로 유지합니다.
+$breakpoints: (banner: 767px, md: 768px, lg: 992px, xl: 1200px);

@@ -1,0 +1,107 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+/* 본문 */
+#main > section:not(#hero) {
+  padding: 60px 0;
+}
+#main > section > .container {
+  padding-inline: clamp(22px, 3vw, 40px);
+}
+.section-alt {
+  background: var(--alt);
+}
+.section-title {
+  margin: 0 0 24px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #365571;
+  color: t.$heading;
+  font: 700 clamp(28px, 2.5vw, 34px)/1.35 t.$system-font;
+  text-align: left;
+}
+
+.about-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  font: 400 15px/1.5 t.$system-font;
+}
+.about-card {
+  --about-accent: #{t.$accent-blue};
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  @include m.surface(12px);
+}
+.about-awards {
+  --about-accent: #f4ca83;
+}
+.about-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: t.$heading;
+  font-size: 17px;
+  font-weight: 700;
+  i {
+    display: grid;
+    flex: none;
+    place-items: center;
+    @include m.square(34px);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--about-accent) 12%, transparent);
+    color: var(--about-accent);
+  }
+}
+.about-birthdate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--about-accent);
+}
+.about-records {
+  display: grid;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 10px 0;
+  }
+  li + li {
+    border-top: 1px solid t.$surface-border;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+}
+.about-records strong, .about-records li > div > span:not(.visually-hidden) {
+  display: block;
+}
+.about-records strong {
+  color: t.$heading;
+  font-weight: 650;
+  word-break: keep-all;
+}
+.about-records li > div > span:not(.visually-hidden) {
+  margin-top: 2px;
+  color: #b8c7db;
+  font-size: 13px;
+}
+.about-awards .about-records li > div > span:not(.visually-hidden) {
+  color: var(--about-accent);
+}
+.about-records time {
+  color: #bac8da;
+  font: 500 13px/1.5 ui-monospace, monospace;
+  white-space: nowrap;
+}
+@include m.up(lg) {
+  .about-overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

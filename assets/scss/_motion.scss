@@ -1,0 +1,75 @@
+@use 'mixins' as m;
+
+@include m.motion {
+  :root {
+    scroll-behavior: smooth;
+  }
+  #main > section {
+    overflow-x: clip;
+  }
+  .library-panel:has(.steam-intro.is-finished) .library-reveal {
+    animation: library-panel-pop .64s both;
+  }
+  $reveal-offsets: ((up, y, 48px), (right, x, -48px), (left, x, 48px));
+
+  @each $direction, $axis, $offset in $reveal-offsets {
+    [data-reveal='#{$direction}'] {
+      --reveal-#{$axis}: #{$offset};
+    }
+  }
+  .motion-enter {
+    animation: reveal-in 1s cubic-bezier(.68, -.1, .27, 1.15);
+  }
+  .motion-enter:focus-within {
+    animation: none;
+  }
+  .scroll-top {
+    opacity: 0;
+    transition: opacity .4s, visibility .4s;
+  }
+  .scroll-top.active {
+    opacity: 1;
+  }
+}
+
+@keyframes library-panel-pop {
+  0% {
+    opacity: 0;
+    transform: scale(.55);
+    animation-timing-function: cubic-bezier(.4, 0, .35, 1);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.035);
+    animation-timing-function: ease-in-out;
+  }
+  83% {
+    opacity: 1;
+    transform: scale(.995);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--reveal-x, 0px), var(--reveal-y, 0px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@include m.motion(reduce) {
+  .header, .steam-intro.is-finished {
+    transition: none;
+  }
+  .steam-intro-mark::before {
+    animation: none;
+  }
+}

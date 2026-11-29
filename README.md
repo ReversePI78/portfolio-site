@@ -16,6 +16,12 @@ Unity 게임 클라이언트 개발자 취업용 단일 페이지입니다. 홈,
 - 정적 파일 빌드: npm run build
 - 빌드 미리보기: npm run preview
 
+## 스타일 수정
+
+- 사이트 스타일의 진입점은 `assets/scss/main.scss`입니다. 섹션별 `_*.scss` 파일에서 스타일을, `_tokens.scss`에서 색상·글꼴·반응형 기준을 수정합니다.
+- 개발 미리보기에서는 Vite가 SCSS를 처리합니다. 정적 빌드는 `dist/assets/css/main.css`를 생성하므로 배포 결과에는 Sass가 필요하지 않습니다.
+- Bootstrap과 Bootstrap Icons의 CSS는 `assets/vendor/`에 있는 원본을 그대로 사용합니다.
+
 ## Dyad에서 열기
 
 Import App에서 이 폴더를 선택하세요. 파일을 원래 폴더에서 사용하도록 설정하고, 설치 명령은 npm install, 시작 명령은 npm run dev로 사용합니다.

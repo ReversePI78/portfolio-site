@@ -1,0 +1,165 @@
+@use 'sass:map';
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+/* 라이브러리 패널 안의 Steam 로딩 */
+.steam-intro {
+  &:not([hidden]) {
+    @include m.grid-center;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #06090e;
+  }
+  &.is-finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .38s ease-out, visibility .38s;
+  }
+}
+.steam-intro-mark {
+  position: relative;
+  width: clamp(100px, 12vw, 150px);
+  aspect-ratio: 1;
+  padding: 10px;
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid #273340;
+    border-top-color: #26a7ff;
+    border-right-color: #137ed2;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 3px #259ffc44);
+    animation: steam-spin 1.05s linear infinite;
+  }
+}
+.steam-intro.is-finished .steam-intro-mark::before {
+  animation-play-state: paused;
+}
+@keyframes steam-spin { to { transform: rotate(1turn); } }
+
+/* Steam 라이브러리형 홈 */
+#hero {
+  display: grid;
+  align-items: center;
+  padding: clamp(48px, 6vw, 80px) clamp(16px, 3.4vw, 54px);
+  background: radial-gradient(ellipse at 55% 31%, #25323f, #151c25 76%);
+}
+.library-panel {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  background: #242d38;
+  border: 1px solid #36434f;
+  border-top: 5px solid #161d26;
+  box-shadow: 0 20px 52px #080b1166;
+}
+.library-banner {
+  position: relative;
+  height: clamp(298px, 31vw + 48px, 468px);
+  isolation: isolate;
+  background: #17232d;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, #11192138, transparent 32%);
+  }
+}
+.library-banner-content {
+  --bleed: 48px;
+  --half-column: 12.5cqw;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.banner-tile {
+  /* 앞 이미지가 끝나기 전에 다음 이미지의 페이드가 끝나도록 넉넉히 겹친다. */
+  --seam: calc(50% - var(--half-column));
+  --side-fade: linear-gradient(95deg, transparent calc(var(--seam) - 18px), #000 calc(var(--seam) + 18px));
+  --row-fade: linear-gradient(#000, #000);
+  position: relative;
+  margin-inline: calc(-1 * var(--bleed));
+  mask-image: var(--side-fade), var(--row-fade);
+  mask-composite: intersect;
+
+  &:first-child {
+    --side-fade: linear-gradient(#000, #000);
+  }
+
+  img {
+    @include m.cover-media;
+    object-position: var(--focus);
+  }
+
+  $focus-points: (1: 10% 50%, 2: 74% 55%, 3: 8% 42%, 4: 51% 60%);
+
+  @each $index, $focus in $focus-points {
+    &:nth-child(#{$index}) {
+      --focus: #{$focus};
+    }
+  }
+}
+@media (max-width: map.get(t.$breakpoints, banner)) {
+  .library-banner {
+    height: clamp(298px, 83vw, 468px);
+  }
+  .library-banner-content {
+    --bleed: 32px;
+    --half-column: 25cqw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .banner-tile {
+    margin-block: -12px;
+  }
+  .banner-tile:nth-child(3) {
+    --side-fade: linear-gradient(#000, #000);
+  }
+  .banner-tile:nth-child(n + 3) {
+    --row-fade: linear-gradient(transparent 4px, #000 20px);
+  }
+}
+.library-actions {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  padding: 10px 16px;
+  border-top: 1px solid #5b69736b;
+  background: linear-gradient(180deg, #3a4651, #25303b 84%);
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 3px;
+  background: linear-gradient(100deg, #84bd25, #4f9516);
+  color: #101d09;
+  font: 750 1rem/1.35 t.$system-font;
+  text-align: center;
+  box-shadow: 0 2px 5px #12192170;
+  i {
+    font-size: 23px;
+    line-height: 1;
+  }
+  &:hover {
+    background: linear-gradient(100deg, #9cda3b, #76b82a);
+    color: #101d09;
+  }
+}

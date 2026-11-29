@@ -1,0 +1,135 @@
+@use 'mixins' as m;
+
+/* 프로필과 고정 목차 */
+.header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  width: var(--sidebar-width);
+  padding: 0 15px 90px;
+  overflow-y: auto;
+  background: var(--sidebar);
+}
+.profile {
+  text-align: center;
+}
+.profile-photo {
+  display: block;
+  @include m.square(112px);
+  margin: 15px auto;
+  border: 3px solid #414956;
+  border-radius: 50%;
+  background: #262a33;
+  object-fit: contain;
+  object-position: center;
+}
+.profile-name {
+  display: inline-block;
+  color: #fff;
+  font: 600 24px/1.2 Poppins, sans-serif;
+  &:hover {
+    color: #fff;
+  }
+}
+.profile-title {
+  margin: 10px 0 0;
+  color: var(--teal);
+  font-size: 16px;
+}
+.social-links {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+  a {
+    @include m.grid-center;
+    @include m.square(36px);
+    border-radius: 50%;
+    background: #212431;
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+  }
+  svg {
+    @include m.square(20px);
+  }
+
+  $brands: (
+    (github, #6e40aa, null),
+    (notion, #f5f3ee, #191a20),
+    (youtube, #c90016, null),
+  );
+
+  @each $brand, $background, $foreground in $brands {
+    .#{$brand}:is(:hover, :focus-visible) {
+      background: $background;
+      color: $foreground;
+    }
+  }
+
+  @include m.motion {
+    a {
+      transition: transform .18s ease, background-color .18s ease, color .18s ease;
+    }
+    a:is(:hover, :focus-visible) {
+      transform: scale(1.12);
+    }
+  }
+}
+
+.nav-menu {
+  padding-top: 30px;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #a8a9b4;
+    font-size: 15px;
+  }
+  i {
+    width: 25px;
+    color: #858798;
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+  }
+  a:is(.active, :hover) {
+    color: #fff;
+  }
+  a:is(.active, :hover) i {
+    color: var(--purple);
+  }
+}
+.header-toggle, .scroll-top {
+  @include m.grid-center;
+  position: fixed;
+  right: 15px;
+  z-index: 12;
+  @include m.square(40px);
+  border: 0;
+  border-radius: 50%;
+  background: #7133a3;
+  color: #fff;
+  font-size: 23px;
+}
+.header-toggle {
+  top: 15px;
+}
+.scroll-top {
+  bottom: 15px;
+  visibility: hidden;
+  &.active {
+    visibility: visible;
+  }
+}
+.scroll-top:hover, .header-toggle:hover {
+  background: #8642be;
+  color: #fff;
+}
