@@ -6,6 +6,19 @@ Unity 게임 클라이언트 개발자 취업용 단일 페이지입니다. 홈,
 
 새 컴퓨터에서 GitHub 저장소를 작업 대상으로 선택하거나, 복제한 `portfolio-site` 폴더를 로컬 AI 에이전트에서 엽니다. 그 상태에서 **“처음 시작할 때 세팅 해줘”**라고 요청하면 [AGENTS.md](AGENTS.md)의 절차에 따라 설치, 로컬 실행, Dyad 가져오기를 진행합니다. 아직 저장소를 열지 않았다면 요청에 [저장소 URL](https://github.com/ReversePI78/portfolio-site)도 포함합니다.
 
+## 공개 사이트 공유
+
+공유 주소: **https://reversepi78.github.io/portfolio-site/**
+
+이 주소를 보내면 다른 사람이 브라우저에서 포트폴리오를 볼 수 있습니다. 로컬 개발 서버나 Dyad를 켜둘 필요는 없습니다.
+
+- 링크 위치: 저장소의 **Settings → Pages → Visit site** 또는 위 공유 주소를 사용합니다.
+- 자동 갱신: 수정 내용을 GitHub의 main 브랜치에 올리면 [배포 작업](https://github.com/ReversePI78/portfolio-site/actions/workflows/deploy-pages.yml)이 npm ci와 npm run build를 실행하고 dist/를 게시합니다.
+- 배포 상태: GitHub **Actions → GitHub Pages 배포**에서 확인합니다. 성공한 뒤 공개 사이트를 새로고침하면 변경 내용이 표시됩니다.
+- 수동 재배포: 같은 작업의 **Run workflow**에서 main을 선택합니다.
+- 배포 설정: **Settings → Pages → Build and deployment → Source**는 **GitHub Actions**를 사용합니다. 배포 절차는 [deploy-pages.yml](.github/workflows/deploy-pages.yml)에 있습니다.
+- dist/는 빌드 결과이므로 저장소에 직접 추가하지 않습니다.
+
 ## 내용 채우기
 
 - `index.html`에서 `[이름]`처럼 대괄호로 표시된 안내 문구를 실제 내용으로 바꿉니다. 이름은 왼쪽 프로필과 홈에 각각 표시됩니다.
