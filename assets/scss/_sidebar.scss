@@ -67,6 +67,7 @@
   // 마우스를 올리거나 키보드로 포커스하면 각 서비스의 대표 색으로 바뀝니다.
   $brands: (
     (github, #6e40aa, null),
+    (itchio, #fa5c5c, #191a20),
     (notion, #f5f3ee, #191a20),
     (youtube, #c90016, null),
   );
@@ -95,7 +96,7 @@
     padding: 0;
     list-style: none;
   }
-  a {
+  :is(a, button) {
     display: flex;
     align-items: center;
     gap: t.$space-3;
@@ -113,12 +114,12 @@
     line-height: 1;
     text-align: center;
   }
-  a.active {
+  :is(a.active, button[aria-current='location']) {
     background: color-mix(in srgb, var(--purple) 14%, transparent);
     color: #fff;
     font-weight: 600;
   }
-  a.active i {
+  :is(a.active, button[aria-current='location']) i {
     color: var(--purple);
   }
 }

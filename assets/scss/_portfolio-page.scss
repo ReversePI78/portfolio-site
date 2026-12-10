@@ -8,9 +8,9 @@
 }
 .portfolio-page-shell {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1560px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 40px);
+  padding-inline: clamp(12px, 1.6vw, 24px);
 }
 .portfolio-page-bar {
   border-bottom: 1px solid t.$divider;
@@ -95,11 +95,18 @@
 .portfolio-page-details > .portfolio-page-detail {
   margin: 0;
 }
+.portfolio-page-with-toc:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: t.$space-4;
+  align-items: start;
+}
 .portfolio-page-detail-heading {
   padding-bottom: t.$space-4;
   border-bottom: 1px solid t.$surface-border;
   h2 {
     margin: 0;
+    scroll-margin-top: t.$space-5;
     color: var(--yellow);
     font-size: clamp(24px, 3vw, 32px);
     font-weight: 700;
@@ -108,6 +115,177 @@
 .portfolio-page-content {
   min-height: clamp(160px, 22vw, 240px);
   padding-top: t.$space-5;
+}
+.portfolio-case-study {
+  // 본문 폭 55%에 노션 PDF 기준 폭(604px)의 45%를 더합니다.
+  --case-figure-width: calc(55% + 272px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: t.$space-7;
+  h3, h4, h5 {
+    margin: 0 0 t.$space-3;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  h3 {
+    color: var(--yellow);
+    font-size: 22px;
+  }
+  h4 {
+    scroll-margin-top: t.$space-5;
+    color: t.$heading;
+    font-size: clamp(19px, 2.5vw, 24px);
+  }
+  h5 {
+    color: t.$heading;
+    font-size: 17px;
+  }
+  code { color: t.$accent-blue; }
+}
+.portfolio-case-intro, .portfolio-case-gallery {
+  display: grid;
+  align-items: start;
+  gap: t.$space-4;
+  grid-template-columns: minmax(0, 1fr);
+}
+.portfolio-case-intro { gap: t.$space-5; }
+.portfolio-case-cover, .portfolio-case-figure :is(img, video) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid t.$surface-border;
+  border-radius: t.$radius-md;
+  background: var(--body);
+}
+.portfolio-case-facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: t.$space-2 t.$space-3;
+  margin: 0;
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+}
+.portfolio-case-links {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin: 0;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: t.$space-2;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding-inline: t.$space-3;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+.portfolio-case-implementation > h3 {
+  margin-bottom: t.$space-5;
+  font-size: clamp(30px, 4vw, 40px);
+}
+.portfolio-case-toc {
+  @include m.surface;
+  padding: t.$space-2;
+  background: var(--sidebar);
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: t.$space-2;
+    margin: t.$space-1 t.$space-1 t.$space-3;
+    color: t.$heading;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  ul { gap: t.$space-2; }
+  button {
+    width: 100%;
+    padding: t.$space-2;
+    border: 1px solid t.$surface-border;
+    background: var(--body);
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: start;
+    &[aria-current='location'] { border-color: t.$accent-purple; }
+  }
+}
+.portfolio-case-section + .portfolio-case-section {
+  margin-top: t.$space-6;
+  padding-top: t.$space-6;
+  border-top: 1px solid t.$surface-border;
+}
+.portfolio-case-section > h5 { margin-top: t.$space-5; }
+.portfolio-case-note { color: var(--muted); }
+.portfolio-case-section > .portfolio-case-figure {
+  max-width: var(--case-figure-width);
+  &--narrow { max-width: min(var(--case-figure-width), 480px); }
+  &--compact { max-width: calc(var(--case-figure-width) * .9); }
+}
+.portfolio-case-figure {
+  margin: 0 0 t.$space-4;
+  a { display: block; }
+  video {
+    aspect-ratio: var(--demo-aspect-ratio, 16 / 9);
+    object-fit: contain;
+  }
+  figcaption {
+    margin-top: t.$space-2;
+    color: var(--muted);
+    font-size: 14px;
+  }
+}
+.portfolio-case-gallery {
+  margin-bottom: t.$space-4;
+  > div > .portfolio-case-figure:last-child { margin-bottom: 0; }
+  > .portfolio-case-figure { margin: 0; }
+}
+.portfolio-case-gallery--comparison { max-width: var(--case-figure-width); }
+.portfolio-case-table {
+  width: 100%;
+  margin: 0 0 t.$space-4;
+  font-size: clamp(13px, 1.5vw, 15px);
+  :is(th, td) {
+    padding: t.$space-2 clamp(4px, 1vw, 12px);
+    border: 1px solid t.$surface-border;
+    text-align: start;
+    vertical-align: top;
+  }
+  thead { background: var(--body); }
+}
+.portfolio-case-metrics {
+  font-variant-numeric: tabular-nums;
+  :is(th, td):not(:first-child) { text-align: end; }
+  strong { color: var(--teal); }
+}
+.portfolio-case-disclosure {
+  min-width: 0;
+  border: 1px solid t.$surface-border;
+  border-radius: t.$radius-md;
+  background: var(--body);
+  margin-bottom: t.$space-4;
+  padding-inline: t.$space-3;
+  &[open] { padding-bottom: t.$space-3; }
+  summary {
+    padding-block: t.$space-3;
+    color: t.$accent-lavender;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  pre {
+    max-height: 28rem;
+    margin: 0 0 t.$space-4;
+    padding: t.$space-3;
+    overflow: auto;
+    border: 1px solid t.$surface-border;
+    border-radius: t.$radius-sm;
+    background: t.$surface;
+    font: 14px/1.6 t.$mono-font;
+    letter-spacing: normal;
+  }
+  > :last-child { margin-bottom: 0; }
 }
 .portfolio-page-footer {
   padding-block: t.$space-4;
@@ -119,6 +297,41 @@
 
 @include m.up(md) {
   .portfolio-page-nav { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .portfolio-case-intro { grid-template-columns: minmax(0, min(50.5%, 580px)) minmax(0, 1fr); }
+  .portfolio-case-gallery--with-settings {
+    // 설정 캡처의 너비를 유지하고 남는 공간을 시연 영상에 배정합니다.
+    --settings-space: calc(min(100%, var(--case-figure-width)) - #{t.$space-6});
+    column-gap: t.$space-6;
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--settings-space) * var(--settings-column-1)));
+    &[data-columns='3'] {
+      --settings-space: calc(min(100%, var(--case-figure-width)) - 2 * #{t.$space-6});
+      grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--settings-space) * var(--settings-column-1))) minmax(0, calc(var(--settings-space) * var(--settings-column-2)));
+    }
+  }
+  .portfolio-case-gallery--demos {
+    column-gap: t.$space-4;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    &[data-columns='2'] {
+      // 시야 확보 시연의 3열 중 두 칸과 같은 너비입니다.
+      max-width: calc((200% - t.$space-4) / 3);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .portfolio-case-gallery--comparison { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); }
+}
+@include m.up(lg) {
+  .portfolio-page-with-toc:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) clamp(168px, 14vw, 224px);
+    grid-template-areas: 'detail toc';
+  }
+  .portfolio-page-with-toc > .portfolio-page-detail { grid-area: detail; }
+  .portfolio-case-toc {
+    position: sticky;
+    top: t.$space-5;
+    grid-area: toc;
+    max-height: calc(100dvh - #{t.$space-7});
+    overflow-y: auto;
+  }
 }
 @include m.motion {
   .portfolio-page-detail:not([hidden]) {

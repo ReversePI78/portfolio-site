@@ -57,27 +57,1476 @@
         </div>
         <div class="portfolio-page-content"></div>
       </article>
-      <article id="infect-stellar" class="story-panel portfolio-page-detail" aria-labelledby="detail-infect-title">
-        <div class="portfolio-page-detail-heading">
-          <span class="project-tech">프로젝트</span>
-          <h2 id="detail-infect-title" lang="en">Infect Stellar</h2>
-        </div>
-        <div class="portfolio-page-content"></div>
-      </article>
-      <article id="pomunculus" class="story-panel portfolio-page-detail" aria-labelledby="detail-pomunculus-title" hidden>
-        <div class="portfolio-page-detail-heading">
-          <span class="project-tech">프로젝트</span>
-          <h2 id="detail-pomunculus-title" lang="en">Pomunculus</h2>
-        </div>
-        <div class="portfolio-page-content"></div>
-      </article>
-      <article id="tunic" class="story-panel portfolio-page-detail" aria-labelledby="detail-tunic-title" hidden>
-        <div class="portfolio-page-detail-heading">
-          <span class="project-tech">프로젝트</span>
-          <h2 id="detail-tunic-title">Tunic 모작</h2>
-        </div>
-        <div class="portfolio-page-content"></div>
-      </article>
+      <div id="infect-stellar" class="portfolio-page-with-toc">
+        <nav class="nav-menu portfolio-case-toc" aria-labelledby="infect-stellar-toc-title">
+          <h2 id="infect-stellar-toc-title"><i class="bi bi-list-ul" aria-hidden="true"></i> 목차</h2>
+          <ul>
+            <li><button type="button" aria-controls="detail-infect-title">프로젝트 개요</button></li>
+            <li><button type="button" aria-controls="infect-stellar-snapshots">① 스냅샷 보간·외삽을 통한 원격 플레이어 재생</button></li>
+            <li><button type="button" aria-controls="infect-stellar-packing">② 비트 패킹과 바이너리 패킹을 활용한 송수신 데이터 최적화</button></li>
+            <li><button type="button" aria-controls="infect-stellar-serialization">③ 관전 대상과의 거리에 따른 직렬화 빈도 조정</button></li>
+          </ul>
+        </nav>
+        <article class="story-panel portfolio-page-detail" aria-labelledby="detail-infect-title">
+          <div class="portfolio-page-detail-heading">
+            <span class="project-tech">프로젝트</span>
+            <h2 id="detail-infect-title" tabindex="-1" lang="en">Infect Stellar</h2>
+          </div>
+          <div class="portfolio-page-content portfolio-case-study">
+            <section class="portfolio-case-intro" aria-labelledby="infect-stellar-overview">
+              <img class="portfolio-case-cover" src="assets/img/portfolio/infect-stellar/cover.png" width="1280" height="720" loading="lazy" decoding="async" alt="우주에서 아이템을 든 우주인 두 명이 그려진 Infect Stellar 표지">
+              <div>
+                <h3 id="infect-stellar-overview">프로젝트 소개</h3>
+                <p><strong lang="en">INFECTSTELLA</strong>는 우주 기지에서 아이템을 모아 팔아 목표 골드를 벌고 탈출하는 1인칭 시점의 리썰류 멀티플레이 게임입니다.</p>
+                <dl class="portfolio-case-facts">
+                  <dt>개발 기간</dt>
+                  <dd><time datetime="2026-10-12">2026.10.12</time>–<time datetime="2026-10-23">10.23</time> (2주)</dd>
+                  <dt>개발 환경</dt>
+                  <dd>Unity · C#</dd>
+                  <dt>개발 인원</dt>
+                  <dd>3인 · <strong>심지태</strong>, 김현준, 진희진(팀장)</dd>
+                  <dt>담당 역할</dt>
+                  <dd>플레이어 구현</dd>
+                </dl>
+              </div>
+              <div class="social-links portfolio-case-links" role="group" aria-label="Infect Stellar 외부 링크">
+                <a class="github" href="https://github.com/ReversePI78/Infectstellar_NetworkTeamProject" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                <a class="itchio" href="https://enzeun.itch.io/infectstella" target="_blank" rel="noopener"><i class="bi bi-controller" aria-hidden="true"></i> itch.io</a>
+                <a class="youtube" href="https://youtu.be/Pape22NTAmo" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> 트레일러</a>
+                <a class="notion" href="https://app.notion.com/p/40aa2b6210b380459e31e1049f22a7f2" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="m3 5 14-2 4 3v14L7 22l-4-3V5Zm0 0 4 3 14-2M7 8v14"/>
+                    <path d="M10 17.5h3m-2 0v-7m-1.3 0h2l5 6.5v-7m-1.3 0h2.6"/>
+                  </svg>
+                  Notion
+                </a>
+              </div>
+            </section>
+
+            <section class="portfolio-case-implementation" aria-labelledby="infect-stellar-implementation">
+              <h3 id="infect-stellar-implementation">주요 구현 내용</h3>
+              <section class="portfolio-case-section" aria-labelledby="infect-stellar-snapshots">
+                <h4 id="infect-stellar-snapshots" tabindex="-1">① 스냅샷 보간·외삽을 통한 원격 플레이어 재생</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/snapshot-purpose.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/snapshot-purpose.png" width="2400" height="786" loading="lazy" decoding="async" alt="수신한 위치를 바로 적용하는 방식과 스냅샷 사이를 보간하는 방식 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>PUN의 기본 동기화 컴포넌트인 <code>PhotonTransformView</code>를 검토할 때, 원격 캐릭터의 재생 품질과 반복 전송량을 함께 고려해야 했음. 수신한 위치를 도착할 때마다 바로 적용하면, 원격 캐릭터가 <strong>중간 위치를 거치지 않고 다음 위치로 튀어 보임</strong>. 플레이어 상태를 매번 필드 8개로 나눠 보내는 방식은 반복 전송할 데이터도 늘림.</p>
+                <p><strong>해결</strong></p>
+                <p>위치·몸 회전·시선·이동 상태·방향·웅크림·속도를 같은 시각에 기록해 스냅샷으로 묶음. 수신 측은 <strong>두 기록 사이의 위치를 보간</strong>하고, 재생 시각이 최신 기록을 지나면 마지막 속도로 위치를 외삽함. 몸의 움직임·시선·이동 상태는 같은 재생 시점에 반영함. 전송 형식은 이동 상태·방향·웅크림을 1바이트로 패킹하고, 전체 스냅샷을 <strong>41바이트 배열 한 항목</strong>으로 보내도록 정의함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/snapshot-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/snapshot-structure.png" width="2360" height="1160" loading="lazy" decoding="async" alt="로컬 스냅샷 기록, PUN2 송신, 원격 재생 버퍼와 캐릭터 갱신 흐름">
+                  </a>
+                </figure>
+                <p>로컬에서 위치·회전·이동 상태를 스냅샷으로 기록함. 원격에서는 PUN2로 받은 스냅샷을 버퍼에 쌓고, 재생 시각에 맞춰 캐릭터의 위치·시선·이동 상태를 갱신함.</p>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/snapshot-buffer.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/snapshot-buffer.png" width="1600" height="418" loading="lazy" decoding="async" alt="수신한 스냅샷 S1부터 S4까지를 시각 순서대로 재생 버퍼에 저장">
+                  </a>
+                </figure>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/snapshot-interpolation.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/snapshot-interpolation.png" width="1600" height="556" loading="lazy" decoding="async" alt="두 수신 기록 사이의 시각을 기준으로 위치와 각도를 보간하는 방식">
+                  </a>
+                </figure>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/snapshot-extrapolation.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/snapshot-extrapolation.png" width="1600" height="556" loading="lazy" decoding="async" alt="최신 기록을 지난 재생 시각에서 마지막 속도로 위치를 외삽하는 방식">
+                  </a>
+                </figure>
+                <p><strong>보간</strong> — <code>PhotonNetwork.Time − 0.1초</code>를 기준으로 두 기록 사이의 위치와 각도를 보간함. 이동 상태·방향·웅크림은 앞쪽 기록의 값을 사용함.</p>
+                <p><strong>외삽</strong> — 재생 시각이 최신 기록을 지나면 마지막 속도로 위치만 예측함. 외삽 시간은 <strong>최대 0.1초</strong>로 제한하고, 회전과 이동 상태는 마지막 수신 값을 유지함.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>위치·회전 보간 — 재생 시각의 진행도에 따라 위치와 각도를 계산하고 앞쪽 기록의 이동 상태를 유지함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>private PlayerSnapShot InterpolateSnapShot(PlayerSnapShot from, PlayerSnapShot to, double playbackTime)
+{
+    double interval = to.Time - from.Time; // 두 스냅샷이 기록된 시각 사이의 간격(초).
+    // 두 스냅샷 사이에서 재생이 진행된 비율(0은 from, 1은 to).
+    // progress : 시작 기록부터 현재 재생할 시간 시각까지 지난 시간(playbackTime - from.Time)을 두 기록 사이의 전체 시간(interval)으로 나눠, 얼마나 진행했는지 계산한 비율.
+    float progress = Mathf.Clamp01((float)((playbackTime - from.Time) / interval));
+
+    // 위치와 회전을 진행도에 맞춰 보간값을 설정
+    Vector3 position = Vector3.Lerp(from.Position, to.Position, progress);
+    float yRotation = Mathf.LerpAngle(from.YRotation, to.YRotation, progress);
+    float viewPitch = Mathf.LerpAngle(from.ViewPitch, to.ViewPitch, progress);
+
+    double evaluatedTime = Math.Max(from.Time, playbackTime);
+
+    // 상태·방향·웅크림은 앞쪽 기록의 값을 유지한다.
+    return new PlayerSnapShot(
+        evaluatedTime,
+        position, yRotation, viewPitch,
+        from.State, from.MoveDirection, from.IsCrouching,
+        from.Velocity);
+}</code></pre>
+                  <p><strong>위치 외삽 — 마지막 속도로 위치를 예측하고 예측 시간을 최대 0.1초로 제한함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>private PlayerSnapShot ExtrapolateSnapShot(PlayerSnapShot latest, double playbackTime)
+{
+    // 마지막 기록 이후 지난 시간을 0~0.1초로 제한한다.
+    float extrapolationTime = Mathf.Clamp((float)(playbackTime - latest.Time), 0f, c_maxExtrapolationTime);
+
+    // 마지막 수신 위치에 속도 × 예측 시간을 더한다.
+    Vector3 position = latest.Position + latest.Velocity * extrapolationTime;
+    double evaluatedTime = latest.Time + extrapolationTime;
+
+    // 위치만 예측하고 나머지는 마지막 수신 값을 유지한다.
+    return new PlayerSnapShot(
+        evaluatedTime,
+        position, latest.YRotation, latest.ViewPitch,
+        latest.State, latest.MoveDirection, latest.IsCrouching,
+        latest.Velocity);
+}</code></pre>
+                </details>
+                <h5><strong>[시연]</strong></h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--demos" data-columns="3">
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="853" height="480" poster="assets/img/portfolio/infect-stellar/remote-movement.webp" src="assets/img/portfolio/infect-stellar/remote-movement.webm" aria-label="네트워크에서 원격 플레이어가 이동하는 화면"></video>
+                    <figcaption><strong>일반 이동</strong></figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/infect-stellar/remote-jump.webp" src="assets/img/portfolio/infect-stellar/remote-jump.webm" aria-label="네트워크에서 원격 플레이어가 이동하며 점프하는 화면"></video>
+                    <figcaption><strong>이동 + 점프</strong></figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/infect-stellar/remote-crouch.webp" src="assets/img/portfolio/infect-stellar/remote-crouch.webm" aria-label="네트워크에서 원격 플레이어가 이동하며 웅크리는 화면"></video>
+                    <figcaption><strong>이동 + 웅크리기</strong></figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="infect-stellar-packing">
+                <h4 id="infect-stellar-packing" tabindex="-1">② 비트 패킹과 바이너리 패킹을 활용한 송수신 데이터 최적화</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <p><strong>비트 패킹</strong></p>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/bit-packing-purpose.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/bit-packing-purpose.png" width="2400" height="886" loading="lazy" decoding="async" alt="이동 상태, 방향, 웅크림을 13바이트에서 1바이트로 묶는 비트 패킹">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>이동 상태를 <code>int</code>(4바이트), 방향을 <code>Vector2</code>(8바이트), 웅크림 여부를 <code>bool</code>(1바이트)로 각각 표현해 세 값에 <strong>총 13바이트</strong>가 필요했음.</p>
+                <p><strong>해결</strong></p>
+                <p>각 값이 가질 수 있는 경우의 수에 맞춰 비트를 배정하고 세 값을 <strong>1바이트에 묶어 12바이트를 절감</strong>함.</p>
+                <p><strong>바이너리 패킹</strong></p>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/binary-packing-purpose.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/binary-packing-purpose.png" width="2500" height="1108" loading="lazy" decoding="async" alt="개별 필드 8개 송신과 패킹 후 바이트 배열 하나를 보내는 방식 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>스냅샷 필드 8개를 <code>SendNext(object)</code>에 각각 넘겨, <strong>필드마다 박싱과 직렬화</strong>가 일어나고 전송 데이터에 타입 정보가 붙었음.</p>
+                <p><strong>해결</strong></p>
+                <p>필드별 배열 내 위치를 정해 전체 스냅샷을 <strong>41바이트</strong> 크기의 <code>byte[]</code> 하나으로 패킹함. 송신 측은 <code>SendNext(object)</code>를 한 번만 호출하고 수신 측은 배열에서 스냅샷을 복원함. 이 방식으로 필드별 박싱과 개별 타입 정보에 드는 전송량을 줄임.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/packing-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/packing-structure.png" width="1700" height="1008" loading="lazy" decoding="async" alt="스냅샷 생성, 이동 정보 비트 패킹, 배열 인코딩과 원격 복원 흐름">
+                  </a>
+                </figure>
+                <p>이동 방향·웅크림·상태를 <strong>4·1·3비트</strong>로 나누고, 완성된 1바이트를 스냅샷 배열의 마지막 위치에 저장함.</p>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/bit-packing-method.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/bit-packing-method.png" width="1600" height="492" loading="lazy" decoding="async" alt="방향 4비트, 웅크림 1비트, 이동 상태 3비트의 저장 위치">
+                  </a>
+                </figure>
+                <p>WASD의 정지·8방향 입력을 <code>0~8</code>로 변환함. 방향 4비트, 웅크림 여부 1비트, 이동 상태 3비트를 시프트 연산으로 <strong>1바이트에 저장</strong>하고, 수신 측에서 각 값을 분리해 복원함.</p>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/binary-packing-method.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/binary-packing-method.png" width="1980" height="576" loading="lazy" decoding="async" alt="41바이트 배열 안의 시각, 위치, 회전, 시선, 속도와 이동 정보 오프셋">
+                  </a>
+                </figure>
+                <p>시각·위치·몸 회전·시선 각도·속도를 <strong>41바이트 배열의 고정 위치</strong>에 기록하고, 마지막 1바이트에 이동 정보를 저장함. 수신 측은 배열 길이를 확인한 뒤 같은 위치에서 값을 읽어 스냅샷을 복원하고 재생 버퍼에 넣음.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>이동 정보 비트 패킹 — 정지와 8방향을 번호로 바꾸고, 시프트와 마스크로 방향·웅크림·상태를 저장하고 복원함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>public byte Pack()
+{
+    // WASD의 정지와 8방향을 3×3 칸의 번호 0~8로 바꿉니다.
+    int x = Mathf.RoundToInt(direction.x);
+    int y = Mathf.RoundToInt(direction.y);
+    int directionCode = (y + 1) * 3 + (x + 1);
+    int crouching = isCrouching ? 1 : 0;
+
+    // 비트 7~4는 방향, 비트 3은 웅크림, 비트 2~0은 상태입니다.
+    return (byte)((directionCode &lt;&lt; 4) | (crouching &lt;&lt; 3) | (int)state);
+}
+
+public static MovementPacket Unpack(byte packed)
+{
+    var state = (PlayerState)(packed &amp; 0b0111);
+    bool isCrouching = (packed &amp; 0b1000) != 0;
+    int directionCode = packed &gt;&gt; 4;
+    int x = directionCode % 3 - 1;
+    int y = directionCode / 3 - 1;
+
+    // 대각선은 기존 WASD 입력과 같은 정규화 벡터로 복원합니다.
+    Vector2 direction = new Vector2(x, y).normalized;
+    return new MovementPacket(state, isCrouching, direction);
+}</code></pre>
+                  <p><strong>바이너리 패킹 — 연속값을 고정 오프셋에 쓰고 마지막 1바이트에 이동 정보를 기록함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>BitConverter.TryWriteBytes(bytes.Slice(0, 8), snapshot.Time);
+BitConverter.TryWriteBytes(bytes.Slice(8, 4), snapshot.Position.x);
+BitConverter.TryWriteBytes(bytes.Slice(12, 4), snapshot.Position.y);
+BitConverter.TryWriteBytes(bytes.Slice(16, 4), snapshot.Position.z);
+BitConverter.TryWriteBytes(bytes.Slice(20, 4), snapshot.YRotation);
+BitConverter.TryWriteBytes(bytes.Slice(24, 4), snapshot.ViewPitch);
+BitConverter.TryWriteBytes(bytes.Slice(28, 4), snapshot.Velocity.x);
+BitConverter.TryWriteBytes(bytes.Slice(32, 4), snapshot.Velocity.y);
+BitConverter.TryWriteBytes(bytes.Slice(36, 4), snapshot.Velocity.z);
+
+var movement = new MovementPacket(snapshot.State, snapshot.IsCrouching, snapshot.MoveDirection);
+payload[40] = movement.Pack();</code></pre>
+                  <p><strong>PUN2 송수신 — 배열 한 항목을 보내고, 수신한 배열의 길이가 일치하면 스냅샷을 복원함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>if (stream.IsWriting)
+{
+    PlayerSnapShot sendSnapShot = new PlayerSnapShot(
+        PhotonNetwork.Time,
+        body.position, body.eulerAngles.y, playerLook.PitchDegrees,
+        stateMachine.CurrentState, playerController.MoveDirection, playerMotor.IsCrouching,
+        playerMotor.Velocity);
+
+    stream.SendNext(PlayerSnapshotCodec.Encode(sendSnapShot));
+    return;
+}
+
+if (stream.ReceiveNext() is byte[] payload &amp;&amp; payload.Length == PlayerSnapshotCodec.PayloadSize)
+{
+    playerSnapShotPlayback.PushSnapShot(PlayerSnapshotCodec.Decode(payload));
+}</code></pre>
+                </details>
+                <h5><strong>[결과]</strong></h5>
+                <p><strong>스냅샷 형식</strong></p>
+                <p>비트 패킹으로 이동 방향·웅크림 여부·이동 상태를 <strong>13바이트에서 1바이트로</strong> 줄임. 바이너리 패킹으로 따로 보내던 <strong>스트림 항목 8개를 41바이트 배열 한 항목</strong>으로 묶음.</p>
+                <p><strong>비트 패킹 후 Photon 송신량</strong></p>
+                <div class="portfolio-case-gallery portfolio-case-gallery--comparison">
+                  <figure class="portfolio-case-figure">
+                    <a href="assets/img/portfolio/infect-stellar/photon-traffic-before.png" target="_blank" rel="noopener">
+                      <img src="assets/img/portfolio/infect-stellar/photon-traffic-before.png" width="840" height="307" loading="lazy" decoding="async" alt="패킹 전 Photon 송신량 88,087바이트와 패킷당 평균 402.2바이트">
+                    </a>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <a href="assets/img/portfolio/infect-stellar/photon-traffic-after.png" target="_blank" rel="noopener">
+                      <img src="assets/img/portfolio/infect-stellar/photon-traffic-after.png" width="840" height="307" loading="lazy" decoding="async" alt="패킹 후 Photon 송신량 80,753바이트와 패킷당 평균 386.4바이트">
+                    </a>
+                  </figure>
+                </div>
+                <p>패킹 전후 영상의 같은 9초 구간(0.50~9.50초)을 비교함.</p>
+                <p>두 패킹을 함께 적용한 뒤 <strong>클라이언트 전체의 Photon 누적 송신량이 88,087 B → 80,753 B </strong><strong>(8.3% 감소)</strong>, <strong>송신 패킷당 평균 크기가 402.2 B → 386.4 B </strong><strong>(3.9% 감소)</strong>로 측정됨.</p>
+                <p><strong>바이너리 패킹 후 박싱 및 관리 힙 할당</strong></p>
+                <div class="portfolio-case-gallery portfolio-case-gallery--comparison">
+                  <figure class="portfolio-case-figure">
+                    <a href="assets/img/portfolio/infect-stellar/gc-alloc-before.png" target="_blank" rel="noopener">
+                      <img src="assets/img/portfolio/infect-stellar/gc-alloc-before.png" width="448" height="101" loading="lazy" decoding="async" alt="패킹 전 Unity Profiler에서 측정한 송신 1회당 GC Alloc 181바이트">
+                    </a>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <a href="assets/img/portfolio/infect-stellar/gc-alloc-after.png" target="_blank" rel="noopener">
+                      <img src="assets/img/portfolio/infect-stellar/gc-alloc-after.png" width="448" height="101" loading="lazy" decoding="async" alt="패킹 후 Unity Profiler에서 측정한 송신 1회당 GC Alloc 73바이트">
+                    </a>
+                  </figure>
+                </div>
+                <p>값 타입 필드를 <code>SendNext(object)</code>에 하나씩 넘기던 방식을 배열 한 항목으로 바꾸면서 <strong>스냅샷당 필드 </strong><strong>박싱이 8회 → 0회</strong>로 줄어듦.</p>
+                <p>Unity Profiler에서 <code>OnPhotonSerializeView()</code>의 송신 1회당 <strong><code>GC Alloc</code></strong><strong>이 </strong><strong>181 B → 73 B (59.7% 감소)</strong>로 측정됨.</p>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="infect-stellar-serialization">
+                <h4 id="infect-stellar-serialization" tabindex="-1">③ 관전 대상과의 거리에 따른 직렬화 빈도 조정</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/serialization-purpose.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/serialization-purpose.png" width="2400" height="670" loading="lazy" decoding="async" alt="관전 대상과의 거리에 따른 갱신 빈도 유지 및 감소 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>관찰 대상 가까이에서는 움직임이 자연스럽게 보이도록 <strong>위치와 동작을 자주 갱신</strong>해야 함. 멀리서는 세밀한 움직임 차이가 덜 드러나므로, 가까울 때와 같은 빈도로 보내면 전송이 불필요하게 늘어남.</p>
+                <p><strong>해결</strong></p>
+                <p>송신 플레이어가 어느 한 상대의 관찰 대상에라도 가까우면 갱신 빈도를 유지하고, <strong>모든 관찰 대상에서 멀 때만</strong> 직렬화 빈도를 낮춤. 일반 플레이 중인 상대는 자신의 캐릭터를, 관전 중인 상대는 현재 보고 있는 캐릭터를 거리 판단 기준으로 사용함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/serialization-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/serialization-structure.png" width="2200" height="1076" loading="lazy" decoding="async" alt="관전 대상 공유부터 거리 판단, 직렬화 빈도 적용까지의 흐름">
+                  </a>
+                </figure>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/infect-stellar/serialization-method.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/infect-stellar/serialization-method.png" width="1440" height="600" loading="lazy" decoding="async" alt="플레이어 간 거리와 완충 구간을 이용해 직렬화 빈도를 조정하는 방식">
+                  </a>
+                </figure>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>관찰 대상 확인과 완충 구간 — 현재 단계에 따라 거리 기준을 선택하고 관찰 대상이 그 기준을 넘는지 확인함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>Vector3 senderPosition = localPlayer.transform.position;
+float threshold = isFar ? Mathf.Max(0f, nearDistance) : Mathf.Max(0f, nearDistance) + Mathf.Max(0f, distanceMargin);
+float thresholdSquared = threshold * threshold;
+bool hasOtherViewer = false;
+bool allViewersFar = true;
+
+foreach (Player viewer in PhotonNetwork.CurrentRoom.Players.Values)
+{
+    if (viewer.IsLocal || viewer.IsInactive)
+    {
+        continue;
+    }
+
+    hasOtherViewer = true;
+    if (viewer.CustomProperties[c_viewActorKey] is not int viewActor || viewActor &lt;= 0 || !syncManager.TryGetPlayer(viewActor, out PlayerNetworkSync viewedPlayer) || !viewedPlayer.isActiveAndEnabled)
+    {
+        allViewersFar = false;
+        break;
+    }
+
+    Vector3 difference = viewedPlayer.transform.position - senderPosition;
+    if (difference.sqrMagnitude &lt;= thresholdSquared)
+    {
+        allViewersFar = false;
+        break;
+    }
+}
+
+shouldUseFarRate = hasOtherViewer &amp;&amp; allViewersFar;</code></pre>
+                  <p><strong>직렬화 빈도 적용 — 거리 판단과 원거리 배율로 목표값을 계산해 현재 설정과 다를 때만 갱신함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>isFar = shouldUseFarRate;
+int nearRate = Mathf.Max(1, nearSerializationRate);
+int targetRate = isFar ? Mathf.Max(1, Mathf.RoundToInt(nearRate * Mathf.Clamp(farRateMultiplier, 0.1f, 1f))) : nearRate;
+
+// 현재 클라이언트가 제어하는 모든 PhotonView의 직렬화 빈도에 적용됩니다.
+if (PhotonNetwork.SerializationRate != targetRate)
+{
+    PhotonNetwork.SerializationRate = targetRate;
+}</code></pre>
+                </details>
+              </section>
+            </section>
+          </div>
+        </article>
+      </div>
+      <div id="pomunculus" class="portfolio-page-with-toc" hidden>
+        <nav class="nav-menu portfolio-case-toc" aria-labelledby="pomunculus-toc-title">
+          <h2 id="pomunculus-toc-title"><i class="bi bi-list-ul" aria-hidden="true"></i> 목차</h2>
+          <ul>
+            <li><button type="button" aria-controls="detail-pomunculus-title">프로젝트 개요</button></li>
+            <li><button type="button" aria-controls="pomunculus-culling">① CullingGroup을 활용한 환경 오브젝트 갱신 최적화</button></li>
+            <li><button type="button" aria-controls="pomunculus-occlusion">② 카메라 절두체·장애물 AABB와 레이를 활용한 플레이어 시야 확보</button></li>
+            <li><button type="button" aria-controls="pomunculus-status">③ 전략 패턴을 적용한 상태이상 시스템</button></li>
+            <li><button type="button" aria-controls="pomunculus-seasons">④ Addressables + UniTask 기반 계절별 맵 레이어 동적 로드</button></li>
+            <li><button type="button" aria-controls="pomunculus-feel">⑤ Feel 연출 갤러리 및 사용 피드백</button></li>
+          </ul>
+        </nav>
+        <article class="story-panel portfolio-page-detail" aria-labelledby="detail-pomunculus-title">
+          <div class="portfolio-page-detail-heading">
+            <span class="project-tech">프로젝트</span>
+            <h2 id="detail-pomunculus-title" tabindex="-1" lang="en">Pomunculus</h2>
+          </div>
+          <div class="portfolio-page-content portfolio-case-study">
+            <section class="portfolio-case-intro" aria-labelledby="pomunculus-overview">
+              <img class="portfolio-case-cover" src="assets/img/portfolio/pomunculus.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="물약병 머리의 캐릭터와 사계절 풍경이 담긴 Pomunculus 표지">
+              <div>
+                <h3 id="pomunculus-overview">프로젝트 소개</h3>
+                <p>지역 보스를 토벌하고 최종 보스에 도전하는 쿼터뷰 오픈 월드 생존 게임입니다. 디벨로켓 에듀 기업 협약 프로젝트입니다.</p>
+                <dl class="portfolio-case-facts">
+                  <dt>개발 기간</dt>
+                  <dd><time datetime="2026-11-02">2026.11.02</time>–<time datetime="2026-11-30">11.30</time> (약 4주)</dd>
+                  <dt>개발 환경</dt>
+                  <dd>Unity · C#</dd>
+                  <dt>개발 인원</dt>
+                  <dd>5인 · <strong>심지태(팀장)</strong>, 하재헌, 권민수, 송하빈, 권혁찬</dd>
+                  <dt>담당 역할</dt>
+                  <dd>팀장으로 일정과 작업을 조율하고, 상태이상 시스템과 맵을 구현했습니다.</dd>
+                </dl>
+              </div>
+              <div class="social-links portfolio-case-links" role="group" aria-label="Pomunculus 외부 링크">
+                <a class="github" href="https://github.com/ReversePI78/Pomunculus" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                <a class="itchio" href="https://devel-rocket.itch.io/pomunculus" target="_blank" rel="noopener"><i class="bi bi-controller" aria-hidden="true"></i> itch.io</a>
+                <a class="youtube" href="https://youtu.be/rT9nOordQcU?si=Y_U-EBevGXkuQhCr" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> 트레일러</a>
+                <a class="notion" href="https://app.notion.com/p/41ea2b6210b3814184b1fc73a4c9e273" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="m3 5 14-2 4 3v14L7 22l-4-3V5Zm0 0 4 3 14-2M7 8v14"/>
+                    <path d="M10 17.5h3m-2 0v-7m-1.3 0h2l5 6.5v-7m-1.3 0h2.6"/>
+                  </svg>
+                  Notion
+                </a>
+              </div>
+            </section>
+
+            <section class="portfolio-case-implementation" aria-labelledby="pomunculus-implementation">
+              <h3 id="pomunculus-implementation">주요 구현 내용</h3>
+
+              <section class="portfolio-case-section" aria-labelledby="pomunculus-culling">
+                <h4 id="pomunculus-culling" tabindex="-1">① CullingGroup을 활용한 환경 오브젝트 갱신 최적화</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/culling-overview.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/culling-overview.png" width="2024" height="706" loading="lazy" decoding="async" alt="발생원별 Update와 CullingGroup 기반 갱신 방식 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>화면 안팎의 상태이상 발생원이 각각 매 프레임 <code>Update</code>로 범위를 검사해, <strong>화면 밖에서도 불필요한 갱신 비용</strong>이 발생함.</p>
+                <p><strong>해결</strong></p>
+                <p><code>CullingGroup</code>으로 화면 안에 들어온 발생원을 판정하고, <code>CullingManager</code>의 <code>Update</code> 한 곳에서 <strong>보이는 발생원에만</strong> <code>CullingTick</code>을 호출함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/culling-flow.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/culling-flow.png" width="1762" height="382" loading="lazy" decoding="async" alt="발생원 등록부터 카메라 가시성 판정과 갱신까지의 흐름">
+                  </a>
+                </figure>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>구조 상세 표</strong></summary>
+                  <table class="portfolio-case-table">
+                    <thead>
+                      <tr><th scope="col">역할</th><th scope="col">실제 클래스</th><th scope="col">책임</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">계약</th><td>ICullingTickable</td><td>판정용 구·이동 여부·화면 안 갱신 메서드 정의</td></tr>
+                      <tr><th scope="row">판정·호출</th><td>CullingManager</td><td>대상의 <strong>BoundingSphere</strong>를 <strong>CullingGroup</strong>에 넘기고, <strong>화면 안 대상에게만 CullingTick 호출</strong></td></tr>
+                      <tr><th scope="row">등록 수명 관리</th><td>CullingTickBehaviour</td><td>활성화·비활성화에 맞춰 매니저 등록·해제, 자식에는 구 계산과 갱신만 노출</td></tr>
+                      <tr><th scope="row">적용 대상</th><td>SESource (Zone · Proximity)</td><td>트리거 범위를 감싸는 구 계산, 범위 안 대상에게 간격마다 상태이상 부여</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/culling-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/culling-structure.png" width="1802" height="1002" loading="lazy" decoding="async" alt="CullingManager, ICullingTickable, CullingTickBehaviour와 SESource의 관계">
+                  </a>
+                </figure>
+                <p><strong>경계 구 등록</strong> — 발생원마다 트리거 범위를 감싸는 <strong>구 1개</strong>를 등록</p>
+                <p><strong>엔진 일괄 판정</strong> — 카메라 컬링 단계에서 모든 구의 <strong>화면 안 여부를 한 번에</strong> 판정</p>
+                <p><strong>화면 안만 갱신</strong> — 보이는 발생원에만 <code>CullingTick</code> 호출, <strong>화면 밖은 정지</strong></p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>화면 안 대상만 갱신 — 이동 대상의 구를 다시 계산하고, CullingGroup 판정 결과로 모은 대상에게만 CullingTick을 호출함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>// 움직이는 대상만 구를 다시 계산한다. 고정 대상은 등록할 때 계산한 값을 그대로 쓴다
+for (int i = 0; i &lt; targets.Count; i++)
+{
+    if (targets[i].IsMovingObject)
+    {
+        spheres[i] = targets[i].GetCullingSphere();
+    }
+}
+
+// 카메라가 없어 판정할 수 없으면 모두 갱신한다
+bool hasCamera = targetCamera != null;
+tickBuffer.Clear();
+for (int i = 0; i &lt; targets.Count; i++)
+{
+    if (!hasCamera || group.IsVisible(i))
+    {
+        tickBuffer.Add(targets[i]);
+    }
+}
+
+// CullingTick 도중 등록·해제로 배열 번호가 바뀌어도 영향이 없도록 미리 모은 목록으로 호출한다
+float now = Time.time;
+for (int i = 0; i &lt; tickBuffer.Count; i++)
+{
+    ICullingTickable target = tickBuffer[i];
+    if (indexOf.ContainsKey(target))
+    {
+        target.CullingTick(now);
+    }
+}</code></pre>
+                  <p><strong>등록·해제 — 배열이 차면 2배로 늘리고, 해제할 때는 맨 끝 대상과 구를 빈자리로 옮김.</strong></p>
+                  <p><span class="portfolio-case-note">세부 처리: 대상 목록과 구 배열을 같은 인덱스로 맞춰 O(1) 등록·해제 · CullingGroup은 네이티브 메모리라 </span><span class="portfolio-case-note"><code>OnDestroy</code></span><span class="portfolio-case-note">에서 직접 </span><span class="portfolio-case-note"><code>Dispose</code></span></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>private void Add(ICullingTickable target)
+{
+    if (targets.Count == spheres.Length)
+    {
+        Array.Resize(ref spheres, spheres.Length * 2);
+        group.SetBoundingSpheres(spheres); // 배열이 바뀌었으므로 다시 알려준다
+    }
+
+    int index = targets.Count;
+    targets.Add(target);
+    spheres[index] = target.GetCullingSphere();
+    indexOf[target] = index;
+    group.SetBoundingSphereCount(targets.Count);
+}
+
+private void Remove(ICullingTickable target)
+{
+    // 중간 생략
+    int last = targets.Count - 1;
+    if (index != last)
+    {
+        ICullingTickable moved = targets[last];
+        targets[index] = moved;
+        spheres[index] = spheres[last];
+        indexOf[moved] = index;
+    }
+
+    targets.RemoveAt(last);
+    indexOf.Remove(target);
+    group.SetBoundingSphereCount(targets.Count);
+}</code></pre>
+                  <p><strong>트리거 범위를 감싸는 판정용 구 — 켜진 콜라이더의 bounds만 합쳐 구를 만듦.</strong></p>
+                  <p><span class="portfolio-case-note">세부 처리: 범위 안 대상이 화면에 보이면 이 구도 반드시 화면에 걸림</span></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>protected override BoundingSphere GetCullingSphere()
+{
+    // 꺼진 콜라이더의 bounds는 원점의 빈 상자라서 합치면 구가 원점까지 커진다. 켜진 것만 합친다
+    // 중간 생략 (켜진 콜라이더 bounds Encapsulate)
+    return new BoundingSphere(bounds.center, bounds.extents.magnitude);
+}</code></pre>
+                </details>
+                <h5><strong>[실행]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/culling-in-scene.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/culling-in-scene.png" width="1920" height="1032" loading="lazy" decoding="async" alt="카메라 안에서 갱신되는 장판이 초록색 기즈모로 표시된 Unity 씬">
+                  </a>
+                </figure>
+                <p>메인 카메라에 들어온 장판은 <code>CullingTick</code> 실행 대상이 됩니다. (초록색 기즈모)</p>
+                <h5><strong>[결과]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/culling-before.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/culling-before.png" width="1918" height="455" loading="lazy" decoding="async" alt="장판 갱신 호출이 프레임당 270회인 Unity Profiler 화면">
+                  </a>
+                  <figcaption>Before · 장판 갱신 270회/프레임</figcaption>
+                </figure>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/culling-after.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/culling-after.png" width="1918" height="455" loading="lazy" decoding="async" alt="장판 갱신 호출이 프레임당 3회인 Unity Profiler 화면">
+                  </a>
+                  <figcaption>After · 장판 갱신 3회/프레임</figcaption>
+                </figure>
+                <p>같은 카메라 시야에서 장판 갱신 호출을 <strong>267회/프레임</strong> 줄이고, 갱신 경로 CPU 시간 중앙값을 <strong>0.0580 ms</strong> 줄였습니다.</p>
+                <table class="portfolio-case-table portfolio-case-metrics" aria-label="컬링 전후 측정 결과">
+                  <thead>
+                    <tr><th scope="col">측정 항목</th><th scope="col">Before · 컬링 미적용</th><th scope="col">After · 컬링 적용</th><th scope="col">감소율</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">장판 갱신 호출</th><td>270회/프레임</td><td>3회/프레임</td><td><strong>98.9%</strong></td></tr>
+                    <tr><th scope="row">갱신 경로 CPU 시간 중앙값</th><td>0.0895 ms</td><td>0.0316 ms</td><td><strong>64.7%</strong></td></tr>
+                    <tr><th scope="row">갱신 경로 CPU 시간 p95</th><td>0.0989 ms</td><td>0.0422 ms</td><td><strong>57.3%</strong></td></tr>
+                  </tbody>
+                </table>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="pomunculus-occlusion">
+                <h4 id="pomunculus-occlusion" tabindex="-1">② 카메라 절두체·장애물 AABB와 레이를 활용한 플레이어 시야 확보</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/occlusion-overview.svg" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/occlusion-overview.svg" width="1081" height="631" loading="lazy" decoding="async" alt="가려진 플레이어와 레이 검사 후 페이드된 장애물 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>쿼터뷰에서 돌이나 나무가 카메라와 플레이어 사이에 놓이면 <strong>캐릭터가 가려짐</strong>. 장애물의 경계 상자(AABB)는 여러 콜라이더 사이의 빈 공간까지 감싸므로, 검사 영역과 겹쳐도 실제로는 몸통이 보일 수 있음.</p>
+                <p><strong>해결</strong></p>
+                <p>장애물마다 활성 콜라이더를 감싸는 <strong>합산 AABB 하나</strong>를 만들고, <code>TestPlanesAABB</code>로 플레이어 주변 절두체와 겹치는 후보를 고름. 그 후보의 콜라이더에만 <strong>플레이어 몸통을 향하는 레이</strong>를 검사함. 레이에 맞은 돌은 반투명해지고, 검사 영역 밖의 나무와 레이가 빗나간 후보는 그대로 표시함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/occlusion-structure.svg" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/occlusion-structure.svg" width="1591" height="311" loading="lazy" decoding="async" alt="OccluderTarget, OccluderDetector, Occluder의 역할과 연결">
+                  </a>
+                </figure>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>구조 상세 표</strong></summary>
+                  <table class="portfolio-case-table">
+                    <thead>
+                      <tr><th scope="col">역할</th><th scope="col">실제 클래스</th><th scope="col">책임</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">판정 기준</th><td>OccluderTarget</td><td>로컬 플레이어의 몸통 위치를 절두체와 레이의 기준으로 제공</td></tr>
+                      <tr><th scope="row">가림 판정</th><td>OccluderDetector</td><td>절두체와 몸통 레이를 만들고, 합산 AABB를 통과한 후보의 레이 검사 결과를 페이드에 전달</td></tr>
+                      <tr><th scope="row">가림 대상</th><td>Occluder</td><td>활성 콜라이더를 감싼 월드 AABB를 제공하고, 콜라이더의 레이 검사와 머티리얼 교체·알파 페이드·복원을 처리</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/occlusion-test.svg" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/occlusion-test.svg" width="1441" height="656" loading="lazy" decoding="async" alt="플레이어 주변 절두체와 AABB 검사 후 몸통 레이로 판정하는 방식">
+                  </a>
+                </figure>
+                <p><strong>작은 절두체</strong> — 플레이어 몸통을 화면에 투영하고, 그 점을 중심으로 한 변이 화면 높이의 <strong>20%</strong>인 검사 사각형을 잡음. 화면 비율을 반영해 가로 폭을 계산하고, 네 옆면과 <strong>카메라 근평면·플레이어 깊이 평면</strong>으로 영역을 닫음.</p>
+                <p><strong>1단계 AABB 교차</strong> — 활성 콜라이더를 모두 감싸는 장애물별 월드 AABB를 <code>GeometryUtility.TestPlanesAABB</code>로 검사함. 이 상자가 플레이어 주변 검사 영역에 걸치는지 확인하고, 절두체 밖에 있는 장애물은 제외함.</p>
+                <p><strong>2단계 몸통 레이 검사</strong> — 카메라 근평면에서 플레이어 몸통까지 향하는 <strong>레이 한 줄</strong>을 사용함. 플레이어가 원거리 클립 평면보다 멀면 그 평면에서 검사 구간을 닫음. 합산 AABB가 절두체와 겹친 후보의 <strong>활성 콜라이더에만</strong> <code>Collider.Raycast</code>를 호출하고, 하나라도 맞으면 해당 장애물을 페이드함. 후보가 없으면 충돌 레이 검사는 0회임.</p>
+                <p><strong>페이드 처리</strong> — 가린 물체에 투명 머티리얼 <code>Wall_Fade</code>를 적용하고, <code>MaterialPropertyBlock</code>으로 <strong>0.25초에 걸쳐 알파를 1에서 0.35로</strong> 낮춤. 가림이 풀리면 알파를 올리고 원본 머티리얼로 복원하며 PropertyBlock을 비움. <code>Occluder</code>의 <code>Update</code>는 전환 중에만 실행됨.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>작은 절두체와 몸통 레이</strong> — 뷰포트 사각형의 모서리를 근평면과 플레이어 깊이로 변환하고, 같은 깊이 한계로 레이 길이를 정함.</p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>Vector3 viewport = cam.WorldToViewportPoint(playerCenter);
+float near = cam.nearClipPlane;
+float far = Mathf.Min(viewport.z, cam.farClipPlane);
+if (far &lt;= near || halfSize &lt;= 0f)
+{
+    sightRay = default;
+    sightDistance = 0f;
+    return false;
+}
+
+float halfWidth = halfSize / cam.aspect;
+SetCornerPair(0, viewport.x - halfWidth, viewport.y - halfSize, near, far);
+SetCornerPair(1, viewport.x + halfWidth, viewport.y - halfSize, near, far);
+SetCornerPair(2, viewport.x + halfWidth, viewport.y + halfSize, near, far);
+SetCornerPair(3, viewport.x - halfWidth, viewport.y + halfSize, near, far);
+Vector3 inside = (corners[0] + corners[6]) * 0.5f;
+
+planes[0] = MakePlane(0, 3, 4, inside);
+planes[1] = MakePlane(1, 5, 2, inside);
+planes[2] = MakePlane(0, 4, 1, inside);
+planes[3] = MakePlane(3, 2, 7, inside);
+planes[4] = new Plane(-cam.transform.forward, corners[4]);
+planes[5] = new Plane(cam.transform.forward, corners[0]);
+
+sightRay = cam.ViewportPointToRay(viewport);
+Vector3 sightEnd = cam.ViewportToWorldPoint(new Vector3(viewport.x, viewport.y, far));
+sightDistance = Vector3.Distance(sightRay.origin, sightEnd);</code></pre>
+                  <p><strong>2단계 가림 판정</strong> — 합산 AABB가 절두체와 겹칠 때만 레이로 가림을 확인함.</p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>bool hit = occluder.gameObject.activeInHierarchy
+        &amp;&amp; occluder.TryGetBounds(out Bounds bounds)
+        &amp;&amp; GeometryUtility.TestPlanesAABB(planes, bounds)
+        &amp;&amp; occluder.IntersectsSightRay(sightRay, sightDistance);
+occluder.SetOccluding(hit, fadeMaterial);</code></pre>
+                  <p><strong>후보의 콜라이더 검사</strong> — 활성 콜라이더 중 하나라도 레이에 맞으면 가림으로 판정함.</p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>internal bool IntersectsSightRay(Ray ray, float maxDistance)
+{
+    foreach (Collider collider in targetColliders)
+    {
+        if (IsActiveCollider(collider) &amp;&amp; collider.Raycast(ray, out _, maxDistance))
+        {
+            return true;
+        }
+    }
+    return false;
+}</code></pre>
+                  <p><strong>알파 페이드와 복원 — 개별 렌더러의 알파를 바꾸고 원복할 때 PropertyBlock을 비움.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>float target = isOccluding ? c_fadeAlpha : 1f;
+alpha = Mathf.MoveTowards(alpha, target, c_fadeSpeed * Time.deltaTime);
+
+baseColor.a = alpha;
+block.SetColor(c_baseColorId, baseColor);
+targetRenderer.SetPropertyBlock(block);
+
+// 원상 복구 시
+targetRenderer.SetPropertyBlock(null);
+targetRenderer.sharedMaterial = originalMaterial;</code></pre>
+                </details>
+                <h5><strong>[시연]</strong></h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--demos" data-columns="3">
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/occlusion-cliff.webp" src="assets/img/portfolio/pomunculus/occlusion-cliff.webm" aria-label="절벽 주변에서 플레이어 시야를 확보하는 시연"></video>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/occlusion-tree.webp" src="assets/img/portfolio/pomunculus/occlusion-tree.webm" aria-label="나무 주변에서 플레이어 시야를 확보하는 시연"></video>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/occlusion-rock.webp" src="assets/img/portfolio/pomunculus/occlusion-rock.webm" aria-label="바위 지형에서 플레이어 시야를 확보하는 시연"></video>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="pomunculus-status">
+                <h4 id="pomunculus-status" tabindex="-1">③ 전략 패턴을 적용한 상태이상 시스템</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/status-strategy.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/status-strategy.png" width="1960" height="828" loading="lazy" decoding="async" alt="상태이상별 분기와 전략 패턴 적용 후 역할 분리 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>화상·냉기·독·구속·석화·저주 등 19종의 상태이상은 중첩·지속 시간·주기 발동 흐름을 공유하지만, 피해·감속·행동 제한·다른 상태 부여처럼 실제 효과는 상태마다 다름. 한 클래스에서 종류별 <code>switch</code>로 처리하면, 독 하나를 추가할 때도 <strong>틱·중첩·해제 등 여러 분기</strong>를 함께 수정해야 함.</p>
+                <p><strong>해결</strong></p>
+                <p><code>StatusEffect</code>가 공통 흐름을 관리하고, 상태별 동작은 <code>IStatusBehavior</code> 구현체로 분리함. 독과 같은 새 상태는 <strong>행동 클래스와 SO 데이터 하나씩</strong> 추가해 조회표에 등록함. 전략 객체는 상태를 저장하지 않고 중첩과 시간을 <code>StatusEffect</code>에서 읽으므로 종류마다 인스턴스 하나를 모든 대상이 공유하고, <code>StatusEffect</code>는 오브젝트 풀로 재사용함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/status-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/status-structure.png" width="1960" height="732" loading="lazy" decoding="async" alt="상태이상 처리 시점과 전략 객체, ScriptableObject의 관계">
+                  </a>
+                </figure>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>구조 상세 표</strong></summary>
+                  <table class="portfolio-case-table">
+                    <thead>
+                      <tr><th scope="col">역할</th><th scope="col">실제 클래스</th><th scope="col">책임</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">전략 인터페이스</th><td>IStatusBehavior</td><td>걸림·틱·중첩·해제 이벤트와 수치 기여(ApplyModifier) 정의</td></tr>
+                      <tr><th scope="row">구체 전략</th><td>BurnBehavior · ChillBehavior · BindBehavior 등 17종</td><td>상태별 고유 동작만 구현 (피해, 감속, 이동 제한, 파생 상태 부여 등)</td></tr>
+                      <tr><th scope="row">문맥</th><td>StatusEffect</td><td>중첩·남은 시간·틱 타이머를 관리하고, 시점마다 전략을 호출</td></tr>
+                      <tr><th scope="row">수치 데이터</th><td>StatusEffectData (SO)</td><td>지속 시간·틱 주기·최대 중첩·중첩당 수치</td></tr>
+                      <tr><th scope="row">관리</th><td>StatusEffectController</td><td>활성 상태 갱신, 중첩·저항·해제 처리, 전체 수치 재계산</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/status-flow.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/status-flow.png" width="1962" height="1182" loading="lazy" decoding="async" alt="상태이상 등록, 프레임 갱신, 해제 흐름">
+                  </a>
+                </figure>
+                <p><strong>이벤트와 수치 분리</strong> — 전략은 두 종류의 역할을 가짐. <code>OnTick</code> 같은 <strong>이벤트 메서드</strong>는 피해나 파생 상태 부여를 처리함. <code>ApplyModifier</code>는 이동속도·받는 피해 배율·행동 가능 여부 같은 <strong>수치에 자기 몫만 보탬</strong>.</p>
+                <p><strong>수치 재계산</strong> — 상태가 걸리거나 중첩·해제될 때마다 <strong>기본값에서 다시 시작</strong>해 활성 상태 전체의 <code>ApplyModifier</code>를 호출함. 그래서 냉기와 점액처럼 같은 수치를 쓰는 상태가 겹쳐도, <strong>먼저 끝난 쪽이 남은 쪽의 효과를 풀지 않음</strong>. 값이 실제로 바뀐 경우에만 <code>OnModifiersChanged</code>를 발생시킴.</p>
+                <p><strong>수치 기여 규칙</strong> — 배율은 곱하고(<code>*=</code>), 제한은 막기만 하며(<code>= false</code>), 무적은 켜기만 함(<code>= true</code>). 그래서 적용 순서와 관계없이 결과가 같음.</p>
+                <p><strong>틱과 만료 순서</strong> — 한 프레임에 밀린 틱을 모두 실행하고, 넘친 시간은 다음 주기로 넘김. <strong>틱을 만료보다 먼저</strong> 처리해 마지막 틱이 만료에 묻히지 않게 함.</p>
+                <p><strong>저항</strong> — 저항 상태가 걸려 있으면 대응하는 저주를 막고 저항 중첩을 1 줄임. 저항이 새로 걸리면 이미 걸린 저주를 해제함.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>전략 인터페이스 — 시점별 이벤트와 수치 기여를 정의함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>public interface IStatusBehavior
+{
+    void OnRegistered(StatusEffect effect);   // 처음 걸릴 때
+    void OnTick(StatusEffect effect);         // 발동 주기마다
+    void OnReapply(StatusEffect effect);      // 다시 걸려 중첩될 때
+    void OnRemove(StatusEffect effect);       // 해제될 때
+
+    // 현재 중첩 기준으로 modifiers에 자기 몫을 보탠다. 대상 Entity에 직접 쓰지 않는다.
+    void ApplyModifier(StatusEffect effect, ref StatusModifiers modifiers);
+}</code></pre>
+                  <p><strong>구체 전략</strong> — <code>StatusEffect</code>는 <code>IStatusBehavior</code>를 필드에 보관함. <code>Register()</code>는 최초 부여 동작을 호출하고 지속 시간을 설정하며, <code>Tick()</code>은 만료 전에 돌아온 틱마다 상태별 동작을 실행함. <code>Reapply()</code>는 최대 중첩까지 중첩을 늘린 뒤 재부여 동작을 호출하고 지속 시간을 갱신함. <code>Remove()</code>는 해제 동작을 호출하고, <code>ApplyModifier()</code>는 현재 중첩에 따른 상태별 수치를 전체 계산에 반영함.</p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>public sealed class StatusEffect
+{
+    private IStatusBehavior statusBehavior;
+
+    public void Register()
+    {
+        statusBehavior.OnRegistered(this);
+        remainingDuration = statusEffectData.Duration;
+    }
+
+    public bool Tick(float deltaTime)
+    {
+        if (statusEffectData == null)
+        {
+#if UNITY_EDITOR
+            Debug.LogError("[StatusEffect] 초기화 되어 있지 않은 상태에서 틱을 호출했습니다.");
+#endif
+            return false;
+        }
+
+        float tickSec = statusEffectData.TickSec;
+        float nextTickAt = tickSec - tickTimer; // 이번 프레임 시작 기준 다음 틱 시각
+        bool ticked = false;
+
+        while (nextTickAt &lt;= deltaTime &amp;&amp; nextTickAt &lt; remainingDuration - c_timeEpsilon)
+        {
+            statusBehavior.OnTick(this);
+            ticked = true;
+            nextTickAt += tickSec;
+        }
+
+        tickTimer = deltaTime - (nextTickAt - tickSec); // 마지막 틱 이후 흐른 시간
+        return ticked;
+    }
+
+    public void Reapply()
+    {
+        if (statusEffectData == null)
+        {
+#if UNITY_EDITOR
+            Debug.LogError("[StatusEffect] 초기화 되어 있지 않은 상태에서 중첩을 호출했습니다.");
+#endif
+            return;
+        }
+
+        // 최대 중첩 수를 초과할 경우, MaxStackCount로 갱신
+        if (stackCount + 1 &gt; statusEffectData.MaxStackCount)
+        {
+            stackCount = statusEffectData.MaxStackCount;
+        }
+        else
+        {
+            stackCount++;
+        }
+
+        statusBehavior.OnReapply(this);
+        remainingDuration = statusEffectData.Duration;
+    }
+
+    public void Remove()
+    {
+        statusBehavior.OnRemove(this);
+    }
+
+    public void ApplyModifier(ref StatusModifiers modifiers)
+    {
+        statusBehavior.ApplyModifier(this, ref modifiers);
+    }
+}</code></pre>
+                  <p><strong>상태이상 객체 풀</strong> — <code>StatusEffectPool</code>은 반납된 실행 객체를 다시 꺼내 쓰고, 반납할 때 대상·중첩·타이머를 초기화함.</p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>using UnityEngine;
+using System.Collections.Generic;
+
+public static class StatusEffectPool
+{
+    private static Queue&lt;StatusEffect&gt; pool = new Queue&lt;StatusEffect&gt;(100);
+
+    public static StatusEffect Get()
+    {
+        if (pool.Count &gt; 0)
+        {
+            return pool.Dequeue();
+        }
+
+        return new StatusEffect();
+    }
+
+    public static void Return(StatusEffect statusEffect)
+    {
+        statusEffect.Reset();
+        pool.Enqueue(statusEffect);
+    }
+}</code></pre>
+                  <p><strong>상태이상 등록</strong> — <code>StatusEffectController</code>는 저항과 기존 중첩을 먼저 처리한 뒤 새 상태를 풀에서 가져옴. 초기화에 성공하면 활성 목록에 추가하고 수치를 다시 계산한 뒤 첫 틱을 즉시 실행함. 아래 코드는 등록 과정의 게임 로직 발췌임.</p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>public StatusEffect ApplyStatusEffectLocal(StatusEffectType seType)
+{
+    for (int i = 0; i &lt; activeStatusEffects.Count; i++)
+    {
+        if (activeStatusEffects[i].Type == seType)
+        {
+            activeStatusEffects[i].Reapply();
+            RecalculateModifiers();
+            return activeStatusEffects[i];
+        }
+    }
+
+    StatusEffect statusEffect = StatusEffectPool.Get();
+
+    if (!statusEffect.Initialize(seType, entity))
+    {
+        StatusEffectPool.Return(statusEffect);
+        return null;
+    }
+
+    statusEffect.Register();
+    activeStatusEffects.Add(statusEffect);
+    RemoveBlockedEffects(statusEffect);
+    RecalculateModifiers();
+
+    statusEffect.Tick(0f); // 신규 상태의 첫 틱을 즉시 실행한다.
+    return statusEffect;
+}</code></pre>
+                </details>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="pomunculus-seasons">
+                <h4 id="pomunculus-seasons" tabindex="-1">④ Addressables + UniTask 기반 계절별 맵 레이어 동적 로드</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/season-loading.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/season-loading.png" width="1906" height="802" loading="lazy" decoding="async" alt="사계절을 모두 메모리에 두는 방식과 동적으로 로드하는 방식 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>봄·여름·가을·겨울의 장식과 바닥 레이어를 씬에 모두 두고 켜고 끄면, <strong>꺼진 세 계절의 메시·머티리얼·텍스처도 메모리에 남음</strong>. 플레이 중 로드·생성·정리를 한 프레임에 처리하면 프레임이 끊길 수 있음.</p>
+                <p><strong>해결</strong></p>
+                <p><code>Addressables</code>로 현재 계절 레이어만 유지하고, 다음 계절은 전환에 필요할 때 불러옴. <code>UniTask</code>로 게임 진행을 막지 않고 로드와 생성을 기다리며, <strong>교차 페이드와 이전 레이어 파괴를 여러 프레임에 나눠</strong> 처리함. 전환이 끝나면 이전 계절의 에셋 핸들을 해제함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/season-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/season-structure.png" width="1965" height="472" loading="lazy" decoding="async" alt="계절 레이어의 로드, 생성, 전환, 배칭, 정리 단계">
+                  </a>
+                </figure>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>구조 상세 표</strong></summary>
+                  <table class="portfolio-case-table">
+                    <thead>
+                      <tr><th scope="col">단계</th><th scope="col">처리</th><th scope="col">사용 API</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">로드</th><td>해당 계절 레이어 프리팹만 메모리에 올림</td><td>Addressables.LoadAssetAsync</td></tr>
+                      <tr><th scope="row">생성</th><td>비활성 루트 아래에 비동기로 생성해 보이지 않게 준비</td><td>Object.InstantiateAsync</td></tr>
+                      <tr><th scope="row">전환</th><td>이전·다음 바닥 머티리얼의 알파를 교차 페이드</td><td>UniTask.Yield</td></tr>
+                      <tr><th scope="row">최적화</th><td>새 바닥 모듈만 한 번 정적 배칭</td><td>StaticBatchingUtility.Combine</td></tr>
+                      <tr><th scope="row">정리</th><td>이전 레이어를 여러 프레임에 나눠 파괴한 뒤 에셋 해제</td><td>Addressables.Release</td></tr>
+                    </tbody>
+                  </table>
+                </details>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/pomunculus/season-transition.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/pomunculus/season-transition.png" width="1905" height="1049" loading="lazy" decoding="async" alt="계절 요청 처리와 에셋 핸들 정리 흐름">
+                  </a>
+                </figure>
+                <p><strong>요청 번호로 최신 요청만 반영</strong> — 계절 요청마다 번호를 올리고, 로드가 끝났을 때 번호가 바뀌었으면 <strong>결과를 버리고 핸들을 바로 해제</strong>함. 그래서 계절이 연달아 바뀌어도 마지막 계절만 붙음.</p>
+                <p><strong>핸들 누수 방지</strong> — 취소 토큰으로 로드 대기를 끊으면 이미 받은 핸들을 해제할 기회가 사라짐. 그래서 로드는 끝까지 기다린 뒤 상태를 확인함. 실패하거나 중간에 끊기면 <code>finally</code>에서 <strong>생성한 인스턴스와 핸들을 함께 정리</strong>함. <code>AssetReference.LoadAssetAsync</code>는 참조 안에 핸들을 하나만 저장하므로, <strong>정적 API로 요청마다 새 핸들</strong>을 받음.</p>
+                <p><strong>숨긴 상태로 생성</strong> — 비활성 루트 아래에 <code>InstantiateAsync</code>로 생성해 준비하는 동안 화면에 보이지 않게 함.</p>
+                <p><strong>바닥 교차 페이드</strong> — 이전·다음 바닥에 전환용 머티리얼을 하나씩 만들어 나눠 겹쳐 그림. 기본 <strong>2초</strong> 동안 알파를 교차하고, 끝나면 원본 공유 머티리얼로 되돌림.</p>
+                <p><strong>바닥 정적 배칭</strong> — 생성된 계절의 바닥 모듈만 <code>StaticBatchingUtility.Combine</code>으로 <strong>한 번 묶음</strong>. 메시의 Read/Write가 꺼져 있거나 배칭에 실패해도 계절 교체는 그대로 진행함.</p>
+                <p><strong>분할 파괴 후 해제</strong> — 이전 레이어는 바로 끄고, 자식부터 <strong>프레임당 200개씩</strong> 나눠 파괴함. 인스턴스가 남아 있는 동안 에셋을 해제하면 메시가 내려갈 수 있어, <strong>핸들 해제는 파괴가 끝난 뒤</strong>에 함.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>최신 요청만 반영 — 정적 API로 새 핸들을 받고, 기다리는 사이 더 새 요청이 오면 결과를 버리고 해제함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>targetSeason = season;
+int id = ++requestId;
+
+// AssetReference.LoadAssetAsync는 참조 안에 핸들을 저장해, 이전 핸들이 살아 있으면 같은 계절을 다시 불러오지 못한다. 정적 API로 매번 새 핸들을 받는다
+AsyncOperationHandle&lt;GameObject&gt; handle = Addressables.LoadAssetAsync&lt;GameObject&gt;(layers[(int)season]);
+await UniTask.WaitUntil(() =&gt; handle.IsDone);
+if (this == null || id != requestId)
+{
+    Addressables.Release(handle);   // 파괴됐거나 더 새 요청이 있음
+    return;
+}</code></pre>
+                  <p><strong>숨긴 생성과 인계 — 비활성 루트 아래에 비동기로 생성하고, 전환이 끝나면 이전 레이어를 정리하며 핸들을 넘겨받음.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>stagingRoot = new GameObject("SeasonalLayer_Staging");
+stagingRoot.SetActive(false);
+stagingRoot.transform.SetParent(transform, false);
+
+AsyncInstantiateOperation&lt;GameObject&gt; op = Object.InstantiateAsync(handle.Result, stagingRoot.transform);
+await UniTask.WaitUntil(() =&gt; op.isDone);
+nextInstance = op.Result[0];
+
+// 중간 생략 (진행 중인 페이드 대기, 교차 페이드)
+
+BatchGround(nextInstance);
+if (activeInstance != null)
+{
+    DestroyGraduallyAsync(activeInstance, activeHandle).Forget();
+}
+activeInstance = nextInstance;
+activeHandle = handle;
+activeSeason = season;
+transferred = true;</code></pre>
+                  <p><strong>교차 페이드 — 두 바닥 머티리얼의 알파를 반대로 움직이며 매 프레임 갱신함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>float startTime = Time.time;
+while (true)
+{
+    float progress = Mathf.Clamp01((Time.time - startTime) / fadeDuration);
+    previousColor.a = 1f - progress;
+    nextColor.a = progress;
+    previousFade.SetColor(baseColorId, previousColor);
+    nextFade.SetColor(baseColorId, nextColor);
+
+    if (progress &gt;= 1f) break;
+    await UniTask.Yield(cancellationToken: destroyCancellationToken);
+}</code></pre>
+                  <p><strong>분할 파괴 후 해제 — 자식부터 프레임당 200개씩 파괴하고, 인스턴스가 모두 사라진 뒤 에셋을 해제함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>layer.SetActive(false);   // 새 레이어가 붙는 프레임에 바로 안 보이게
+Transform[] all = layer.GetComponentsInChildren&lt;Transform&gt;(true);
+for (int i = all.Length - 1; i &gt; 0; i--)   // 뒤에서부터 = 자식부터, 0번은 루트
+{
+    Destroy(all[i].gameObject);
+    if (i % c_destroyPerFrame == 0)
+    {
+        await UniTask.Yield();
+        if (this == null) break;
+    }
+}
+if (layer != null) Destroy(layer);
+if (handle.IsValid()) Addressables.Release(handle);</code></pre>
+                </details>
+                <h5><strong>[시연]</strong></h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--demos" data-columns="2">
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/spring-to-summer.webp" src="assets/img/portfolio/pomunculus/spring-to-summer.webm" aria-label="봄에서 여름으로 전환되는 시연"></video>
+                    <figcaption><strong>봄 → 여름</strong></figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/summer-to-autumn.webp" src="assets/img/portfolio/pomunculus/summer-to-autumn.webm" aria-label="여름에서 가을로 전환되는 시연"></video>
+                    <figcaption><strong>여름 → 가을</strong></figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/autumn-to-winter.webp" src="assets/img/portfolio/pomunculus/autumn-to-winter.webm" aria-label="가을에서 겨울로 전환되는 시연"></video>
+                    <figcaption><strong>가을 → 겨울</strong></figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/winter-to-spring.webp" src="assets/img/portfolio/pomunculus/winter-to-spring.webm" aria-label="겨울에서 봄으로 전환되는 시연"></video>
+                    <figcaption><strong>겨울 → 봄</strong></figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="pomunculus-feel">
+                <h4 id="pomunculus-feel" tabindex="-1">⑤ Feel 연출 갤러리 및 사용 피드백</h4>
+                <h5>필드 오브젝트 Spawn Bounce</h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--with-settings" style="--settings-column-1: 0.5625">
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <video controls playsinline preload="none" width="639" height="360" poster="assets/img/portfolio/pomunculus/feel-spawn.webp" src="assets/img/portfolio/pomunculus/feel-spawn.webm" aria-label="필드 오브젝트가 튀어 오르듯 등장하는 시연"></video>
+                    </figure>
+                  </div>
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-spawn-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-spawn-settings.png" width="741" height="511" loading="lazy" decoding="async" alt="Squash and Stretch Spring의 필드 오브젝트 등장 설정">
+                      </a>
+                    </figure>
+                  </div>
+                </div>
+                <table class="portfolio-case-table">
+                  <thead>
+                    <tr><th scope="col">피드백 이름</th><th scope="col">연출 설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><strong>Squash and Stretch Spring</strong></th><td>필드 오브젝트가 활성화되면 외형의 높이와 너비가 반대 방향으로 변해 튀어 오르는 듯한 탄성을 줍니다. 스프링의 진동이 잦아들면서 원래 크기로 돌아옵니다.</td></tr>
+                  </tbody>
+                </table>
+                <h5>피격 연출</h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--with-settings" data-columns="3" style="--settings-column-1: 0.2917; --settings-column-2: 0.25">
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/feel-hit.webp" src="assets/img/portfolio/pomunculus/feel-hit.webm" aria-label="플레이어의 피격 시연"></video>
+                    </figure>
+                  </div>
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-impulse-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-impulse-settings.png" width="717" height="385" loading="lazy" decoding="async" alt="피격 시 Cinemachine Impulse 설정">
+                      </a>
+                    </figure>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-aberration-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-aberration-settings.png" width="719" height="409" loading="lazy" decoding="async" alt="피격 시 Chromatic Aberration 설정">
+                      </a>
+                    </figure>
+                  </div>
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-vignette-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-vignette-settings.png" width="713" height="531" loading="lazy" decoding="async" alt="피격 시 Vignette 설정">
+                      </a>
+                    </figure>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-sound-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-sound-settings.png" width="713" height="391" loading="lazy" decoding="async" alt="피격음 설정">
+                      </a>
+                    </figure>
+                  </div>
+                </div>
+                <table class="portfolio-case-table">
+                  <thead>
+                    <tr><th scope="col">피드백 이름</th><th scope="col">연출 설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><strong>Cinemachine Impulse</strong></th><td>플레이어가 피해를 받는 순간 카메라를 짧게 흔들어 타격의 충격을 전달합니다.</td></tr>
+                    <tr><th scope="row"><strong>Vignette URP</strong></th><td>화면 가장자리를 약 0.3초 동안 붉게 물들여 피해를 받았음을 알립니다.</td></tr>
+                    <tr><th scope="row"><strong>Chromatic Aberration URP</strong></th><td>화면의 색 채널을 잠깐 어긋나게 해 피격 순간의 시각적 충격을 더합니다.</td></tr>
+                    <tr><th scope="row"><strong>Sound</strong></th><td>화면 연출과 동시에 피격음을 재생해 소리로도 피격을 알아차릴 수 있게 합니다.</td></tr>
+                  </tbody>
+                </table>
+                <h5>HP 바 연출</h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--with-settings" style="--settings-column-1: 0.625">
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/pomunculus/feel-player-health.webp" src="assets/img/portfolio/pomunculus/feel-player-health.webm" aria-label="플레이어 HP 바의 피해와 회복 시연"></video>
+                    </figure>
+                    <figure class="portfolio-case-figure">
+                      <video controls playsinline preload="none" width="240" height="162" poster="assets/img/portfolio/pomunculus/feel-monster-health.webp" src="assets/img/portfolio/pomunculus/feel-monster-health.webm" aria-label="몬스터 HP 바가 변하는 시연"></video>
+                    </figure>
+                  </div>
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-health-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-health-settings.png" width="724" height="423" loading="lazy" decoding="async" alt="MMProgressBar의 HP 바 설정">
+                      </a>
+                    </figure>
+                  </div>
+                </div>
+                <table class="portfolio-case-table">
+                  <thead>
+                    <tr><th scope="col">Feel 기능</th><th scope="col">연출 설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><strong>MMProgressBar</strong></th><td>앞쪽 게이지는 새 체력 값으로 먼저 움직입니다. 잔량 게이지는 감소 시 0.5초, 증가 시 0.75초 뒤에 따라와 방금 바뀐 체력의 양을 보여줍니다.</td></tr>
+                    <tr><th scope="row"><strong>Image</strong></th><td>체력이 변하면 바의 이미지 색을 짧게 바꿔 변화가 시작되는 순간을 강조합니다.</td></tr>
+                    <tr><th scope="row"><strong>Rotation Spring</strong></th><td>체력이 줄면 바가 짧게 기울었다가 제자리로 돌아옵니다.</td></tr>
+                    <tr><th scope="row"><strong>Squash and Stretch Spring</strong></th><td>체력이 늘면 바가 순간적으로 늘었다 줄어들어 회복에 탄성을 더합니다.</td></tr>
+                  </tbody>
+                </table>
+                <h5>파티클 생성</h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--with-settings" style="--settings-column-1: 0.6875; --demo-aspect-ratio: 1">
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <video controls playsinline preload="none" width="480" height="480" poster="assets/img/portfolio/pomunculus/feel-burn.webp" src="assets/img/portfolio/pomunculus/feel-burn.webm" aria-label="화상 상태이상 파티클 시연"></video>
+                    </figure>
+                    <figure class="portfolio-case-figure">
+                      <video controls playsinline preload="none" width="480" height="480" poster="assets/img/portfolio/pomunculus/feel-chill.webp" src="assets/img/portfolio/pomunculus/feel-chill.webm" aria-label="냉기 상태이상 파티클 시연"></video>
+                    </figure>
+                  </div>
+                  <div>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-particle-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-particle-settings.png" width="801" height="244" loading="lazy" decoding="async" alt="Particles Instantiation 설정">
+                      </a>
+                    </figure>
+                    <figure class="portfolio-case-figure">
+                      <a href="assets/img/portfolio/pomunculus/feel-pause-settings.png" target="_blank" rel="noopener">
+                        <img src="assets/img/portfolio/pomunculus/feel-pause-settings.png" width="805" height="197" loading="lazy" decoding="async" alt="파티클 정리 전 Pause 설정">
+                      </a>
+                    </figure>
+                  </div>
+                </div>
+                <table class="portfolio-case-table">
+                  <thead>
+                    <tr><th scope="col">피드백 이름</th><th scope="col">연출 설명</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><strong>Particles Instantiation</strong></th><td>화상이 처음 걸리거나 다시 부여되면 불티가 짧게 터집니다. 화상이나 냉기 효과가 유지되는 동안에는 별도의 지속 파티클을 재생합니다.</td></tr>
+                    <tr><th scope="row"><strong>Pause</strong></th><td>화상이 해제되면 남은 입자가 자연스럽게 사라지도록 연출을 정리하기 전에 1초 기다립니다.</td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </section>
+          </div>
+        </article>
+      </div>
+      <div id="tunic" class="portfolio-page-with-toc" hidden>
+        <nav class="nav-menu portfolio-case-toc" aria-labelledby="tunic-toc-title">
+          <h2 id="tunic-toc-title"><i class="bi bi-list-ul" aria-hidden="true"></i> 목차</h2>
+          <ul>
+            <li><button type="button" aria-controls="detail-tunic-title">프로젝트 개요</button></li>
+            <li><button type="button" aria-controls="tunic-player-hfsm">① HFSM을 적용한 플레이어 상태 패턴</button></li>
+            <li><button type="button" aria-controls="tunic-boss-graph">② Behavior Graph (Behavior Tree)를 활용한 보스 행동 패턴</button></li>
+            <li><button type="button" aria-controls="tunic-combat-mvp">③ MVP 패턴을 통한 전투 수치와 게이지 표시 분리</button></li>
+          </ul>
+        </nav>
+        <article class="story-panel portfolio-page-detail" aria-labelledby="detail-tunic-title">
+          <div class="portfolio-page-detail-heading">
+            <span class="project-tech">프로젝트</span>
+            <h2 id="detail-tunic-title" tabindex="-1">Tunic 모작</h2>
+          </div>
+          <div class="portfolio-page-content portfolio-case-study">
+            <section class="portfolio-case-intro" aria-labelledby="tunic-overview">
+              <img class="portfolio-case-cover" src="assets/img/portfolio/tunic/cover.png" width="1920" height="1200" loading="lazy" decoding="async" alt="Tunic 모작의 게임 시작 화면">
+              <div>
+                <h3 id="tunic-overview">프로젝트 소개</h3>
+                <p>콘솔 게임 <span lang="en">Tunic</span>을 참고한 쿼터뷰 시점의 소울라이크 게임입니다. 일반 몬스터 구역과 보스 구역, 두 씬으로 구성되며 최종 보스 처치가 목표입니다.</p>
+                <dl class="portfolio-case-facts">
+                  <dt>개발 기간</dt>
+                  <dd><time datetime="2026-08-28">2026.08.28</time>–<time datetime="2026-09-10">09.10</time> (2주)</dd>
+                  <dt>개발 환경</dt>
+                  <dd>Unity · C#</dd>
+                  <dt>개발 인원</dt>
+                  <dd>1인 개발</dd>
+                  <dt>주요 구현</dt>
+                  <dd>HFSM · Behavior Graph · MVP 패턴</dd>
+                </dl>
+              </div>
+              <div class="social-links portfolio-case-links" role="group" aria-label="Tunic 모작 외부 링크">
+                <a class="github" href="https://github.com/ReversePI78/Tunic" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+                <a class="youtube" href="https://youtu.be/C8dkR1fG-J4" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> 기술 영상</a>
+                <a class="notion" href="https://app.notion.com/p/3e2a2b6210b380c0b97ad9074132ddc1" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="m3 5 14-2 4 3v14L7 22l-4-3V5Zm0 0 4 3 14-2M7 8v14"/>
+                    <path d="M10 17.5h3m-2 0v-7m-1.3 0h2l5 6.5v-7m-1.3 0h2.6"/>
+                  </svg>
+                  Notion
+                </a>
+              </div>
+            </section>
+
+            <section class="portfolio-case-implementation" aria-labelledby="tunic-implementation">
+              <h3 id="tunic-implementation">주요 구현 내용</h3>
+              <section class="portfolio-case-section" aria-labelledby="tunic-player-hfsm">
+                <h4 id="tunic-player-hfsm" tabindex="-1">① HFSM을 적용한 플레이어 상태 패턴</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/tunic/player-hfsm-purpose.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/player-hfsm-purpose.png" width="2288" height="822" loading="lazy" decoding="async" alt="공격 진입과 이동 복귀 전이를 각각 관리하는 단일 FSM과 공통 전이를 상위에 둔 HFSM 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>플레이어 행동을 입력과 현재 상태에 따라 정의하려고 FSM을 사용함. 단일 FSM에서는 <code>Idle</code>과 <code>Move</code> 각각에서 공격으로 진입하는 전이와 <code>Attack1</code>~<code>Attack3</code> 각각에서 이동으로 돌아오는 전이를 연결해야 해 <strong>같은 전이 조건이 반복</strong>됨.</p>
+                <p><strong>해결</strong></p>
+                <p><code>Idle</code>·<code>Move</code>는 <code>LocomotionFsm</code>에, <code>Attack1</code>~<code>Attack3</code>는 <code>CombatFsm</code>에 묶음. 콤보는 <code>CombatFsm</code> 안에서 처리하고, <strong>공격 진입과 이동 복귀는 상위</strong> <code>AliveFsm</code>에 각각 한 번씩 정의해 전이 중복을 줄임.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure portfolio-case-figure--narrow">
+                  <a href="assets/img/portfolio/tunic/player-hfsm-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/player-hfsm-structure.png" width="960" height="980" loading="lazy" decoding="async" alt="LifeFsm에서 생존과 사망을 나누고, 생존 상태 안에 이동·전투·피격을 배치한 계층 구조">
+                  </a>
+                </figure>
+                <table class="portfolio-case-table">
+                  <thead>
+                    <tr><th scope="col">FSM</th><th scope="col">하위 상태</th><th scope="col">역할</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><code>LifeFsm</code></th><td><code>AliveFsm</code>, <code>Dead</code></td><td>생존 상태를 관리하고 사망 시 <code>Dead</code>로 즉시 전이</td></tr>
+                    <tr><th scope="row"><code>AliveFsm</code></th><td><code>LocomotionFsm</code>, <code>CombatFsm</code>, <code>Hit</code></td><td>이동·전투·피격 사이의 전이를 관리</td></tr>
+                    <tr><th scope="row"><code>LocomotionFsm</code></th><td><code>Idle</code>, <code>Move</code>, <code>Dodge</code></td><td>이동 입력과 회피 요청에 따라 상태를 전환</td></tr>
+                    <tr><th scope="row"><code>CombatFsm</code></th><td><code>Attack1</code>~<code>Attack3</code></td><td>공격 콤보의 단계 전이를 관리</td></tr>
+                  </tbody>
+                </table>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure portfolio-case-figure--compact">
+                  <a href="assets/img/portfolio/tunic/player-hfsm-transitions.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/player-hfsm-transitions.png" width="1807" height="1376" loading="lazy" decoding="async" alt="이동, 회피, 공격, 피격과 사망을 처리하는 상위 HFSM 전이 조건">
+                  </a>
+                </figure>
+                <p><strong>이동과 회피 - </strong><code>LocomotionFsm</code>은 이동 입력에 따라 <code>Idle</code>과 <code>Move</code>를 오감. 두 상태에서 회피 요청을 받으면 <code>Dodge</code>로 전이하고, 회피 애니메이션이 끝나면 이동 입력에 따라 <code>Idle</code> 또는 <code>Move</code>로 돌아감.</p>
+                <p><strong>공격 진입과 복귀 - </strong><code>AliveFsm</code>은 회피 중이 아닐 때 공격 요청을 받아 <code>LocomotionFsm</code>에서 <code>CombatFsm</code>으로 전이함. <code>CombatFsm</code>이 내부에서 콤보를 처리하고 종료되면 <code>LocomotionFsm</code>으로 복귀함.</p>
+                <p><strong>피격과 사망 - </strong>피격 시 <code>AliveFsm</code>은 현재 하위 상태에서 <code>Hit</code>로 즉시 전이하고, 피격 애니메이션이 끝나면 <code>LocomotionFsm</code>으로 돌아감. 사망 시에는 최상위 <code>LifeFsm</code>이 <code>Dead</code>로 즉시 전이함.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>최상위 LifeFsm에서 하위 AliveFsm과 Dead 상태를 관리하고, 사망 시 Dead로 즉시 전이함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>lifeFsm = new StateMachine&lt;EntityLifeStateId, EntityLifeEvent&gt;();
+
+lifeFsm.StateChanged += _ =&gt; OnLifeStateEntered?.Invoke(lifeFsm.ActiveStateName);
+
+lifeFsm.AddState(EntityLifeStateId.Alive, CreateAliveState());
+lifeFsm.AddState(EntityLifeStateId.Dead, CreateDeadState());
+
+// Alive -&gt; Dead, 사망 시 즉시
+lifeFsm.AddTriggerTransition(EntityLifeEvent.Died, EntityLifeStateId.Alive, EntityLifeStateId.Dead, forceInstantly: true);</code></pre>
+                  <p><strong>AliveFsm에서 하위 LocomotionFsm·CombatFsm과 Hit 상태를 관리하고, 피격 시 Hit로 즉시 전이함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>aliveFsm = new StateMachine&lt;EntityLifeStateId, PlayerAliveStateId, PlayerStateEvent&gt;();
+
+aliveFsm.AddState(PlayerAliveStateId.Locomotion, locomotionFsm);
+aliveFsm.AddState(PlayerAliveStateId.Combat, combatFsm);
+aliveFsm.AddState(PlayerAliveStateId.Hit, new PlayerHitState(animationModule, attackModule));
+
+aliveFsm.SetStartState(PlayerAliveStateId.Locomotion);
+
+// Locomotion -&gt; Combat, 공격 요청 시
+aliveFsm.AddTriggerTransition(PlayerStateEvent.AttackRequested, PlayerAliveStateId.Locomotion, PlayerAliveStateId.Combat, _ =&gt; locomotionFsm.ActiveStateName != PlayerLocomotionStateId.Dodge);
+
+// Any -&gt; Hit, 피격 시 즉시
+aliveFsm.AddTriggerTransitionFromAny(PlayerStateEvent.Damaged, PlayerAliveStateId.Hit, forceInstantly: true);
+
+// Combat -&gt; Locomotion, Combat 하위 FSM 종료 시
+aliveFsm.AddTransition(PlayerAliveStateId.Combat, PlayerAliveStateId.Locomotion);
+
+// Hit -&gt; Locomotion, 피격 애니메이션 종료 시
+aliveFsm.AddTransition(PlayerAliveStateId.Hit, PlayerAliveStateId.Locomotion, _ =&gt; animationModule.IsAnimationComplete(animationModule.Hit));</code></pre>
+                  <p><strong>LocomotionFsm에서 하위 Idle·Move·Dodge 상태를 관리하고, 입력과 애니메이션 종료 조건에 따라 전이함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>locomotionFsm = new StateMachine&lt;PlayerAliveStateId, PlayerLocomotionStateId, PlayerStateEvent&gt;(rememberLastState: true);
+
+locomotionFsm.AddState(PlayerLocomotionStateId.Idle, new PlayerIdleState(moveModule, animationModule));
+locomotionFsm.AddState(PlayerLocomotionStateId.Move, new PlayerMoveState(moveModule, animationModule, GetMoveInput));
+locomotionFsm.AddState(PlayerLocomotionStateId.Dodge, new PlayerDodgeState(moveModule, animationModule, Health, GetMoveInput));
+
+locomotionFsm.SetStartState(PlayerLocomotionStateId.Idle);
+
+// Idle -&gt; Move, 이동 입력이 있을 시
+locomotionFsm.AddTransition(PlayerLocomotionStateId.Idle, PlayerLocomotionStateId.Move, _ =&gt; HasMoveInput);
+
+// Move -&gt; Idle, 이동 입력이 없을 시
+locomotionFsm.AddTransition(PlayerLocomotionStateId.Move, PlayerLocomotionStateId.Idle, _ =&gt; !HasMoveInput);
+
+// Idle -&gt; Dodge, 회피 요청 시
+locomotionFsm.AddTriggerTransition(PlayerStateEvent.DodgeRequested, PlayerLocomotionStateId.Idle, PlayerLocomotionStateId.Dodge);
+
+// Move -&gt; Dodge, 회피 요청 시
+locomotionFsm.AddTriggerTransition(PlayerStateEvent.DodgeRequested, PlayerLocomotionStateId.Move, PlayerLocomotionStateId.Dodge);
+
+// Dodge -&gt; Move, 회피 애니메이션이 종료되고 이동 입력이 있을 시
+locomotionFsm.AddTransition(PlayerLocomotionStateId.Dodge, PlayerLocomotionStateId.Move, _ =&gt; animationModule.IsAnimationComplete(animationModule.Dodge) &amp;&amp; HasMoveInput);
+
+// Dodge -&gt; Idle, 회피 애니메이션이 종료되고 이동 입력이 없을 시
+locomotionFsm.AddTransition(PlayerLocomotionStateId.Dodge, PlayerLocomotionStateId.Idle, _ =&gt; animationModule.IsAnimationComplete(animationModule.Dodge) &amp;&amp; !HasMoveInput);</code></pre>
+                </details>
+                <h5><strong>[시연]</strong></h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--demos" data-columns="3">
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/tunic/player-locomotion.webp" src="assets/img/portfolio/tunic/player-locomotion.webm" aria-label="플레이어의 대기, 이동, 회피 상태가 전환되는 시연"></video>
+                    <figcaption>Idle/Move/Dodge 상태 전환</figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/tunic/player-hit.webp" src="assets/img/portfolio/tunic/player-hit.webm" aria-label="이동 상태의 플레이어가 피해를 받고 피격 상태로 전환되는 시연"></video>
+                    <figcaption>Locomotion에서 Hit 상태 전환</figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/tunic/player-combat.webp" src="assets/img/portfolio/tunic/player-combat.webm" aria-label="이동 상태에서 전투 상태로 진입해 공격하는 시연"></video>
+                    <figcaption>LocomotionFSM → Combat FSM</figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="tunic-boss-graph">
+                <h4 id="tunic-boss-graph" tabindex="-1">② Behavior Graph (Behavior Tree)를 활용한 보스 행동 패턴</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/tunic/boss-graph-purpose.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/boss-graph-purpose.png" width="2534" height="974" loading="lazy" decoding="async" alt="보스 행동을 HFSM으로 나눈 경우와 Behavior Tree로 분기한 경우의 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p>보스는 상황에 따라 대기·추격·공격·거리 유지를 선택하고, 선택한 동작을 순차적으로 또는 동시에 실행해야 함. 이를 HFSM에서 행동 단계마다 상태로 나누면, 패턴이 늘어날수록 <strong>관리할 하위 상태와 전이 조건</strong>도 늘어남.</p>
+                <p><strong>해결</strong></p>
+                <p><code>Behavior Graph</code>의 분기 노드에서 <strong>대상 유무·거리·공격 쿨다운</strong>을 확인해 행동을 선택함. 선택한 행동은 순차·병렬 노드로 구성해, 행동을 고르는 조건과 이후 실행 흐름을 한 그래프에서 확인하고 수정할 수 있게 함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/tunic/boss-graph-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/boss-graph-structure.png" width="2820" height="1842" loading="lazy" decoding="async" alt="대상 감지, 거리, 공격 쿨다운에 따라 보스 행동을 선택하는 구조">
+                  </a>
+                </figure>
+                <table class="portfolio-case-table">
+                  <thead>
+                    <tr><th scope="col">그래프 구간</th><th scope="col">역할</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">전체 행동 흐름</th><td>조건에 맞는 행동을 선택하고, 선택한 행동의 동작을 순차 또는 병렬로 실행</td></tr>
+                    <tr><th scope="row"><code>Chase</code></th><td>플레이어와의 거리에 따라 추적·후퇴를 선택하고 공격을 준비</td></tr>
+                    <tr><th scope="row"><code>Combat</code></th><td>플레이어와의 거리에 따라 근접 공격과 돌진 공격을 선택하고 실행</td></tr>
+                  </tbody>
+                </table>
+                <h5><strong>[구현 방식]</strong></h5>
+                <p>보스 행동 / 전체 실행 흐름</p>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/tunic/boss-graph-overview.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/boss-graph-overview.png" width="1503" height="481" loading="lazy" decoding="async" alt="보스의 전체 행동 분기와 실행 순서를 담은 Unity Behavior Graph">
+                  </a>
+                </figure>
+                <p>Chase : 거리 조절과 공격 준비</p>
+                <figure class="portfolio-case-figure portfolio-case-figure--compact">
+                  <a href="assets/img/portfolio/tunic/boss-graph-chase.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/boss-graph-chase.png" width="1143" height="790" loading="lazy" decoding="async" alt="플레이어와의 거리에 따른 추적, 후퇴와 공격 준비를 담은 Chase 그래프">
+                  </a>
+                </figure>
+                <p>Combat : 거리별 공격 선택과 실행</p>
+                <figure class="portfolio-case-figure portfolio-case-figure--compact">
+                  <a href="assets/img/portfolio/tunic/boss-graph-combat.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/boss-graph-combat.png" width="822" height="733" loading="lazy" decoding="async" alt="근접 공격과 돌진 공격의 선택과 실행을 담은 Combat 그래프">
+                  </a>
+                </figure>
+                <p><strong>전체 행동 선택 - </strong>분기 노드에서 조건을 확인해 행동을 고르고, 선택한 행동에 필요한 동작을 순차 또는 병렬 노드로 실행함.</p>
+                <p><strong>추적과 공격 준비 - </strong><code>Chase</code>는 플레이어와의 거리에 따라 추적하거나 후퇴하며 공격을 준비함.</p>
+                <p><strong>거리별 공격 선 - </strong><code>Combat</code>은 플레이어가 가까우면 근접 공격, 멀면 돌진 공격을 선택해 실행함.</p>
+                <p><strong>애니메이션 완료 판정 - </strong>애니메이션 노드는 재생을 요청한 뒤 <code>Running</code>을 반환함. 지정한 애니메이션의 재생이 끝나면 <code>Success</code>, 지정한 상태가 Animator에 없으면 <code>Failure</code>를 반환함.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>애니메이션 재생</strong> — 그래프에서 지정한 상태와 전환 시간으로 재생을 요청하고 <strong>Running을 반환함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>stateHash = Animator.StringToHash(StatePath.Value);
+hasEnteredState = false;
+
+float transitionDuration = Mathf.Max(0f, TransitionDuration?.Value ?? 0.05f);
+
+animator.CrossFadeInFixedTime(stateHash, transitionDuration, 0, 0f);
+
+return Status.Running;</code></pre>
+                  <p><strong>애니메이션 완료 판정</strong> — 요청한 애니메이션의 재생 진행률에 따라 <strong>Running·Success를 반환함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>AnimatorStateInfo currentState = animator.GetCurrentAnimatorStateInfo(0);
+
+if (IsRequestedState(currentState))
+{
+    hasEnteredState = true;
+
+    if (currentState.normalizedTime &gt;= 1f)
+    {
+        return Status.Success;
+    }
+
+    return Status.Running;
+}</code></pre>
+                  <p><strong>애니메이션 실행 불가</strong> — 지정한 상태가 Animator에 없으면 <strong>Failure를 반환함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>stateHash = Animator.StringToHash(StatePath.Value);
+
+if (!animator.HasState(0, stateHash))
+{
+    LogFailure($"Play Animation And Wait: Animator에 '{StatePath.Value}' 상태가 없습니다.");
+
+    return Status.Failure;
+}</code></pre>
+                </details>
+                <h5><strong>[시연]</strong></h5>
+                <div class="portfolio-case-gallery portfolio-case-gallery--demos" data-columns="3">
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/tunic/boss-chase.webp" src="assets/img/portfolio/tunic/boss-chase.webm" aria-label="보스가 플레이어와의 거리에 따라 추적하거나 후퇴하는 시연"></video>
+                    <figcaption>추적 중 플레이어와의 거리에 따라 추적/후퇴 선택</figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="400" height="225" poster="assets/img/portfolio/tunic/boss-melee.webp" src="assets/img/portfolio/tunic/boss-melee.webm" aria-label="플레이어가 가까울 때 보스가 근접 공격을 수행하는 시연"></video>
+                    <figcaption>근접 공격 : 플레이어와의 거리가 가까울 때</figcaption>
+                  </figure>
+                  <figure class="portfolio-case-figure">
+                    <video controls playsinline preload="none" width="426" height="240" poster="assets/img/portfolio/tunic/boss-charge.webp" src="assets/img/portfolio/tunic/boss-charge.webm" aria-label="플레이어가 멀리 있을 때 보스가 돌진 공격을 수행하는 시연"></video>
+                    <figcaption>돌진 공격 : 플레이어와의 거리가 멀 때</figcaption>
+                  </figure>
+                </div>
+              </section>
+
+              <section class="portfolio-case-section" aria-labelledby="tunic-combat-mvp">
+                <h4 id="tunic-combat-mvp" tabindex="-1">③ MVP 패턴을 통한 전투 수치와 게이지 표시 분리</h4>
+                <h5><strong>[구현 의도]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/tunic/combat-mvp-purpose.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/combat-mvp-purpose.png" width="2329" height="644" loading="lazy" decoding="async" alt="View가 Model을 직접 읽는 방식과 Presenter가 두 계층을 분리하는 방식 비교">
+                  </a>
+                </figure>
+                <p><strong>문제</strong></p>
+                <p><code>View</code>가 <code>Model</code>의 변경 이벤트를 직접 구독하고 전투 수치를 조회하면, <strong>이벤트나 값 조회 방식이 바뀔 때</strong> 게이지 UI도 함께 수정해야 함.</p>
+                <p><strong>해결</strong></p>
+                <p><code>Presenter</code>가 <code>Model</code>의 이벤트를 구독하고 조회한 <strong>현재값과 최대값</strong>을 <code>View</code>에 전달함. <code>View</code>는 받은 값으로 게이지만 갱신해 <code>Model</code>에 대한 직접 의존을 줄임. <code>StatusPresenter</code>는 기존 HP 갱신 로직을 재사용해 스태미나 게이지 갱신을 추가함.</p>
+                <h5><strong>[구조]</strong></h5>
+                <table class="portfolio-case-table">
+                  <thead>
+                    <tr><th scope="col">역할</th><th scope="col">실제 클래스</th><th scope="col">책임</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Model</th><td>Health · Status</td><td>HP·스태미나 수치와 피해·회복·소비 규칙을 관리하고 변경 이벤트 발생</td></tr>
+                    <tr><th scope="row">Presenter</th><td>HealthPresenter · StatusPresenter</td><td>Model 이벤트를 구독하고 현재값·최대값을 View에 전달</td></tr>
+                    <tr><th scope="row">View</th><td>GaugeView</td><td>전달받은 수치로 Slider 표시 갱신</td></tr>
+                    <tr><th scope="row">생성·수명 관리</th><td>HPBarUI · PlayerStatusUI</td><td>Presenter 생성, 최초 표시 갱신, 파괴 시 이벤트 구독 해제</td></tr>
+                  </tbody>
+                </table>
+                <h5><strong>[구현 방식]</strong></h5>
+                <figure class="portfolio-case-figure">
+                  <a href="assets/img/portfolio/tunic/combat-mvp-flow.png" target="_blank" rel="noopener">
+                    <img src="assets/img/portfolio/tunic/combat-mvp-flow.png" width="4364" height="1661" loading="lazy" decoding="async" alt="Health와 Status에서 Presenter를 거쳐 GaugeView가 갱신되는 MVP 흐름">
+                  </a>
+                </figure>
+                <p><strong>Presenter 생성과 최초 표시 - </strong>UI가 Presenter를 생성하고, Presenter가 Model의 변경 이벤트를 구독함. UI가 <code>RefreshView()</code>를 호출해 게이지의 첫 표시를 갱신함.</p>
+                <p><strong>HP·스태미나 변경 반영 - </strong><code>HealthPresenter</code>는 HP가 바뀌면 현재값과 최대값을 <code>GaugeView</code>에 전달함. <code>StatusPresenter</code>는 기존 HP 갱신을 재사용하고 스태미나 변경 시 별도의 <code>GaugeView</code>에 스태미나 값을 전달함. View는 받은 값으로 Slider를 갱신함.</p>
+                <p><strong>이벤트 구독 해제 - </strong>UI가 파괴될 때 Presenter의 <code>Dispose()</code>를 호출해 등록한 이벤트 구독을 해제함.</p>
+                <details class="portfolio-case-disclosure">
+                  <summary><strong>[코드]</strong></summary>
+                  <p><strong>이벤트 구독·게이지 갱신</strong> — Presenter가 Model의 변경 이벤트를 받아 <strong>현재값·최대값을 View에 전달함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>public HealthPresenter(Health model, GaugeView view)
+{
+    this.model = model;
+    this.view = view;
+
+    model.OnDamaged += HandleHealthChanged;
+    model.OnRestored += HandleHealthChanged;
+    model.OnDied += HandleDied;
+}
+
+private void HandleHealthChanged(float _)
+{
+    view.SetGauge(model.CurrHP, model.MaxHP);
+}</code></pre>
+                  <p><strong>스태미나 게이지 확장</strong> — <strong>HealthPresenter의 HP 표시를 재사용</strong>하고, 스태미나가 바뀌면 현재값·최대값을 별도 GaugeView에 전달함.</p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>public StatusPresenter(Status model, GaugeView healthView, GaugeView staminaView)
+    : base(model, healthView)
+{
+    this.model = model;
+    this.staminaView = staminaView;
+
+    model.OnStaminaChanged += HandleStaminaChanged;
+}
+
+// 중간 메서드 생략
+
+private void HandleStaminaChanged()
+{
+    staminaView.SetGauge(model.CurrStamina, model.MaxStamina);
+}</code></pre>
+                  <p><strong>UI 수명 관리</strong> — <strong>Presenter 생성 → 최초 갱신 → 파괴 시 Dispose를 호출함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>protected virtual void Awake()
+{
+    presenter = new HealthPresenter(health, healthView);
+}
+
+private void Start()
+{
+    presenter.RefreshView();
+}
+
+private void OnDestroy()
+{
+    presenter?.Dispose();
+}</code></pre>
+                  <p><strong>이벤트 구독 해제</strong> — Dispose에서 등록한 콜백을 해제해 <strong>UI 파괴 후 이벤트 호출을 방지함.</strong></p>
+                  <pre tabindex="0" aria-label="C# 코드"><code>public virtual void Dispose()
+{
+    model.OnDamaged -= HandleHealthChanged;
+    model.OnRestored -= HandleHealthChanged;
+    model.OnDied -= HandleDied;
+}</code></pre>
+                </details>
+              </section>
+            </section>
+          </div>
+        </article>
+      </div>
     </div>
   </main>
 
