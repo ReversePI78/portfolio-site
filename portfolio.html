@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | 심지태</title>
+  <meta name="description" content="심지태의 AI 및 게임 개발 프로젝트 포트폴리오">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300..700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/scss/main.scss" rel="stylesheet">
+  <script type="module" src="./assets/js/portfolio.js"></script>
+  <!-- iPortfolio · BootstrapMade.com
+       https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+       License: https://bootstrapmade.com/license/ -->
+</head>
+<body class="portfolio-page">
+  <header class="portfolio-page-bar">
+    <div class="portfolio-page-shell">
+      <a class="portfolio-page-back" href="./index.html#portfolio"><i class="bi bi-arrow-left" aria-hidden="true"></i> 취업 문서 홈</a>
+      <span class="portfolio-page-name" lang="en">Jitae Shim</span>
+    </div>
+  </header>
+
+  <main class="portfolio-page-shell portfolio-page-main">
+    <div class="portfolio-page-intro motion-enter" data-reveal="up">
+      <span class="project-tech" lang="en">Unity Game Client Developer</span>
+      <h1 class="section-title" lang="en">Portfolio</h1>
+      <p>포트폴리오를 선택하면 아래에서 볼 수 있습니다.</p>
+    </div>
+
+    <nav class="portfolio-page-nav motion-enter" data-reveal="up" aria-label="포트폴리오 선택">
+      <div class="skill-group" role="group" aria-labelledby="portfolio-ai-label">
+        <h2 id="portfolio-ai-label"><i class="bi bi-stars" aria-hidden="true"></i> <span lang="en">AI</span></h2>
+        <div class="portfolio-page-options">
+          <button type="button" aria-pressed="false" aria-controls="ai">AI 포트폴리오</button>
+        </div>
+      </div>
+      <div class="skill-group" role="group" aria-labelledby="portfolio-projects-label">
+        <h2 id="portfolio-projects-label"><i class="bi bi-grid" aria-hidden="true"></i> 프로젝트</h2>
+        <div class="portfolio-page-options">
+          <button type="button" aria-pressed="true" aria-controls="infect-stellar" lang="en">Infect Stellar</button>
+          <button type="button" aria-pressed="false" aria-controls="pomunculus" lang="en">Pomunculus</button>
+          <button type="button" aria-pressed="false" aria-controls="tunic">Tunic 모작</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="portfolio-page-details">
+      <article id="ai" class="story-panel portfolio-page-detail" aria-labelledby="detail-ai-title" hidden>
+        <div class="portfolio-page-detail-heading">
+          <span class="project-tech" lang="en">AI</span>
+          <h2 id="detail-ai-title">AI 포트폴리오</h2>
+        </div>
+        <div class="portfolio-page-content"></div>
+      </article>
+      <article id="infect-stellar" class="story-panel portfolio-page-detail" aria-labelledby="detail-infect-title">
+        <div class="portfolio-page-detail-heading">
+          <span class="project-tech">프로젝트</span>
+          <h2 id="detail-infect-title" lang="en">Infect Stellar</h2>
+        </div>
+        <div class="portfolio-page-content"></div>
+      </article>
+      <article id="pomunculus" class="story-panel portfolio-page-detail" aria-labelledby="detail-pomunculus-title" hidden>
+        <div class="portfolio-page-detail-heading">
+          <span class="project-tech">프로젝트</span>
+          <h2 id="detail-pomunculus-title" lang="en">Pomunculus</h2>
+        </div>
+        <div class="portfolio-page-content"></div>
+      </article>
+      <article id="tunic" class="story-panel portfolio-page-detail" aria-labelledby="detail-tunic-title" hidden>
+        <div class="portfolio-page-detail-heading">
+          <span class="project-tech">프로젝트</span>
+          <h2 id="detail-tunic-title">Tunic 모작</h2>
+        </div>
+        <div class="portfolio-page-content"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="portfolio-page-footer">
+    <div class="portfolio-page-shell credits">Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> &amp; <a href="https://foliopage.com">FolioPage</a></div>
+  </footer>
+</body>
+</html>

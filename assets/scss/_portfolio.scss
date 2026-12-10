@@ -1,6 +1,26 @@
 @use 'tokens' as t;
 @use 'mixins' as m;
 
+.portfolio-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-3;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  .section-title { margin: 0; }
+}
+.portfolio-open {
+  display: inline-flex;
+  align-items: center;
+  gap: t.$space-2;
+  min-height: 44px;
+  padding: t.$space-2 t.$space-4;
+  @include m.surface(t.$radius-md);
+  color: t.$accent-lavender;
+  font-weight: 600;
+}
+
 /* 분류 필터: 세그먼트 컨트롤 */
 .portfolio-filters {
   &:not([hidden]) {
