@@ -66,12 +66,53 @@
     font-size: 18px;
   }
 }
+.about-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: t.$space-3;
+  padding-top: t.$space-2;
+}
+.about-portrait {
+  display: block;
+  width: clamp(80px, 8vw, 96px);
+  max-width: 100%;
+  height: auto;
+  border: 1px solid t.$surface-border;
+  border-radius: t.$radius-lg;
+}
+.about-profile-details {
+  flex: 1 1 104px;
+  min-width: 0;
+
+  strong {
+    display: block;
+    color: t.$heading;
+    font-weight: 600;
+  }
+}
+.about-profile-name, .about-profile-role {
+  display: block;
+  margin-top: t.$space-1;
+  font-size: 13px;
+}
+.about-profile-name {
+  color: #b8c7db;
+}
+.about-profile-role {
+  color: t.$heading;
+}
 .about-birthdate {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: t.$space-1;
   color: var(--about-accent);
+
+  time {
+    color: #bac8da;
+    @include m.mono-label(13px);
+  }
 }
 .about-records {
   display: grid;
