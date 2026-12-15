@@ -41,7 +41,7 @@
   }
 }
 
-/* Story: 소제목 탭 + 한 열 본문 패널 */
+/* Story: 분류 탭과 스크린샷 카드 */
 .story-copy h3 {
   margin-bottom: t.$space-3;
   color: var(--yellow);
@@ -63,28 +63,88 @@
     margin-bottom: 0;
   }
 }
+.story-copy > .story-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 .story-tabs {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: t.$space-2;
   margin-bottom: t.$space-4;
 }
 .story-tab {
-  display: flex;
-  align-items: center;
   min-height: 48px;
-  padding: t.$space-3 t.$space-4;
+  padding: t.$space-2 t.$space-3;
   border: 1px solid t.$surface-border;
+  border-bottom: 3px solid t.$surface-border;
   border-radius: t.$radius-md;
   background: transparent;
   color: var(--muted);
   font: 600 15px/1.5 t.$system-font;
-  text-align: left;
+  text-align: center;
   &[aria-selected='true'] {
     border-color: t.$accent-blue;
-    border-left-color: t.$accent-orange;
+    border-bottom-color: t.$accent-orange;
     background: t.$surface;
     color: t.$accent-orange;
-    border-left-width: 3px;
+  }
+}
+.story-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: t.$space-4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story-card {
+  overflow: hidden;
+  @include m.surface;
+}
+.story-card-media {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: t.$space-2;
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px dashed t.$surface-border;
+  background: var(--body);
+  color: var(--muted);
+  font-size: 14px;
+  i {
+    font-size: 24px;
+    line-height: 1;
+  }
+}
+.story-card-body {
+  display: grid;
+  gap: t.$space-2;
+  padding: t.$space-4;
+  p {
+    margin: 0;
+    color: t.$heading;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
+.story-card-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: t.$space-1;
+  color: var(--muted);
+  font-size: 14px;
+}
+.story-copy {
+  container-type: inline-size;
+}
+@container (min-width: 580px) {
+  .story-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .story-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @include m.motion {
