@@ -136,6 +136,13 @@
   color: var(--muted);
   font-size: 13px;
 }
+a.story-card-reference {
+  color: t.$accent-blue;
+
+  span {
+    text-decoration: underline;
+  }
+}
 .story-card-media {
   display: grid;
   place-content: center;
