@@ -71,30 +71,55 @@ updateNavigation();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('.steam-intro');
-const libraryPanel = intro.closest('.library-panel');
-const bannerContent = libraryPanel.querySelector('.library-banner-content');
-const libraryActions = libraryPanel.querySelector('.library-actions');
+const libraryReveal = intro.closest('.library-panel').querySelector('.library-reveal');
+const heroTyping = libraryReveal.querySelector('[data-hero-typing]');
+const heroPhrases = [heroTyping.textContent, ...heroTyping.dataset.heroTyping.split('|')];
+let heroTypingTimer;
 
-// 파일명이 비슷한 PNG는 원본 화면 비율로 구분해 왼쪽부터 배치한다.
-const bannerTiles = [...bannerContent.querySelectorAll('.banner-tile')].slice(1);
-const bannerImages = bannerTiles.map(tile => tile.querySelector('img'));
-Promise.allSettled(bannerImages.map(image => image.decode())).then(() => {
-  if (!bannerImages.every(image => image.naturalHeight)) return;
-  const aspect = tile => {
-    const image = tile.querySelector('img');
-    return image.naturalWidth / image.naturalHeight;
-  };
-  bannerContent.append(...bannerTiles.sort((a, b) => aspect(b) - aspect(a)));
-});
+function startHeroTyping() {
+  window.clearTimeout(heroTypingTimer);
+  heroTyping.classList.toggle('is-typing', !reducedMotion.matches);
+  heroTyping.textContent = heroPhrases[0];
+  if (reducedMotion.matches) return;
 
-intro.hidden = false;
-bannerContent.inert = true;
-libraryActions.inert = true;
-window.setTimeout(() => {
-  intro.classList.add('is-finished');
-  bannerContent.inert = false;
-  libraryActions.inert = false;
-}, 2250);
+  let phraseIndex = 0;
+  let length = 0;
+  let deleting = false;
+  heroTyping.textContent = '';
+
+  function tick() {
+    const phrase = heroPhrases[phraseIndex];
+    length += deleting ? -1 : 1;
+    heroTyping.textContent = phrase.slice(0, length);
+    let delay = deleting ? 65 : 115;
+
+    if (!deleting && length === phrase.length) {
+      deleting = true;
+      delay = 5250;
+    } else if (deleting && length === 0) {
+      deleting = false;
+      phraseIndex = (phraseIndex + 1) % heroPhrases.length;
+      delay = 340;
+    }
+
+    heroTypingTimer = window.setTimeout(tick, delay);
+  }
+
+  heroTypingTimer = window.setTimeout(tick, 320);
+}
+
+if (!reducedMotion.matches) {
+  intro.hidden = false;
+  libraryReveal.inert = true;
+  window.setTimeout(() => {
+    intro.classList.add('is-finished');
+    libraryReveal.inert = false;
+    startHeroTyping();
+    reducedMotion.addEventListener('change', startHeroTyping);
+  }, 2250);
+} else {
+  reducedMotion.addEventListener('change', startHeroTyping);
+}
 
 const revealObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
@@ -110,8 +135,7 @@ const storyPanels = [...story.querySelectorAll('.story-panel')];
 const storyTablist = document.createElement('div');
 storyTablist.className = 'story-tabs';
 storyTablist.setAttribute('role', 'tablist');
-storyTablist.setAttribute('aria-label', 'Story 소제목');
-storyTablist.setAttribute('aria-orientation', 'vertical');
+storyTablist.setAttribute('aria-label', 'Story 분류');
 
 const storyTabs = storyPanels.map(panel => {
   const heading = panel.querySelector('h3');
