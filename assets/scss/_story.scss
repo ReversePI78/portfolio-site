@@ -193,7 +193,8 @@ a.story-card-reference {
     }
   }
   &--team img,
-  &--develog img {
+  &--develog img,
+  &--planning img {
     max-width: none;
     height: auto;
   }
@@ -204,6 +205,10 @@ a.story-card-reference {
   &--develog img {
     inset: -68.8% auto auto -62.9%;
     width: 194.92%;
+  }
+  &--planning img {
+    inset: -43.2% auto auto -29.7%;
+    width: 165.52%;
   }
 }
 .story-copy {
