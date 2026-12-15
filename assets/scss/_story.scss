@@ -100,7 +100,7 @@
 }
 .story-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(36%, 240px);
+  grid-template-columns: minmax(0, 1fr) min(63%, 420px);
   align-items: center;
   gap: clamp(12px, 3cqi, 24px);
   padding: clamp(12px, 3cqi, 20px);
