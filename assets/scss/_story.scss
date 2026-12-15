@@ -91,50 +91,67 @@
     color: t.$accent-orange;
   }
 }
-.story-card-grid {
+.story-card-list {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: t.$space-4;
+  gap: t.$space-3;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .story-card {
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(36%, 240px);
+  align-items: center;
+  gap: clamp(12px, 3cqi, 24px);
+  padding: clamp(12px, 3cqi, 20px);
   @include m.surface;
 }
-.story-card-media {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: t.$space-2;
-  aspect-ratio: 16 / 9;
-  border-bottom: 1px dashed t.$surface-border;
-  background: var(--body);
-  color: var(--muted);
-  font-size: 14px;
-  i {
-    font-size: 24px;
-    line-height: 1;
-  }
-}
 .story-card-body {
-  display: grid;
-  gap: t.$space-2;
-  padding: t.$space-4;
+  overflow-wrap: anywhere;
+  h4 {
+    margin: 0 0 t.$space-1;
+    color: t.$heading;
+    font-size: clamp(17px, 3cqi, 20px);
+    font-weight: 700;
+  }
   p {
     margin: 0;
-    color: t.$heading;
+    color: var(--muted);
     font-size: 15px;
     line-height: 1.5;
   }
+}
+.story-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-1 t.$space-3;
+  margin: t.$space-2 0 0;
+  padding: 0;
+  list-style: none;
 }
 .story-card-reference {
   display: inline-flex;
   align-items: center;
   gap: t.$space-1;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+}
+.story-card-media {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: t.$space-1;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed t.$surface-border;
+  border-radius: t.$radius-md;
+  background: var(--body);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  i {
+    font-size: 20px;
+    line-height: 1;
+  }
 }
 .story-copy {
   container-type: inline-size;
@@ -142,9 +159,6 @@
 @container (min-width: 580px) {
   .story-tabs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .story-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @include m.motion {
