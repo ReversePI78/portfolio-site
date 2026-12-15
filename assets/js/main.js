@@ -91,7 +91,7 @@ function startHeroTyping() {
     const phrase = heroPhrases[phraseIndex];
     length += deleting ? -1 : 1;
     heroTyping.textContent = phrase.slice(0, length);
-    let delay = deleting ? 65 : 115;
+    let delay = deleting ? 65 : 287.5;
 
     if (!deleting && length === phrase.length) {
       deleting = true;

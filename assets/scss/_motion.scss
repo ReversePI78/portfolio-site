@@ -8,7 +8,7 @@
     overflow-x: clip;
   }
   .library-panel:has(.steam-intro.is-finished) .library-reveal {
-    animation: library-panel-pop .64s both;
+    animation: library-panel-fade .42s ease-out both;
   }
   $reveal-offsets: ((up, y, 24px), (right, x, -24px), (left, x, 24px));
 
@@ -32,26 +32,9 @@
   }
 }
 
-@keyframes library-panel-pop {
-  0% {
-    opacity: 0;
-    transform: scale(.55);
-    animation-timing-function: cubic-bezier(.4, 0, .35, 1);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.035);
-    animation-timing-function: ease-in-out;
-  }
-  83% {
-    opacity: 1;
-    transform: scale(.995);
-    animation-timing-function: ease-out;
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes library-panel-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes reveal-in {
