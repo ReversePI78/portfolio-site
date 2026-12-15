@@ -153,6 +153,32 @@
     line-height: 1;
   }
 }
+.story-card-photo {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-style: solid;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &--award img {
+    object-position: center 34%;
+  }
+  &--store img {
+    object-position: center 74%;
+  }
+  &--library img {
+    inset: -9% auto auto -16.8%;
+    width: 119.25%;
+    max-width: none;
+    height: auto;
+  }
+}
 .story-copy {
   container-type: inline-size;
 }
