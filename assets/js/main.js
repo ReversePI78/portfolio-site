@@ -95,7 +95,7 @@ function startHeroTyping() {
 
     if (!deleting && length === phrase.length) {
       deleting = true;
-      delay = 2100;
+      delay = 5250;
     } else if (deleting && length === 0) {
       deleting = false;
       phraseIndex = (phraseIndex + 1) % heroPhrases.length;
