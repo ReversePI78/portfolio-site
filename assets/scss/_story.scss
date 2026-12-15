@@ -185,6 +185,26 @@ a.story-card-reference {
     max-width: none;
     height: auto;
   }
+  &--harness {
+    background: #fdfdfd;
+
+    img {
+      object-fit: contain;
+    }
+  }
+  &--team img,
+  &--develog img {
+    max-width: none;
+    height: auto;
+  }
+  &--team img {
+    inset: -38.5% auto auto -42.7%;
+    width: 176.15%;
+  }
+  &--develog img {
+    inset: -68.8% auto auto -62.9%;
+    width: 194.92%;
+  }
 }
 .story-copy {
   container-type: inline-size;
