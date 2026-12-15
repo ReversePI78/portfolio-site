@@ -106,6 +106,9 @@
   padding: clamp(12px, 3cqi, 20px);
   @include m.surface;
 }
+.story-card--text {
+  grid-template-columns: minmax(0, 1fr);
+}
 .story-card-body {
   overflow-wrap: anywhere;
   h4 {
