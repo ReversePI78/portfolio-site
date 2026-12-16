@@ -96,6 +96,10 @@
     color: var(--muted);
     font-size: 16px;
     line-height: 1.75;
+
+    + p {
+      margin-top: t.$space-2;
+    }
   }
 }
 .story-links {
