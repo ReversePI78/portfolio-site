@@ -164,6 +164,26 @@
     color: var(--purple);
   }
 }
+
+#navmenu {
+  li { --nav-accent: #bb96f2; }
+  li:nth-child(even) { --nav-accent: #78d4c6; }
+
+  a {
+    background: color-mix(in srgb, var(--nav-accent) 9%, var(--sidebar));
+    color: var(--text);
+
+    i { color: var(--nav-accent); }
+
+    &[aria-current='location'] {
+      background: color-mix(in srgb, var(--nav-accent) 32%, var(--sidebar));
+      box-shadow: inset 3px 0 var(--nav-accent);
+      color: #fff;
+      font-weight: 700;
+    }
+  }
+}
+
 .header-toggle, .scroll-top {
   @include m.grid-center;
   @include m.square(44px);
