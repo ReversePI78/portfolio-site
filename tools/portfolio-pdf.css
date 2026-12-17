@@ -1,0 +1,88 @@
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font: 400 11pt/1.55 Pretendard, sans-serif;
+  color: #263449;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.sheet {
+  width: 210mm;
+  /* 실제 A4보다 1mm 짧게 두어 인쇄 엔진의 단위 반올림을 흡수합니다. */
+  height: 296mm;
+  padding: 16mm 17mm 13mm;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 7mm;
+  break-after: page;
+}
+.sheet:last-child { break-after: auto; }
+.sheet header { border-top: 3px solid #6048a6; padding-top: 4mm; }
+.sheet h2 { margin: 0; color: #182438; font-size: 26pt; line-height: 1.15; }
+.sheet header p { margin: 2mm 0 0; color: #6048a6; font-size: 13pt; font-weight: 700; }
+.sheet footer { border-top: 1px solid #dce2ec; padding-top: 3mm; text-align: right; color: #506079; font-size: 9pt; }
+.sheet-content { min-width: 0; }
+.sheet-content > * + * { margin-top: 4mm; }
+.staging { position: absolute; visibility: hidden; width: 176mm; }
+h1, h3, h4, p, ul, dl, dd { margin: 0; }
+h3, h4 { color: #182438; line-height: 1.3; }
+h3 { font-size: 13pt; }
+h4 { font-size: 12pt; }
+a { color: #454090; text-underline-offset: .15em; }
+ul { padding-left: 5mm; }
+li + li { margin-top: 1mm; }
+
+.sheet[data-section='Home'] h2 { font-size: 14pt; }
+.cover-content { padding-top: 48mm; }
+.cover-content h1 { color: #182438; font-size: 58pt; line-height: 1.1; }
+.cover-en { color: #506079; font-size: 20pt; }
+.cover-role { margin: 8mm 0 5mm; color: #6048a6; font-size: 18pt; font-weight: 700; }
+
+.about-card, .contact-panel, .skill-group, .project {
+  border: 1px solid #dce2ec;
+  border-radius: 12px;
+  padding: 5mm;
+}
+.about-card h3, .contact-panel h3, .skill-group h3 { margin-bottom: 3mm; }
+.about-profile { display: flex; align-items: center; gap: 5mm; }
+.about-profile img { width: 29mm; height: 36mm; object-fit: contain; }
+.about-profile-details > *, .about-records li span { display: block; }
+.about-profile-details strong { font-size: 15pt; }
+.about-records, .contact-social { list-style: none; padding: 0; }
+.about-records li { display: flex; justify-content: space-between; gap: 4mm; }
+.about-records time { flex: none; }
+
+.project { display: grid; grid-template-columns: 52mm minmax(0, 1fr); align-items: center; gap: 5mm; }
+.project:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
+.project img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.project h3 { margin: 1mm 0; }
+.project-tech { color: #246861; font-size: 9pt; font-weight: 700; }
+.project dl { margin-top: 2mm; font-size: 10pt; }
+.project dt { font-weight: 700; }
+.project dd + dt { margin-top: 1mm; }
+.portfolio-open { display: inline-block; }
+
+.sheet[data-section='Skills'] .sheet-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 4mm;
+}
+.sheet[data-section='Skills'] .skill-group { margin: 0; min-width: 0; }
+.skill-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2mm; list-style: none; padding: 0; }
+.skill-list li {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 1mm 2.5mm;
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+  background: #f0edf8;
+  line-height: 1.3;
+}
+.story-entry + .story-entry { border-top: 1px solid #dce2ec; padding-top: 3mm; }
+.story-entry p, .story-links { margin-top: 1.5mm; }

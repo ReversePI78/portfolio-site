@@ -108,10 +108,27 @@
 }
 .library-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: t.$space-3;
   padding: t.$space-4 var(--hero-inset);
   border-top: 1px solid #82b5df26;
   background: #0f1a283b;
+}
+.pdf-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.$space-2;
+  min-height: 48px;
+  max-width: 100%;
+  padding: t.$space-2 t.$space-4;
+  border: 1px solid t.$accent-purple;
+  border-radius: t.$radius-md;
+  background: #28213a;
+  color: t.$accent-lavender;
+  font: 700 1rem/1.35 t.$system-font;
+  text-align: center;
 }
 .hero-cta {
   display: inline-flex;

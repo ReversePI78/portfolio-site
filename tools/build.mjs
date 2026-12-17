@@ -3,6 +3,7 @@ import { cp, mkdir, readdir, readFile, writeFile, rm, lstat } from 'node:fs/prom
 import { dirname, extname, join, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from 'sass';
+import { generatePortfolioPdf } from './portfolio-pdf.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = join(root, 'dist');
@@ -59,4 +60,5 @@ for (const asset of versionedAssets.values()) {
   await writeFile(join(output, asset.path), asset.content);
 }
 await cp(join(root, 'Readme.txt'), join(output, 'Readme.txt'));
+await generatePortfolioPdf(output);
 console.log(`정적 사이트 빌드 완료: HTML ${pages.length}개, Sass 컴파일 및 에셋 복사 완료.`);
