@@ -14,22 +14,25 @@ const navItems = Array.from(document.querySelectorAll('#navmenu a'), link => ({
   section: document.getElementById(link.hash.slice(1)),
 }));
 const scrollTop = document.querySelector('#scroll-top');
+const wideLayout = window.matchMedia('(min-width: 1200px)');
 
 function setMenuOpen(open) {
   header.classList.toggle('header-show', open);
+  header.inert = !open;
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? '목차 닫기' : '목차 열기');
   menuIcon.classList.toggle('bi-list', !open);
   menuIcon.classList.toggle('bi-x', open);
+  updateNavigation();
 }
 
 menuButton.addEventListener('click', () => {
-  setMenuOpen(!header.classList.contains('header-show'));
+  setMenuOpen(header.inert);
 });
 
 sidebarLinks.forEach(link => {
   link.addEventListener('click', () => {
-    if (header.classList.contains('header-show')) {
+    if (!wideLayout.matches) {
       setMenuOpen(false);
       document.getElementById(link.hash.slice(1)).focus({ preventScroll: true });
     }
@@ -37,13 +40,11 @@ sidebarLinks.forEach(link => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && header.classList.contains('header-show')) {
+  if (event.key === 'Escape' && !header.inert) {
     setMenuOpen(false);
     menuButton.focus();
   }
 });
-
-window.matchMedia('(min-width: 1200px)').addEventListener('change', () => setMenuOpen(false));
 
 function updateNavigation() {
   const atBottom = window.scrollY > 0 &&

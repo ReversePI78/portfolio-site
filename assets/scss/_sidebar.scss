@@ -11,6 +11,17 @@
   overflow-y: auto;
   border-right: 1px solid var(--divider);
   background: var(--sidebar);
+  visibility: hidden;
+  transform: translateX(-100%);
+
+  &.header-show {
+    visibility: visible;
+    transform: none;
+  }
+
+  @include m.motion {
+    transition: transform .18s ease, visibility .18s ease;
+  }
 }
 #sidebar-content {
   display: flex;
@@ -137,9 +148,6 @@
 }
 .header-toggle, .scroll-top {
   @include m.grid-center;
-  position: fixed;
-  right: t.$space-4;
-  z-index: 12;
   @include m.square(44px);
   border: 0;
   border-radius: t.$radius-md;
@@ -148,11 +156,11 @@
   font-size: 24px;
   box-shadow: 0 4px 12px #080b1159;
 }
-.header-toggle {
-  top: t.$space-4;
-}
 .scroll-top {
+  position: fixed;
+  right: t.$space-4;
   bottom: t.$space-4;
+  z-index: 12;
   visibility: hidden;
   &.active {
     visibility: visible;
