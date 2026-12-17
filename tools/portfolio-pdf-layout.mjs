@@ -53,7 +53,7 @@ export function composePortfolio(pdfSource, siteUrl) {
   const headline = el('h1');
   headline.append(greeting);
   const intro = el('div', '', 'cover-greeting');
-  intro.append(headline, el('p', text('.profile-title'), 'cover-role'));
+  intro.append(headline, el('p', text('.about-profile-role'), 'cover-role'));
   const actions = el('div', '', 'cover-actions');
   const homeLink = link('홈페이지에서 보기', siteUrl);
   const homeIcon = el('i', '', 'bi bi-box-arrow-up-right');

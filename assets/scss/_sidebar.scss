@@ -62,11 +62,20 @@
     font-weight: 500;
   }
 }
-.profile-title {
-  margin: t.$space-2 0 0;
-  color: var(--teal);
+.profile-contacts {
+  display: grid;
+  justify-items: center;
+  gap: t.$space-1;
+  margin-top: t.$space-3;
+  color: var(--heading);
   font-size: 14px;
   font-weight: 600;
+
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: .22em;
+  }
 }
 .social-links {
   display: flex;
