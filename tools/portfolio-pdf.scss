@@ -181,9 +181,25 @@ a { color: t.$accent-blue; text-underline-offset: .2em; }
   font-size: 9pt;
   font-weight: 700;
 }
-.project dl { margin-top: t.$space-3; font-size: 10pt; }
-.project dt { color: var(--muted); font-size: 9pt; font-weight: 700; }
-.project dd + dt { margin-top: t.$space-2; }
+.project-meta { margin-bottom: t.$space-2; color: var(--muted); font-size: 9pt; }
+.project-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-1;
+  margin: t.$space-3 0 0;
+  padding: t.$space-2 0 0;
+  border-top: 1px solid t.$surface-border;
+  list-style: none;
+}
+.project-highlights li {
+  max-width: 100%;
+  padding: t.$space-1 t.$space-2;
+  border: 1px solid t.$surface-border;
+  border-radius: t.$radius-sm;
+  color: t.$accent-lavender;
+  font-size: 9pt;
+  overflow-wrap: anywhere;
+}
 .portfolio-open {
   display: inline-flex;
   align-items: center;
