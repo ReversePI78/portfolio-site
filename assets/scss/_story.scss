@@ -27,10 +27,10 @@
     gap: t.$space-2;
     min-height: 36px;
     padding: 0 t.$space-3;
-    border: 1px solid t.$surface-border;
+    border: 1px solid var(--surface-border);
     border-radius: t.$radius-sm;
     background: var(--body);
-    color: t.$heading;
+    color: var(--heading);
     font-size: 15px;
     font-weight: 500;
   }
@@ -65,18 +65,18 @@
 .story-tab {
   min-height: 48px;
   padding: t.$space-2 t.$space-3;
-  border: 1px solid t.$surface-border;
-  border-bottom: 3px solid t.$surface-border;
+  border: 1px solid var(--surface-border);
+  border-bottom: 3px solid var(--surface-border);
   border-radius: t.$radius-md;
   background: transparent;
   color: var(--muted);
   font: 600 15px/1.5 t.$system-font;
   text-align: center;
   &[aria-selected='true'] {
-    border-color: t.$accent-blue;
-    border-bottom-color: t.$accent-orange;
-    background: t.$surface;
-    color: t.$accent-orange;
+    border-color: var(--accent-blue);
+    border-bottom-color: var(--accent-orange);
+    background: var(--surface);
+    color: var(--accent-orange);
   }
 }
 .story-entry {
@@ -87,7 +87,7 @@
   }
   h4 {
     margin: 0 0 t.$space-2;
-    color: t.$accent-orange;
+    color: var(--accent-orange);
     font-size: clamp(17px, 3cqi, 20px);
     font-weight: 700;
   }
@@ -114,7 +114,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: t.$space-1;
-  color: t.$accent-blue;
+  color: var(--accent-blue);
   font-size: 14px;
 
   span {

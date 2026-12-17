@@ -53,8 +53,8 @@
 #hero {
   display: grid;
   align-items: center;
-  padding: clamp(48px, 6vw, 80px) clamp(16px, 3.4vw, 54px);
-  background: radial-gradient(ellipse at 48% 0%, #202f41, #181f2a 78%);
+  padding: clamp(84px, 8vw, 104px) clamp(16px, 3.4vw, 54px) clamp(48px, 6vw, 80px);
+  background: var(--hero-background);
 }
 .library-panel {
   --hero-inset: clamp(16px, 4.5vw, 64px);
@@ -63,10 +63,10 @@
   width: min(100%, 1080px);
   margin-inline: auto;
   overflow: hidden;
-  border: 1px solid #304357;
+  border: 1px solid var(--hero-border);
   border-radius: t.$radius-lg;
-  background: linear-gradient(115deg, #20364b, #192635 66%, #172332);
-  box-shadow: 0 12px 32px #0b111c45;
+  background: var(--hero-panel);
+  box-shadow: var(--hero-shadow);
 }
 .hero-greeting {
   display: grid;
@@ -77,7 +77,7 @@
 }
 .hero-greeting h1 {
   margin: 0;
-  color: t.$heading;
+  color: var(--heading);
   font-size: clamp(22px, 6.4cqi, 56px);
   font-weight: 700;
   line-height: 1.23;
@@ -91,7 +91,7 @@
   display: block;
 }
 .hero-typed {
-  color: t.$accent-blue;
+  color: var(--accent-blue);
 }
 [data-hero-typing].is-typing::after {
   content: '';
@@ -112,8 +112,8 @@
   align-items: center;
   gap: t.$space-3;
   padding: t.$space-4 var(--hero-inset);
-  border-top: 1px solid #82b5df26;
-  background: #0f1a283b;
+  border-top: 1px solid var(--hero-actions-border);
+  background: var(--hero-actions);
 }
 .pdf-download {
   display: inline-flex;
@@ -123,10 +123,10 @@
   min-height: 48px;
   max-width: 100%;
   padding: t.$space-2 t.$space-4;
-  border: 1px solid t.$accent-purple;
+  border: 1px solid var(--accent-purple);
   border-radius: t.$radius-md;
-  background: #28213a;
-  color: t.$accent-lavender;
+  background: var(--pdf-background);
+  color: var(--accent-lavender);
   font: 700 1rem/1.35 t.$system-font;
   text-align: center;
 }
@@ -138,11 +138,11 @@
   min-height: 48px;
   padding: t.$space-2 t.$space-5;
   border-radius: t.$radius-md;
-  background: linear-gradient(100deg, #84bd25, #4f9516);
-  color: #101d09;
+  background: var(--hero-cta);
+  color: var(--hero-cta-text);
   font: 700 1rem/1.35 t.$system-font;
   text-align: center;
-  box-shadow: 0 2px 5px #12192170;
+  box-shadow: var(--hero-cta-shadow);
   i {
     font-size: 22px;
     line-height: 1;

@@ -1,0 +1,85 @@
+@use 'sass:map';
+@use 'tokens' as t;
+
+$dark: map.merge(t.$theme, (
+  'surface': t.$surface,
+  'surface-border': t.$surface-border,
+  'section-border': t.$section-border,
+  'divider': t.$divider,
+  'heading': t.$heading,
+  'accent-blue': t.$accent-blue,
+  'accent-purple': t.$accent-purple,
+  'accent-lavender': t.$accent-lavender,
+  'accent-orange': t.$accent-orange,
+  'filter-active': t.$filter-active,
+  'section-alt': map.get(t.$theme, 'body'),
+  'hero-background': radial-gradient(ellipse at 48% 0%, #202f41, #181f2a 78%),
+  'hero-panel': linear-gradient(115deg, #20364b, #192635 66%, #172332),
+  'hero-border': #304357,
+  'hero-shadow': 0 12px 32px #0b111c45,
+  'hero-actions': #0f1a283b,
+  'hero-actions-border': #82b5df26,
+  'hero-cta': linear-gradient(100deg, #84bd25, #4f9516),
+  'hero-cta-text': #101d09,
+  'hero-cta-shadow': 0 2px 5px #12192170,
+  'pdf-background': #28213a,
+  'award-accent': #f4ca83,
+  'about-icon': #334257,
+  'contact-icon': #3c2d55,
+  'contact-link': #f5f6fa,
+  'media-placeholder': #242937,
+  'switch-shadow': 0 4px 16px #080b1140,
+  'switch-active': #382951,
+));
+
+$light: (
+  'body': #f6f7fc,
+  'section-alt': #eff1f9,
+  'text': #303b52,
+  'muted': #54617a,
+  'teal': #086963,
+  'yellow': #805013,
+  'surface': #fff,
+  'surface-border': #d9e0ee,
+  'section-border': #919eb6,
+  'divider': #dde3f0,
+  'heading': #202740,
+  'accent-blue': #4743a0,
+  'accent-purple': #7451be,
+  'accent-lavender': #5c3798,
+  'accent-orange': #93461c,
+  'filter-active': #6543ad,
+  'hero-background': (radial-gradient(ellipse at 76% 0%, #e8e4fb, transparent 68%), linear-gradient(145deg, #edf3ff, #f6f7fc 86%)),
+  'hero-panel': (radial-gradient(ellipse at 90% 8%, #f0e8ff, transparent 70%), linear-gradient(120deg, #fff 12%, #eef4ff 100%)),
+  'hero-border': #d8dcef,
+  'hero-shadow': 0 16px 40px #35316d14,
+  'hero-actions': #ffffff8c,
+  'hero-actions-border': #dbe1f1,
+  'hero-cta': linear-gradient(100deg, #5842a3, #453389),
+  'hero-cta-text': #fff,
+  'hero-cta-shadow': 0 3px 8px #45338930,
+  'pdf-background': #f6f1ff,
+  'award-accent': #805013,
+  'about-icon': #ebefff,
+  'contact-icon': #f0e8ff,
+  'contact-link': #202740,
+  'media-placeholder': #edf0f9,
+  'switch-shadow': 0 4px 16px #35316d18,
+  'switch-active': #eee8ff,
+);
+
+@mixin palette($colors) {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+}
+
+:root {
+  color-scheme: light;
+  @include palette(map.merge($dark, $light));
+}
+
+:root[data-theme='dark'], .header, #footer, .portfolio-case-toc {
+  color-scheme: dark;
+  @include palette($dark);
+}

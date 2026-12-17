@@ -1,0 +1,58 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: t.$space-1;
+  padding: t.$space-1;
+  border: 1px solid var(--surface-border);
+  border-radius: t.$radius-lg;
+  background: var(--surface);
+  box-shadow: var(--switch-shadow);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: t.$space-1;
+    min-height: 36px;
+    padding: 0 t.$space-2;
+    border: 1px solid transparent;
+    border-radius: t.$radius-sm;
+    background: transparent;
+    color: var(--muted);
+    font: 700 13px/1 t.$system-font;
+    cursor: pointer;
+  }
+
+  i { font-size: 15px; }
+
+  button[aria-pressed='true'] {
+    border-color: color-mix(in srgb, var(--accent-purple) 25%, transparent);
+    background: var(--switch-active);
+    color: var(--accent-lavender);
+  }
+}
+
+.theme-switch--home {
+  position: fixed;
+  inset: t.$space-4 t.$space-5 auto auto;
+  z-index: 12;
+}
+
+.portfolio-page-bar .theme-switch { margin-inline-start: auto; }
+
+@include m.below(xl) {
+  .theme-switch--home { right: calc(44px + 2 * #{t.$space-4}); }
+}
+
+@include m.below(md) {
+  .portfolio-page-name { display: none; }
+}
+
+@include m.motion {
+  .theme-switch button {
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+}

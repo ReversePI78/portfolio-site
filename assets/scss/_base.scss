@@ -1,12 +1,7 @@
 @use 'tokens' as t;
+@use 'theme';
 
 :root {
-  color-scheme: dark;
-
-  @each $name, $value in t.$theme {
-    --#{$name}: #{$value};
-  }
-
   scroll-behavior: auto;
 }
 

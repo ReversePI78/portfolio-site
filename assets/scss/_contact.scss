@@ -16,8 +16,8 @@
     flex: none;
     @include m.square(40px);
     border-radius: t.$radius-md;
-    background: #3c2d55;
-    color: t.$accent-lavender;
+    background: var(--contact-icon);
+    color: var(--accent-lavender);
     font-size: 18px;
   }
   h3 {
@@ -28,14 +28,14 @@
   }
 }
 .contact-panel a, .contact-phone {
-  color: #f5f6fa;
+  color: var(--contact-link);
   font-size: 16px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .contact-panel a {
   text-decoration: underline;
-  text-decoration-color: t.$section-border;
+  text-decoration-color: var(--section-border);
   text-underline-offset: .25em;
 }
 .contact-social {
@@ -57,7 +57,7 @@
 }
 #footer {
   padding: t.$space-4;
-  border-top: 1px solid t.$divider;
+  border-top: 1px solid var(--divider);
   background: var(--sidebar);
   text-align: center;
   color: var(--muted);

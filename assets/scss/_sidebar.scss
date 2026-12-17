@@ -9,7 +9,7 @@
   width: var(--sidebar-width);
   padding: t.$space-6 t.$space-4 88px;
   overflow-y: auto;
-  border-right: 1px solid t.$divider;
+  border-right: 1px solid var(--divider);
   background: var(--sidebar);
 }
 #sidebar-content {
@@ -26,14 +26,14 @@
 }
 .profile {
   padding: 0 t.$space-2 t.$space-5;
-  border-bottom: 1px solid t.$divider;
+  border-bottom: 1px solid var(--divider);
   text-align: center;
 }
 .profile-photo {
   display: block;
   @include m.square(96px);
   margin: 0 auto t.$space-4;
-  border: 2px solid t.$surface-border;
+  border: 2px solid var(--surface-border);
   border-radius: 50%;
   background: #262a33;
   object-fit: contain;
@@ -41,7 +41,7 @@
 }
 .profile-name {
   display: inline-block;
-  color: t.$heading;
+  color: var(--heading);
   font: 700 20px/1.3 t.$system-font;
   span {
     display: block;
@@ -65,7 +65,7 @@
   a {
     @include m.grid-center;
     @include m.square(36px);
-    border: 1px solid t.$divider;
+    border: 1px solid var(--divider);
     border-radius: t.$radius-md;
     background: #212431;
     color: #fff;

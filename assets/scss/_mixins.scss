@@ -32,9 +32,9 @@
 }
 
 @mixin surface($radius: tokens.$radius-lg) {
-  border: 1px solid tokens.$surface-border;
+  border: 1px solid var(--surface-border);
   border-radius: $radius;
-  background: tokens.$surface;
+  background: var(--surface);
 }
 
 // 기술명·날짜·섹션 번호 같은 보조 라벨

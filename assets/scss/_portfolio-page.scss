@@ -13,8 +13,8 @@
   padding-inline: clamp(12px, 1.6vw, 24px);
 }
 .portfolio-page-bar {
-  border-bottom: 1px solid t.$divider;
-  background: var(--sidebar);
+  border-bottom: 1px solid var(--divider);
+  background: var(--surface);
   .portfolio-page-shell {
     display: flex;
     flex-wrap: wrap;
@@ -30,9 +30,9 @@
   align-items: center;
   gap: t.$space-2;
   min-height: 44px;
-  color: t.$heading;
+  color: var(--heading);
   font-weight: 600;
-  i { color: t.$accent-purple; }
+  i { color: var(--accent-purple); }
 }
 .portfolio-page-name {
   color: var(--muted);
@@ -80,14 +80,14 @@
     max-width: 100%;
     min-height: 44px;
     padding: t.$space-2 t.$space-3;
-    border: 1px solid t.$surface-border;
+    border: 1px solid var(--surface-border);
     border-radius: t.$radius-md;
     background: var(--body);
-    color: t.$heading;
+    color: var(--heading);
     font: 600 15px/1.4 t.$system-font;
     &[aria-pressed='true'] {
-      border-color: t.$accent-purple;
-      background: t.$filter-active;
+      border-color: var(--accent-purple);
+      background: var(--filter-active);
       color: #fff;
     }
   }
@@ -103,7 +103,7 @@
 }
 .portfolio-page-detail-heading {
   padding-bottom: t.$space-4;
-  border-bottom: 1px solid t.$surface-border;
+  border-bottom: 1px solid var(--surface-border);
   h2 {
     margin: 0;
     scroll-margin-top: t.$space-5;
@@ -133,14 +133,14 @@
   }
   h4 {
     scroll-margin-top: t.$space-5;
-    color: t.$heading;
+    color: var(--heading);
     font-size: clamp(19px, 2.5vw, 24px);
   }
   h5 {
-    color: t.$heading;
+    color: var(--heading);
     font-size: 17px;
   }
-  code { color: t.$accent-blue; }
+  code { color: var(--accent-blue); }
 }
 .portfolio-case-intro, .portfolio-case-gallery {
   display: grid;
@@ -154,7 +154,7 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  border: 1px solid t.$surface-border;
+  border: 1px solid var(--surface-border);
   border-radius: t.$radius-md;
   background: var(--body);
 }
@@ -196,7 +196,7 @@
     align-items: center;
     gap: t.$space-2;
     margin: t.$space-1 t.$space-1 t.$space-3;
-    color: t.$heading;
+    color: var(--heading);
     font-size: 16px;
     font-weight: 700;
   }
@@ -204,18 +204,18 @@
   button {
     width: 100%;
     padding: t.$space-2;
-    border: 1px solid t.$surface-border;
+    border: 1px solid var(--surface-border);
     background: var(--body);
     font-size: 14px;
     line-height: 1.45;
     text-align: start;
-    &[aria-current='location'] { border-color: t.$accent-purple; }
+    &[aria-current='location'] { border-color: var(--accent-purple); }
   }
 }
 .portfolio-case-section + .portfolio-case-section {
   margin-top: t.$space-6;
   padding-top: t.$space-6;
-  border-top: 1px solid t.$surface-border;
+  border-top: 1px solid var(--surface-border);
 }
 .portfolio-case-section > h5 { margin-top: t.$space-5; }
 .portfolio-case-note { color: var(--muted); }
@@ -249,7 +249,7 @@
   font-size: clamp(13px, 1.5vw, 15px);
   :is(th, td) {
     padding: t.$space-2 clamp(4px, 1vw, 12px);
-    border: 1px solid t.$surface-border;
+    border: 1px solid var(--surface-border);
     text-align: start;
     vertical-align: top;
   }
@@ -262,7 +262,7 @@
 }
 .portfolio-case-disclosure {
   min-width: 0;
-  border: 1px solid t.$surface-border;
+  border: 1px solid var(--surface-border);
   border-radius: t.$radius-md;
   background: var(--body);
   margin-bottom: t.$space-4;
@@ -270,7 +270,7 @@
   &[open] { padding-bottom: t.$space-3; }
   summary {
     padding-block: t.$space-3;
-    color: t.$accent-lavender;
+    color: var(--accent-lavender);
     font-weight: 600;
     cursor: pointer;
   }
@@ -279,9 +279,9 @@
     margin: 0 0 t.$space-4;
     padding: t.$space-3;
     overflow: auto;
-    border: 1px solid t.$surface-border;
+    border: 1px solid var(--surface-border);
     border-radius: t.$radius-sm;
-    background: t.$surface;
+    background: var(--surface);
     font: 14px/1.6 t.$mono-font;
     letter-spacing: normal;
   }
@@ -289,7 +289,7 @@
 }
 .portfolio-page-footer {
   padding-block: t.$space-4;
-  border-top: 1px solid t.$divider;
+  border-top: 1px solid var(--divider);
   color: var(--muted);
   font-size: 13px;
   a { text-decoration: underline; }

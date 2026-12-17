@@ -27,8 +27,3 @@
     transform: none;
   }
 }
-@include m.below(md) {
-  #hero {
-    padding-block: 128px 48px;
-  }
-}

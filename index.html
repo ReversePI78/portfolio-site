@@ -7,6 +7,12 @@
   <title>Unity 게임 클라이언트 개발자 포트폴리오</title>
   <meta name="description" content="Unity 게임 클라이언트 개발자 취업용 포트폴리오">
   <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script type="module" src="./assets/js/theme.js"></script>
+  <script>
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
       history.scrollRestoration = 'manual';
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
@@ -27,6 +33,10 @@
        License: https://bootstrapmade.com/license/ -->
 </head>
 <body>
+  <div class="theme-switch theme-switch--home" role="group" aria-label="화면 테마">
+    <button type="button" data-theme-choice="light" aria-pressed="true" lang="en"><i class="bi bi-sun" aria-hidden="true"></i> Light</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false" lang="en"><i class="bi bi-moon-stars" aria-hidden="true"></i> Dark</button>
+  </div>
   <button type="button" class="header-toggle d-xl-none" aria-controls="sidebar-content" aria-expanded="false" aria-label="목차 열기"><i class="bi bi-list" aria-hidden="true"></i></button>
   <header id="header" class="header">
     <div id="sidebar-content">
