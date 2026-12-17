@@ -46,6 +46,10 @@ export function composePortfolio(pdfSource, siteUrl) {
   mark.append(logo);
   const greeting = copy(get('.hero-greeting-lines'));
   greeting.removeAttribute('aria-hidden');
+  greeting.firstElementChild.replaceChildren(
+    el('span', '게임의 재미를', 'hero-typed'),
+    ' 코드로 구현하는',
+  );
   const headline = el('h1');
   headline.append(greeting);
   const intro = el('div', '', 'cover-greeting');
