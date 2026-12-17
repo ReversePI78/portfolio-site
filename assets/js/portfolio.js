@@ -1,4 +1,5 @@
-const pageTitle = document.querySelector('.portfolio-page-intro h1');
+const pageBar = document.querySelector('.portfolio-page-bar');
+const pageTitle = pageBar.querySelector('.portfolio-page-title');
 const entries = [...document.querySelectorAll('.portfolio-page-options button, .portfolio-directory button')].map(button => ({
   button,
   panel: document.getElementById(button.getAttribute('aria-controls')),
@@ -83,9 +84,10 @@ let activeTocEntry;
 function updateTocLocation() {
   const atBottom = window.scrollY > 0 &&
     Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 1;
+  const activeLine = pageBar.offsetHeight + 44;
   const visibleEntry = tocEntries.findLast(({ heading }) => {
     const { top, height } = heading.getBoundingClientRect();
-    return height > 0 && (top <= 100 || (atBottom && top < window.innerHeight));
+    return height > 0 && (top <= activeLine || (atBottom && top < window.innerHeight));
   });
 
   if (activeTocEntry === visibleEntry) return;

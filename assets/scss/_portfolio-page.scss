@@ -2,7 +2,7 @@
 @use 'mixins' as m;
 
 .portfolio-page {
-  --portfolio-bar-height: 57px;
+  --portfolio-bar-height: 93px;
   --portfolio-anchor-offset: calc(var(--portfolio-bar-height) + #{t.$space-5});
   display: flex;
   flex-direction: column;
@@ -25,10 +25,24 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: start;
     gap: t.$space-1;
+    max-width: 1720px;
     min-height: calc(var(--portfolio-bar-height) - 1px);
-    padding-block: t.$space-1;
+    padding-block: t.$space-2;
   }
+  .portfolio-page-back, .theme-switch { margin-top: t.$space-4; }
   .theme-switch { justify-self: end; }
+}
+.portfolio-page-bar-center {
+  display: grid;
+  justify-items: center;
+  gap: t.$space-1;
+}
+.portfolio-page-title {
+  margin: 0;
+  color: var(--heading);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
 }
 .portfolio-page-back {
   display: inline-flex;
@@ -50,16 +64,11 @@
 }
 .portfolio-page-intro {
   margin-bottom: clamp(24px, 4vw, 48px);
-  .section-title {
-    margin: 0;
-    font-size: clamp(36px, 6vw, 56px);
-  }
 }
 .portfolio-directory {
   @include m.surface;
   display: grid;
   gap: t.$space-4;
-  margin-top: t.$space-5;
   padding: clamp(12px, 2vw, 24px);
   .portfolio-directory-group { min-width: 0; }
   .portfolio-directory-group + .portfolio-directory-group {

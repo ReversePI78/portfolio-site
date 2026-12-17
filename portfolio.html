@@ -27,26 +27,29 @@
   <header class="portfolio-page-bar">
     <div class="portfolio-page-shell">
       <a class="portfolio-page-back" href="./index.html#portfolio" aria-label="취업 문서 홈"><i class="bi bi-arrow-left" aria-hidden="true"></i> <span>취업 문서 홈</span></a>
-      <nav class="portfolio-page-nav" aria-label="포트폴리오 선택">
-        <div class="portfolio-page-category">
-          <button class="portfolio-page-category-toggle" type="button" aria-expanded="false" aria-controls="portfolio-ai-options" lang="en">AI <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          <div class="portfolio-page-dropdown" id="portfolio-ai-options" inert>
-            <div class="portfolio-page-options">
-              <button type="button" aria-pressed="false" aria-controls="ai">AI 포트폴리오</button>
+      <div class="portfolio-page-bar-center">
+        <h1 class="portfolio-page-title" lang="en" tabindex="-1">Portfolio</h1>
+        <nav class="portfolio-page-nav" aria-label="포트폴리오 선택">
+          <div class="portfolio-page-category">
+            <button class="portfolio-page-category-toggle" type="button" aria-expanded="false" aria-controls="portfolio-ai-options" lang="en">AI <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <div class="portfolio-page-dropdown" id="portfolio-ai-options" inert>
+              <div class="portfolio-page-options">
+                <button type="button" aria-pressed="false" aria-controls="ai">AI 포트폴리오</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="portfolio-page-category">
-          <button class="portfolio-page-category-toggle" type="button" aria-expanded="false" aria-controls="portfolio-project-options" lang="en">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-          <div class="portfolio-page-dropdown" id="portfolio-project-options" inert>
-            <div class="portfolio-page-options">
-              <button type="button" aria-pressed="true" aria-controls="infect-stellar" lang="en">Infect Stellar</button>
-              <button type="button" aria-pressed="false" aria-controls="pomunculus" lang="en">Pomunculus</button>
-              <button type="button" aria-pressed="false" aria-controls="tunic">Tunic 모작</button>
+          <div class="portfolio-page-category">
+            <button class="portfolio-page-category-toggle" type="button" aria-expanded="false" aria-controls="portfolio-project-options" lang="en">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <div class="portfolio-page-dropdown" id="portfolio-project-options" inert>
+              <div class="portfolio-page-options">
+                <button type="button" aria-pressed="true" aria-controls="infect-stellar" lang="en">Infect Stellar</button>
+                <button type="button" aria-pressed="false" aria-controls="pomunculus" lang="en">Pomunculus</button>
+                <button type="button" aria-pressed="false" aria-controls="tunic">Tunic 모작</button>
+              </div>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
       <div class="theme-switch" role="group" aria-label="화면 테마">
         <button type="button" data-theme-choice="light" aria-label="Light" aria-pressed="false" lang="en"><i class="bi bi-sun" aria-hidden="true"></i> <span>Light</span></button>
         <button type="button" data-theme-choice="dark" aria-label="Dark" aria-pressed="true" lang="en"><i class="bi bi-moon-stars" aria-hidden="true"></i> <span>Dark</span></button>
@@ -56,7 +59,6 @@
 
   <main class="portfolio-page-shell portfolio-page-main">
     <div class="portfolio-page-intro motion-enter" data-reveal="up">
-      <h1 class="section-title" lang="en" tabindex="-1">Portfolio</h1>
       <nav class="portfolio-directory" aria-label="전체 포트폴리오 목록">
         <section class="portfolio-directory-group" aria-labelledby="portfolio-directory-ai">
           <h2 id="portfolio-directory-ai" lang="en">AI</h2>
