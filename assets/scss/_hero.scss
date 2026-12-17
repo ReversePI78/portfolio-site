@@ -123,10 +123,10 @@
   min-height: 48px;
   max-width: 100%;
   padding: t.$space-2 t.$space-4;
-  border: 1px solid var(--accent-purple);
+  border: 1px solid var(--pdf-border);
   border-radius: t.$radius-md;
   background: var(--pdf-background);
-  color: var(--accent-lavender);
+  color: #fff;
   font: 700 1rem/1.35 t.$system-font;
   text-align: center;
 }
