@@ -1,5 +1,7 @@
 node_modules/
 dist/
+/public/downloads/portfolio.pdf
+/public/downloads/portfolio.pdf.tmp
 *.log
 .env
 .env.*

@@ -12,6 +12,18 @@
   border-right: 1px solid t.$divider;
   background: var(--sidebar);
 }
+#sidebar-content {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-4;
+  min-height: 100%;
+}
+#sidebar-content .nav-menu {
+  padding-top: t.$space-1;
+}
+.sidebar-download {
+  margin-top: auto;
+}
 .profile {
   padding: 0 t.$space-2 t.$space-5;
   border-bottom: 1px solid t.$divider;
