@@ -91,26 +91,31 @@
     line-height: 1.2;
   }
 }
-.about-profile-name, .about-profile-role {
+.about-profile-name {
   display: block;
   margin-top: t.$space-1;
-}
-.about-profile-name {
   color: var(--muted);
-}
-.about-profile-role {
-  color: var(--heading);
 }
 .about-birthdate {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: t.$space-1;
+  gap: t.$space-1 t.$space-2;
   margin-top: t.$space-2;
   color: var(--about-accent);
 
+  i { font-size: 20px; }
+
   time {
-    @include m.mono-label(14px);
+    @include m.mono-label(20px);
+    color: var(--heading);
+    font-weight: 700;
   }
+}
+.about-birthdate-label {
+  font-size: 13px;
+  font-weight: 600;
 }
 .about-records {
   display: grid;
