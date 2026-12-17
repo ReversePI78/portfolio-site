@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { generatePortfolioPdf } from './tools/portfolio-pdf.mjs';
 
 const publicDirectory = fileURLToPath(new URL('./public/', import.meta.url));
-const homepage = fileURLToPath(new URL('./index.html', import.meta.url));
+const pdfSources = new Set(['./index.html', './tools/portfolio-pdf.scss', './assets/scss/_tokens.scss']
+  .map(path => fileURLToPath(new URL(path, import.meta.url))));
 
 export default defineConfig(async ({ command, isPreview }) => {
   if (command !== 'serve' || isPreview) return {};
@@ -14,7 +15,7 @@ export default defineConfig(async ({ command, isPreview }) => {
       configureServer(server) {
         let pending = Promise.resolve();
         server.watcher.on('change', path => {
-          if (path !== homepage) return;
+          if (!pdfSources.has(path)) return;
           pending = pending.then(() => generatePortfolioPdf(publicDirectory)).catch(error => {
             server.config.logger.error(`미리보기 PDF 갱신 실패: ${error.message}`);
           });

@@ -13,7 +13,6 @@ export function composePortfolio(pdfSource, siteUrl) {
   const copy = (node) => {
     const clone = node.cloneNode(true);
     for (const item of [clone, ...all('*', clone)]) {
-      if (item.matches('i, svg')) { item.remove(); continue; }
       if (item.id) item.removeAttribute('id');
       if (item.matches('a')) {
         const href = item.getAttribute('href');
@@ -36,14 +35,32 @@ export function composePortfolio(pdfSource, siteUrl) {
   };
   const title = id => text(`#${id}-title`);
   const cover = el('div', '', 'cover-content');
-  const profile = get('#about .about-profile-details');
-  const name = text('strong', profile);
-  cover.append(el('h1', name), el('p', text('.about-profile-name', profile), 'cover-en'),
-    el('p', text('.about-profile-role', profile), 'cover-role'),
-    link(new URL(siteUrl).host + new URL(siteUrl).pathname, siteUrl));
+  const greeting = copy(get('.hero-greeting-lines'));
+  greeting.removeAttribute('aria-hidden');
+  const headline = el('h1');
+  headline.append(greeting);
+  const intro = el('div', '', 'cover-greeting');
+  intro.append(headline, el('p', text('.profile-title'), 'cover-role'));
+  const actions = el('div', '', 'cover-actions');
+  const homeLink = link('홈페이지에서 보기', siteUrl);
+  homeLink.prepend(el('i', '', 'bi bi-play-fill'));
+  actions.append(homeLink);
+  cover.append(intro, actions);
+
+  const sidebar = el('aside', '', 'pdf-sidebar');
+  const profile = copy(get('#sidebar-content .profile'));
+  const nav = copy(get('#navmenu'));
+  for (const [index, item] of all('a', nav).entries()) {
+    item.dataset.section = ['Home', title('about'), title('portfolio'), title('skills'), title('story'), title('contact')][index];
+    item.removeAttribute('aria-current');
+    item.classList.remove('active');
+  }
+  sidebar.append(profile, nav);
+  const storyTabs = all('#story .story-panel h3').map(heading => heading.textContent.trim());
 
   const projects = all('#portfolio-grid .project-card').map(card => {
-    const item = el('article', '', 'project');
+    const item = link('', card.getAttribute('href'));
+    item.className = 'project';
     const media = get('.project-media', card);
     const sourceImage = get('img', media);
     if (sourceImage || media.dataset.printCover) {
@@ -54,17 +71,14 @@ export function composePortfolio(pdfSource, siteUrl) {
       }
       item.append(image);
     }
-    const body = copy(get('.project-body', card));
-    const heading = get('h3', body);
-    heading.replaceChildren(link(heading.textContent, card.getAttribute('href')));
-    item.append(body);
+    item.append(copy(get('.project-body', card)));
     return item;
   });
 
   const flow = [
     { label: 'Home', blocks: [cover] },
     { label: title('about'), blocks: all('#about .about-card').map(copy) },
-    { label: title('portfolio'), blocks: [...projects, copy(get('.portfolio-open'))] },
+    { label: title('portfolio'), blocks: projects, headingLink: copy(get('.portfolio-open')) },
     { label: title('skills'), blocks: all('#skills .skill-group').map(copy) },
     ...all('#story .story-panel').map(panel => ({
       label: title('story'), subtitle: text('h3', panel),
@@ -75,19 +89,20 @@ export function composePortfolio(pdfSource, siteUrl) {
 
   // 먼저 모든 묶음을 렌더링해 사용하는 이미지와 글꼴을 로드할 수 있게 합니다.
   const staging = el('div', '', 'staging');
-  staging.append(...flow.flatMap(section => section.blocks));
+  staging.append(sidebar, ...flow.flatMap(section => section.blocks));
   document.body.append(staging);
-  window.portfolioPrintFlow = flow;
+  window.portfolioPrint = { flow, sidebar, storyTabs };
   return [...new Set(all('[data-pdf-src]', staging).map(image => image.dataset.pdfSrc))];
 }
 
 export async function paginatePortfolio(assets) {
-  const flow = window.portfolioPrintFlow;
+  const { flow, sidebar, storyTabs } = window.portfolioPrint;
   await Promise.all([...document.images].map(async image => {
     image.src = assets[image.dataset.pdfSrc];
     await image.decode();
   }));
   await Promise.all([400, 700].map(weight => document.fonts.load(`${weight} 14px Pretendard`, '게임 개발자')));
+  await document.fonts.load('16px bootstrap-icons');
   await document.fonts.ready;
   if ([...document.fonts].some(font => font.status !== 'loaded')) throw new Error('PDF 글꼴을 불러오지 못했습니다.');
 
@@ -99,25 +114,49 @@ export async function paginatePortfolio(assets) {
     const header = document.createElement('header');
     const title = document.createElement('h2');
     title.textContent = section.label;
-    header.append(title);
-    if (section.subtitle || continued) {
-      const subtitle = document.createElement('p');
-      subtitle.textContent = [section.subtitle, continued ? '(계속)' : ''].filter(Boolean).join(' ');
-      header.append(subtitle);
+    const headingRow = document.createElement('div');
+    headingRow.className = 'heading-row';
+    headingRow.append(title);
+    if (continued) {
+      const continuation = document.createElement('span');
+      continuation.className = 'continuation';
+      continuation.textContent = '(계속)';
+      headingRow.append(continuation);
+    }
+    if (section.headingLink) headingRow.append(section.headingLink.cloneNode(true));
+    header.append(headingRow);
+    if (section.subtitle) {
+      const tabs = document.createElement('ul');
+      tabs.className = 'pdf-story-tabs';
+      for (const label of storyTabs) {
+        const tab = document.createElement('li');
+        tab.textContent = label;
+        if (label === section.subtitle) tab.setAttribute('aria-current', 'true');
+        tabs.append(tab);
+      }
+      header.append(tabs);
     }
     const content = document.createElement('div');
     content.className = 'sheet-content';
     const footer = document.createElement('footer');
     footer.textContent = String(pages.length + 1).padStart(2, '0');
-    page.append(header, content, footer);
+    const pageSidebar = sidebar.cloneNode(true);
+    pageSidebar.querySelector(`[data-section="${section.label}"]`).setAttribute('aria-current', 'page');
+    pageSidebar.append(footer);
+    const main = document.createElement('div');
+    main.className = 'sheet-main';
+    main.append(header, content);
+    page.append(pageSidebar, main);
     document.body.append(page);
     pages.push(page);
     return content;
   }
 
+  const fits = content => content.scrollHeight <= content.clientHeight && content.scrollWidth <= content.clientWidth;
+
   function tryPlace(content, block) {
     content.append(block);
-    if (content.scrollHeight <= content.clientHeight && content.scrollWidth <= content.clientWidth) return true;
+    if (fits(content)) return true;
     block.remove();
     return false;
   }
@@ -144,7 +183,7 @@ export async function paginatePortfolio(assets) {
           content.append(group);
         }
         group.append(...nodes);
-        if (content.scrollHeight <= content.clientHeight) continue;
+        if (fits(content)) continue;
         nodes.forEach(node => node.remove());
         if (group.childElementCount === 1) throw new Error(`PDF 한 페이지에 배치할 수 없는 문단: ${heading.textContent}`);
         content = newPage(section, true);
@@ -158,9 +197,11 @@ export async function paginatePortfolio(assets) {
   }
   document.querySelector('.staging').remove();
   for (const page of pages) {
+    const side = page.querySelector('.pdf-sidebar');
+    if (!fits(side)) throw new Error(`PDF 사이드바 영역을 벗어난 콘텐츠: ${page.dataset.section}`);
     const content = page.querySelector('.sheet-content');
     const bounds = content.getBoundingClientRect();
-    if (!content.childElementCount || [...content.querySelectorAll('*')].some(node => {
+    if (!content.childElementCount || !fits(content) || [...content.querySelectorAll('*')].some(node => {
       const rect = node.getBoundingClientRect();
       return rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1 || rect.bottom > bounds.bottom + 1);
     })) throw new Error(`PDF 영역을 벗어난 콘텐츠: ${page.dataset.section}`);

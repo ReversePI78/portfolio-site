@@ -33,7 +33,7 @@ Unity 게임 클라이언트 개발자 취업용 단일 페이지입니다. 홈,
 - 정적 파일 빌드: npm run build
 - 빌드 미리보기: npm run preview
 
-메인 페이지의 PDF는 빌드 시 `index.html`에서 생성되어 `dist/downloads/portfolio.pdf`에 포함됩니다. 개발 미리보기에서도 PDF를 생성합니다. Linux에서는 설치된 의존성에 포함된 Chromium을 사용하며, macOS와 Windows에서 작업할 때는 기본 위치에 Google Chrome이 설치되어 있어야 합니다.
+메인 페이지의 A4 가로형 PDF는 빌드 시 `index.html`에서 생성되어 `dist/downloads/portfolio.pdf`에 포함됩니다. PDF 레이아웃은 `tools/portfolio-pdf.scss`에 있으며, 홈페이지와 동일한 색상 토큰을 사용합니다. 개발 미리보기에서도 PDF를 생성합니다. Linux에서는 설치된 의존성에 포함된 Chromium을 사용하며, macOS와 Windows에서 작업할 때는 기본 위치에 Google Chrome이 설치되어 있어야 합니다.
 
 ## 스타일 수정
 
