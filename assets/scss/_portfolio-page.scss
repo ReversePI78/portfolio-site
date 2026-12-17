@@ -66,109 +66,31 @@
     padding-top: t.$space-4;
     border-top: 1px solid var(--divider);
   }
-}
-.portfolio-directory-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: t.$space-2;
-  margin-bottom: t.$space-3;
   h2 {
-    margin: 0;
+    margin: 0 0 t.$space-3;
     color: var(--heading);
     font-size: 16px;
     font-weight: 700;
-    i { margin-inline-end: t.$space-1; color: var(--teal); }
   }
-  > span {
-    padding: t.$space-1 t.$space-2;
+}
+.portfolio-directory-options {
+  display: flex;
+  gap: t.$space-2;
+  button {
+    min-width: 0;
+    min-height: 44px;
+    padding: t.$space-2 clamp(6px, 1.5vw, 16px);
     border: 1px solid var(--surface-border);
-    border-radius: t.$radius-sm;
-    color: var(--muted);
-    @include m.mono-label(13px);
-  }
-}
-.portfolio-directory-projects {
-  display: grid;
-  gap: t.$space-2;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  li { min-width: 0; }
-}
-.portfolio-directory-card {
-  display: grid;
-  grid-template-columns: clamp(68px, 16vw, 104px) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: t.$space-2;
-  width: 100%;
-  height: 100%;
-  padding: t.$space-2;
-  border: 1px solid var(--surface-border);
-  border-radius: t.$radius-lg;
-  background: var(--body);
-  color: var(--heading);
-  text-align: start;
-  cursor: pointer;
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
     border-radius: t.$radius-md;
-  }
-  &:is(:hover, :focus-visible, [aria-pressed='true']) { border-color: var(--accent-purple); }
-  &[aria-pressed='true'] {
-    background: var(--switch-active);
-    .portfolio-directory-arrow { color: var(--accent-lavender); }
-  }
-}
-.portfolio-directory-copy {
-  display: grid;
-  gap: t.$space-1;
-  line-height: 1.35;
-  strong { font-size: 16px; overflow-wrap: anywhere; }
-  > span { font-size: 13px; color: var(--muted); }
-}
-.portfolio-directory-arrow {
-  justify-self: end;
-  padding-inline-end: t.$space-1;
-  color: var(--muted);
-}
-.portfolio-directory-card--ai {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  height: auto;
-  padding: t.$space-3;
-  background: linear-gradient(135deg, var(--switch-active), var(--body) 85%);
-}
-.portfolio-directory-ai-mark {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--surface-border);
-  border-radius: t.$radius-md;
-  background: var(--surface);
-  color: var(--accent-lavender);
-  font-size: 20px;
-}
-@media (min-width: 640px) {
-  .portfolio-directory-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .portfolio-directory-projects .portfolio-directory-card {
-    grid-template-columns: minmax(0, 1fr) auto;
-    img { grid-column: 1 / -1; }
-    .portfolio-directory-copy { padding: t.$space-1; }
-  }
-}
-@include m.up(lg) {
-  .portfolio-directory {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    .portfolio-directory-group + .portfolio-directory-group {
-      padding-top: 0;
-      padding-inline-start: t.$space-4;
-      border-top: 0;
-      border-inline-start: 1px solid var(--divider);
+    background: var(--body);
+    color: var(--heading);
+    font: 600 14px/1.4 t.$system-font;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    &[aria-pressed='true'] {
+      border-color: var(--accent-purple);
+      background: var(--switch-active);
+      color: var(--accent-lavender);
     }
   }
 }
