@@ -58,25 +58,23 @@
 }
 .story-tabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: t.$space-2;
-  margin-bottom: t.$space-4;
 }
 .story-tab {
   min-height: 48px;
-  padding: t.$space-2 t.$space-3;
+  padding: t.$space-2 clamp(t.$space-2, 1.4cqi, t.$space-4);
   border: 1px solid var(--surface-border);
-  border-bottom: 3px solid var(--surface-border);
+  border-inline-start: 3px solid var(--surface-border);
   border-radius: t.$radius-md;
   background: transparent;
   color: var(--muted);
-  font: 600 15px/1.5 t.$system-font;
-  text-align: center;
+  font: 600 clamp(13px, 2.2cqi, 15px)/1.5 t.$system-font;
+  text-align: start;
   &[aria-selected='true'] {
-    border-color: var(--accent-blue);
-    border-bottom-color: var(--accent-orange);
+    border-inline-start-color: var(--accent-orange);
     background: var(--surface);
     color: var(--accent-orange);
+    font-weight: 700;
   }
 }
 .story-entry {
@@ -124,9 +122,15 @@
 .story-copy {
   container-type: inline-size;
 }
-@container (min-width: 580px) {
-  .story-tabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+.story-copy:has(> .story-tabs) {
+  display: grid;
+  grid-template-columns: clamp(76px, 26%, 176px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(t.$space-2, 2vw, t.$space-5);
+
+  > .story-panel {
+    margin-top: 0;
+    padding: clamp(t.$space-3, 4cqi, t.$space-6);
   }
 }
 @include m.motion {

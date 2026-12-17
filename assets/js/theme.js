@@ -3,7 +3,7 @@ const buttons = document.querySelectorAll('.theme-switch button[data-theme-choic
 const storageKey = 'portfolio-theme';
 
 function applyTheme(choice) {
-  const theme = choice === 'dark' ? 'dark' : 'light';
+  const theme = choice === 'light' ? 'light' : 'dark';
   root.dataset.theme = theme;
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));

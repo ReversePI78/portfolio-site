@@ -35,19 +35,19 @@ $dark: map.merge(t.$theme, (
 $light: (
   'body': #f6f7fc,
   'section-alt': #eff1f9,
-  'text': #303b52,
-  'muted': #54617a,
-  'teal': #086963,
-  'yellow': #805013,
+  'text': #17181c,
+  'muted': #353741,
+  'teal': #07544e,
+  'yellow': #653c0b,
   'surface': #fff,
   'surface-border': #d9e0ee,
   'section-border': #919eb6,
   'divider': #dde3f0,
-  'heading': #202740,
-  'accent-blue': #4743a0,
+  'heading': #111218,
+  'accent-blue': #383482,
   'accent-purple': #7451be,
-  'accent-lavender': #5c3798,
-  'accent-orange': #93461c,
+  'accent-lavender': #462979,
+  'accent-orange': #733613,
   'filter-active': #6543ad,
   'hero-background': (radial-gradient(ellipse at 76% 0%, #e8e4fb, transparent 68%), linear-gradient(145deg, #edf3ff, #f6f7fc 86%)),
   'hero-panel': (radial-gradient(ellipse at 90% 8%, #f0e8ff, transparent 70%), linear-gradient(120deg, #fff 12%, #eef4ff 100%)),
@@ -74,12 +74,12 @@ $light: (
   }
 }
 
-:root {
-  color-scheme: light;
-  @include palette(map.merge($dark, $light));
-}
-
-:root[data-theme='dark'], .header, #footer, .portfolio-case-toc {
+:root, .header, #footer, .portfolio-case-toc {
   color-scheme: dark;
   @include palette($dark);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  @include palette($light);
 }

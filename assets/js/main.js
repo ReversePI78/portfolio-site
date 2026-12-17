@@ -136,6 +136,7 @@ const storyTablist = document.createElement('div');
 storyTablist.className = 'story-tabs';
 storyTablist.setAttribute('role', 'tablist');
 storyTablist.setAttribute('aria-label', 'Story 분류');
+storyTablist.setAttribute('aria-orientation', 'vertical');
 
 const storyTabs = storyPanels.map(panel => {
   const heading = panel.querySelector('h3');
@@ -168,8 +169,8 @@ storyTabs.forEach((tab, index) => {
   tab.addEventListener('keydown', event => {
     let next;
     switch (event.key) {
-      case 'ArrowRight': next = (index + 1) % storyTabs.length; break;
-      case 'ArrowLeft': next = (index + storyTabs.length - 1) % storyTabs.length; break;
+      case 'ArrowDown': next = (index + 1) % storyTabs.length; break;
+      case 'ArrowUp': next = (index + storyTabs.length - 1) % storyTabs.length; break;
       case 'Home': next = 0; break;
       case 'End': next = storyTabs.length - 1; break;
       default: return;
