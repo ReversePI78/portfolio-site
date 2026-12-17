@@ -103,20 +103,29 @@
 .story-links {
   display: flex;
   flex-wrap: wrap;
-  gap: t.$space-1 t.$space-3;
-  margin: t.$space-2 0 0;
+  gap: t.$space-2;
+  margin: t.$space-3 0 0;
   padding: 0;
   list-style: none;
 }
 .story-reference {
   display: inline-flex;
   align-items: baseline;
-  gap: t.$space-1;
+  gap: t.$space-2;
+  min-height: 44px;
+  padding: t.$space-2 t.$space-3;
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 45%, var(--surface));
+  border-radius: t.$radius-md;
+  background: color-mix(in srgb, var(--accent-blue) 10%, var(--surface));
   color: var(--accent-blue);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 700;
+
+  i { font-size: 18px; }
 
   span {
     text-decoration: underline;
+    text-underline-offset: .2em;
   }
 }
 .story-copy {
