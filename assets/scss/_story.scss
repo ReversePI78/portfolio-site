@@ -41,32 +41,20 @@
   }
 }
 
-/* Story: 분류 탭과 스크린샷 카드 */
-.story-copy h3 {
-  margin-bottom: t.$space-3;
-  color: var(--yellow);
-  font-size: 22px;
-  font-weight: 700;
-}
+/* Story: 분류 탭과 단일 본문 패널 */
 .story-panel {
-  padding: clamp(20px, 3vw, 32px);
+  padding: clamp(20px, 4cqi, 32px);
   @include m.surface;
-  + .story-panel {
+
+  + .story-panel:not([hidden]) {
     margin-top: t.$space-4;
   }
-  p {
+  h3 {
     margin: 0 0 t.$space-4;
-    font-size: 17px;
-    line-height: 1.85;
+    color: var(--yellow);
+    font-size: 22px;
+    font-weight: 700;
   }
-  p:last-child {
-    margin-bottom: 0;
-  }
-}
-.story-copy > .story-panel {
-  padding: 0;
-  border: 0;
-  background: transparent;
 }
 .story-tabs {
   display: grid;
@@ -91,28 +79,14 @@
     color: t.$accent-orange;
   }
 }
-.story-card-list {
-  display: grid;
-  gap: t.$space-3;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.story-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(63%, 420px);
-  align-items: center;
-  gap: clamp(12px, 3cqi, 24px);
-  padding: clamp(12px, 3cqi, 20px);
-  @include m.surface;
-}
-.story-card--text {
-  grid-template-columns: minmax(0, 1fr);
-}
-.story-card-body {
+.story-entry {
   overflow-wrap: anywhere;
+
+  + .story-entry {
+    margin-top: t.$space-5;
+  }
   h4 {
-    margin: 0 0 t.$space-1;
+    margin: 0 0 t.$space-2;
     color: t.$accent-orange;
     font-size: clamp(17px, 3cqi, 20px);
     font-weight: 700;
@@ -120,11 +94,15 @@
   p {
     margin: 0;
     color: var(--muted);
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.75;
+
+    + p {
+      margin-top: t.$space-2;
+    }
   }
 }
-.story-card-links {
+.story-links {
   display: flex;
   flex-wrap: wrap;
   gap: t.$space-1 t.$space-3;
@@ -132,86 +110,15 @@
   padding: 0;
   list-style: none;
 }
-.story-card-reference {
+.story-reference {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: t.$space-1;
-  color: var(--muted);
-  font-size: 13px;
-}
-a.story-card-reference {
   color: t.$accent-blue;
+  font-size: 14px;
 
   span {
     text-decoration: underline;
-  }
-}
-.story-card-media {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: t.$space-1;
-  aspect-ratio: 16 / 9;
-  border: 1px dashed t.$surface-border;
-  border-radius: t.$radius-md;
-  background: var(--body);
-  color: var(--muted);
-  font-size: 12px;
-  text-align: center;
-  i {
-    font-size: 20px;
-    line-height: 1;
-  }
-}
-.story-card-photo {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-style: solid;
-
-  img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  &--award img {
-    object-position: center 34%;
-  }
-  &--store img {
-    object-position: center 74%;
-  }
-  &--library img {
-    inset: -9% auto auto -16.8%;
-    width: 119.25%;
-    max-width: none;
-    height: auto;
-  }
-  &--harness {
-    background: #fdfdfd;
-
-    img {
-      object-fit: contain;
-    }
-  }
-  &--team img,
-  &--develog img,
-  &--planning img {
-    max-width: none;
-    height: auto;
-  }
-  &--team img {
-    inset: -38.5% auto auto -42.7%;
-    width: 176.15%;
-  }
-  &--develog img {
-    inset: -68.8% auto auto -62.9%;
-    width: 194.92%;
-  }
-  &--planning img {
-    inset: -43.2% auto auto -29.7%;
-    width: 165.52%;
   }
 }
 .story-copy {
