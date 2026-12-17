@@ -1,4 +1,5 @@
-const entries = [...document.querySelectorAll('.portfolio-page-options button')].map(button => ({
+const pageTitle = document.querySelector('.portfolio-page-intro h1');
+const entries = [...document.querySelectorAll('.portfolio-page-options button, .portfolio-directory button')].map(button => ({
   button,
   panel: document.getElementById(button.getAttribute('aria-controls')),
 }));
@@ -70,7 +71,7 @@ document.addEventListener('keydown', event => {
 
 function selectEntry(selected) {
   for (const entry of entries) {
-    const active = entry === selected;
+    const active = entry.panel === selected.panel;
     entry.button.setAttribute('aria-pressed', String(active));
     entry.panel.hidden = !active;
   }
@@ -115,10 +116,9 @@ for (const entry of entries) {
     url.searchParams.set('item', entry.panel.id);
     url.hash = '';
     history.replaceState(history.state, '', url);
-    const heading = entry.panel.querySelector('.portfolio-page-detail-heading h2');
-    heading.focus({ preventScroll: true });
+    pageTitle.focus({ preventScroll: true });
     setOpenCategory(null);
-    heading.scrollIntoView({ behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     updateTocLocation();
   });
 }

@@ -44,12 +44,6 @@
   gap: t.$space-4;
 }
 
-.portfolio-page-bar .theme-switch { margin-inline-start: auto; }
-
-@include m.below(md) {
-  .portfolio-page-name { display: none; }
-}
-
 @include m.motion {
   .theme-switch button {
     transition: background-color .16s ease, border-color .16s ease, color .16s ease;
