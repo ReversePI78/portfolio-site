@@ -289,6 +289,16 @@ iframe.portfolio-case-cover { aspect-ratio: 16 / 9; }
     text-align: start;
     &[aria-current='location'] { border-color: var(--accent-purple); }
   }
+  .portfolio-case-top {
+    justify-content: center;
+    gap: t.$space-2;
+    margin-top: t.$space-3;
+    border: 1px solid var(--surface-border);
+    background: var(--body);
+    color: var(--heading);
+    font-size: 14px;
+    i { color: var(--accent-lavender); }
+  }
 }
 .portfolio-case-section + .portfolio-case-section {
   margin-top: t.$space-6;
@@ -398,8 +408,8 @@ iframe.portfolio-case-cover { aspect-ratio: 16 / 9; }
 }
 @include m.up(lg) {
   .portfolio-page-with-toc:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr) clamp(168px, 14vw, 224px);
-    grid-template-areas: 'detail toc';
+    grid-template-columns: clamp(168px, 14vw, 224px) minmax(0, 1fr);
+    grid-template-areas: 'toc detail';
   }
   .portfolio-page-with-toc > .portfolio-page-detail { grid-area: detail; }
   .portfolio-case-toc {
