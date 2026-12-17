@@ -96,7 +96,7 @@
     @include m.square(18px);
   }
 
-  // 마우스를 올리거나 키보드로 포커스하면 각 서비스의 대표 색으로 바뀝니다.
+  // 프로필 아이콘은 기본 상태부터 브랜드 색을 표시합니다.
   $brands: (
     (github, #6e40aa, null),
     (itchio, #fa5c5c, #191a20),
@@ -105,6 +105,7 @@
   );
 
   @each $brand, $background, $foreground in $brands {
+    .profile & > .#{$brand},
     .#{$brand}:is(:hover, :focus-visible) {
       border-color: $background;
       background: $background;
@@ -115,6 +116,14 @@
   @include m.motion {
     a {
       transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+
+    @media (hover: hover) {
+      .profile & > a {
+        transition: scale .15s ease;
+
+        &:hover { scale: 1.08; }
+      }
     }
   }
 }
