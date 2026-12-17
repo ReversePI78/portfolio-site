@@ -7,6 +7,67 @@ const tocEntries = [...document.querySelectorAll('.portfolio-case-toc button')].
   heading: document.getElementById(button.getAttribute('aria-controls')),
 }));
 
+let activeCategory;
+let categoryOpenedByHover = false;
+
+function setOpenCategory(category, byHover = false) {
+  if (activeCategory) {
+    activeCategory.toggle.setAttribute('aria-expanded', 'false');
+    activeCategory.dropdown.inert = true;
+  }
+  activeCategory = category;
+  categoryOpenedByHover = byHover;
+  if (category) {
+    category.toggle.setAttribute('aria-expanded', 'true');
+    category.dropdown.inert = false;
+  }
+}
+
+for (const group of document.querySelectorAll('.portfolio-page-category')) {
+  const toggle = group.querySelector('.portfolio-page-category-toggle');
+  const dropdown = document.getElementById(toggle.getAttribute('aria-controls'));
+  const category = { group, toggle, dropdown };
+
+  group.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && activeCategory !== category &&
+      !activeCategory?.dropdown.contains(document.activeElement)) {
+      setOpenCategory(category, true);
+    }
+  });
+  group.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && activeCategory === category && categoryOpenedByHover &&
+      !dropdown.contains(document.activeElement)) {
+      setOpenCategory(null);
+    }
+  });
+  group.addEventListener('focusout', event => {
+    if (activeCategory === category && !group.contains(event.relatedTarget)) {
+      setOpenCategory(null);
+    }
+  });
+  toggle.addEventListener('click', () => {
+    if (activeCategory === category && categoryOpenedByHover) {
+      categoryOpenedByHover = false;
+    } else {
+      setOpenCategory(activeCategory === category ? null : category);
+    }
+  });
+}
+
+document.addEventListener('pointerdown', event => {
+  if (activeCategory && !activeCategory.group.contains(event.target)) setOpenCategory(null);
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !activeCategory) return;
+  const { group, toggle } = activeCategory;
+  if (group.contains(document.activeElement)) {
+    event.preventDefault();
+    toggle.focus({ preventScroll: true });
+  }
+  setOpenCategory(null);
+});
+
 function selectEntry(selected) {
   for (const entry of entries) {
     const active = entry === selected;
@@ -49,12 +110,15 @@ window.addEventListener('resize', updateTocLocation);
 
 for (const entry of entries) {
   entry.button.addEventListener('click', () => {
-    if (entry.button.getAttribute('aria-pressed') === 'true') return;
     selectEntry(entry);
     const url = new URL(location.href);
     url.searchParams.set('item', entry.panel.id);
     url.hash = '';
     history.replaceState(history.state, '', url);
+    const heading = entry.panel.querySelector('.portfolio-page-detail-heading h2');
+    heading.focus({ preventScroll: true });
+    setOpenCategory(null);
+    heading.scrollIntoView({ behavior: 'instant' });
     updateTocLocation();
   });
 }
