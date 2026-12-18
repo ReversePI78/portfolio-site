@@ -133,7 +133,7 @@ for (const { button, heading } of tocEntries) {
       history.pushState(history.state, '', url);
     }
     heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ behavior: 'instant' });
+    heading.scrollIntoView();
     updateTocLocation();
   });
 }
