@@ -45,8 +45,8 @@
     text-transform: uppercase;
   }
   button[aria-pressed='true'] {
-    background: color-mix(in srgb, var(--accent-orange) 20%, var(--surface));
-    color: var(--accent-orange);
+    background: var(--switch-active);
+    color: var(--accent-lavender);
   }
 }
 #portfolio-grid > [hidden] {
@@ -66,11 +66,11 @@
   text-decoration: none;
   &:hover {
     color: inherit;
-    border-color: var(--accent-orange);
+    border-color: var(--accent-purple);
   }
   &:focus-visible {
-    border-color: var(--accent-orange);
-    outline: 2px solid var(--accent-orange);
+    border-color: var(--accent-purple);
+    outline: 2px solid var(--accent-purple);
     outline-offset: 2px;
     border-radius: t.$radius-lg;
   }

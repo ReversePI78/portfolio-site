@@ -10,8 +10,8 @@
   }
 
   .portfolio-filters button:not([aria-pressed='true']):hover {
-    background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
-    color: var(--accent-orange);
+    background: color-mix(in srgb, var(--accent-purple) 13%, var(--surface));
+    color: var(--accent-lavender);
   }
 
   .story-tab:hover,
@@ -23,9 +23,9 @@
   }
 
   #navmenu a:not([aria-current='location']):hover {
-    border-color: var(--accent-orange);
+    border-color: var(--accent-purple);
     background: var(--surface);
-    color: var(--heading);
+    color: var(--accent-lavender);
   }
 
   .pdf-download:hover {
