@@ -115,9 +115,9 @@
     overflow-wrap: anywhere;
     cursor: pointer;
     &[aria-pressed='true'] {
-      border-color: var(--accent-orange);
-      background: var(--surface);
-      color: var(--accent-orange);
+      border-color: var(--accent-purple);
+      background: var(--switch-active);
+      color: var(--accent-lavender);
     }
   }
 }

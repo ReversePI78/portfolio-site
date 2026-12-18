@@ -2,16 +2,11 @@
 
 @media (hover: hover) {
   .theme-switch button:hover,
-  .portfolio-open:hover {
+  .portfolio-open:hover,
+  .portfolio-directory-options button:not([aria-pressed='true']):hover {
     border-color: var(--accent-purple);
     background: color-mix(in srgb, var(--accent-purple) 13%, var(--surface));
     color: var(--accent-lavender);
-  }
-
-  .portfolio-directory-options button:hover {
-    border-color: var(--accent-orange);
-    background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
-    color: var(--accent-orange);
   }
 
   .portfolio-filters button:not([aria-pressed='true']):hover {
