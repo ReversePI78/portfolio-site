@@ -292,6 +292,16 @@ iframe.portfolio-case-cover { aspect-ratio: 16 / 9; }
     padding: 0;
     list-style: none;
   }
+  :is(button, .portfolio-case-top) {
+    border-color: var(--portfolio-panel-border, var(--surface-border));
+    background: var(--body);
+    color: var(--heading);
+    &[aria-current='location'] {
+      border-color: var(--accent-orange);
+      background: var(--surface);
+      color: var(--accent-orange);
+    }
+  }
   button { width: 100%; }
   .portfolio-case-top {
     display: flex;
