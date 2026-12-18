@@ -17,7 +17,7 @@
   min-height: 44px;
   padding: t.$space-2 t.$space-4;
   @include m.surface(t.$radius-md);
-  color: t.$accent-lavender;
+  color: var(--accent-lavender);
   font-weight: 600;
 }
 
@@ -30,9 +30,9 @@
     max-width: 100%;
     margin: 0 0 clamp(24px, 3vw, 32px);
     padding: t.$space-1;
-    border: 1px solid t.$surface-border;
+    border: 1px solid var(--surface-border);
     border-radius: t.$radius-md;
-    background: t.$surface;
+    background: var(--surface);
   }
   button {
     min-height: 40px;
@@ -45,7 +45,7 @@
     text-transform: uppercase;
   }
   button[aria-pressed='true'] {
-    background: t.$filter-active;
+    background: var(--filter-active);
     color: #fff;
   }
 }
@@ -59,18 +59,18 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid t.$surface-border;
+  border: 1px solid var(--surface-border);
   border-radius: t.$radius-lg;
-  background: t.$surface;
+  background: var(--surface);
   color: inherit;
   text-decoration: none;
   &:hover {
     color: inherit;
-    border-color: t.$accent-purple;
+    border-color: var(--accent-purple);
   }
   &:focus-visible {
-    border-color: t.$accent-purple;
-    outline: 2px solid t.$accent-purple;
+    border-color: var(--accent-purple);
+    outline: 2px solid var(--accent-purple);
     outline-offset: 2px;
     border-radius: t.$radius-lg;
   }
@@ -88,8 +88,8 @@
   gap: 6px;
   aspect-ratio: 16/9;
   overflow: hidden;
-  border-bottom: 1px solid t.$surface-border;
-  background: #242937;
+  border-bottom: 1px solid var(--surface-border);
+  background: var(--media-placeholder);
   color: var(--muted);
   text-align: center;
   i {
@@ -139,16 +139,16 @@
   gap: t.$space-2;
   margin: auto 0 0;
   padding: t.$space-3 0 0;
-  border-top: 1px solid t.$surface-border;
+  border-top: 1px solid var(--surface-border);
   list-style: none;
 
   li {
     max-width: 100%;
     padding: t.$space-1 t.$space-2;
-    border: 1px solid t.$surface-border;
+    border: 1px solid var(--surface-border);
     border-radius: t.$radius-sm;
-    background: color-mix(in srgb, t.$accent-lavender 8%, transparent);
-    color: t.$accent-lavender;
+    background: color-mix(in srgb, var(--accent-lavender) 8%, transparent);
+    color: var(--accent-lavender);
     font-size: 13px;
     font-weight: 600;
     line-height: 1.4;

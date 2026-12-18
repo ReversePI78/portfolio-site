@@ -9,8 +9,19 @@
   width: var(--sidebar-width);
   padding: t.$space-6 t.$space-4 88px;
   overflow-y: auto;
-  border-right: 1px solid t.$divider;
+  border-right: 1px solid var(--divider);
   background: var(--sidebar);
+  visibility: hidden;
+  transform: translateX(-100%);
+
+  &.header-show {
+    visibility: visible;
+    transform: none;
+  }
+
+  @include m.motion {
+    transition: transform .18s ease, visibility .18s ease;
+  }
 }
 #sidebar-content {
   display: flex;
@@ -26,14 +37,14 @@
 }
 .profile {
   padding: 0 t.$space-2 t.$space-5;
-  border-bottom: 1px solid t.$divider;
+  border-bottom: 1px solid var(--divider);
   text-align: center;
 }
 .profile-photo {
   display: block;
   @include m.square(96px);
   margin: 0 auto t.$space-4;
-  border: 2px solid t.$surface-border;
+  border: 2px solid var(--surface-border);
   border-radius: 50%;
   background: #262a33;
   object-fit: contain;
@@ -41,7 +52,7 @@
 }
 .profile-name {
   display: inline-block;
-  color: t.$heading;
+  color: var(--heading);
   font: 700 20px/1.3 t.$system-font;
   span {
     display: block;
@@ -51,11 +62,25 @@
     font-weight: 500;
   }
 }
-.profile-title {
-  margin: t.$space-2 0 0;
-  color: var(--teal);
+.profile-contacts {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  gap: t.$space-1;
+  margin: t.$space-3 auto 0;
+}
+.profile-contact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: t.$space-2;
+  color: var(--text);
   font-size: 14px;
-  font-weight: 600;
+  line-height: 1.5;
+  text-align: start;
+
+  i { color: var(--muted); }
+  span { overflow-wrap: anywhere; }
 }
 .social-links {
   display: flex;
@@ -65,7 +90,7 @@
   a {
     @include m.grid-center;
     @include m.square(36px);
-    border: 1px solid t.$divider;
+    border: 1px solid var(--divider);
     border-radius: t.$radius-md;
     background: #212431;
     color: #fff;
@@ -76,25 +101,48 @@
     @include m.square(18px);
   }
 
-  // 마우스를 올리거나 키보드로 포커스하면 각 서비스의 대표 색으로 바뀝니다.
   $brands: (
-    (github, #6e40aa, null),
+    (github, #6e40aa, #fff),
     (itchio, #fa5c5c, #191a20),
     (notion, #f5f3ee, #191a20),
-    (youtube, #c90016, null),
+    (youtube, #c90016, #fff),
   );
 
   @each $brand, $background, $foreground in $brands {
-    .#{$brand}:is(:hover, :focus-visible) {
+    .profile & > .#{$brand},
+    &:not(.portfolio-case-links) > .#{$brand}:is(:hover, :focus-visible) {
       border-color: $background;
       background: $background;
       color: $foreground;
+    }
+    &.portfolio-case-links > .#{$brand} {
+      @if $brand == notion {
+        color: var(--heading);
+      } @else {
+        color: color-mix(in srgb, #{$background} 60%, var(--heading));
+      }
+      border-color: currentColor;
+      background: transparent;
+
+      &:is(:hover, :focus-visible) {
+        border-color: $background;
+        background: $background;
+        color: $foreground;
+      }
     }
   }
 
   @include m.motion {
     a {
       transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+
+    @media (hover: hover) {
+      .profile & > a {
+        transition: scale .15s ease;
+
+        &:hover { scale: 1.08; }
+      }
     }
   }
 }
@@ -135,11 +183,26 @@
     color: var(--purple);
   }
 }
+
+#navmenu {
+  a {
+    border: 1px solid var(--surface-border);
+    background: transparent;
+    color: var(--text);
+
+    i { color: var(--accent-orange); }
+
+    &[aria-current='location'] {
+      border-color: color-mix(in srgb, var(--accent-orange) 55%, var(--sidebar));
+      background: color-mix(in srgb, var(--accent-orange) 10%, var(--sidebar));
+      color: var(--heading);
+      font-weight: 700;
+    }
+  }
+}
+
 .header-toggle, .scroll-top {
   @include m.grid-center;
-  position: fixed;
-  right: t.$space-4;
-  z-index: 12;
   @include m.square(44px);
   border: 0;
   border-radius: t.$radius-md;
@@ -148,11 +211,11 @@
   font-size: 24px;
   box-shadow: 0 4px 12px #080b1159;
 }
-.header-toggle {
-  top: t.$space-4;
-}
 .scroll-top {
+  position: fixed;
+  right: t.$space-4;
   bottom: t.$space-4;
+  z-index: 12;
   visibility: hidden;
   &.active {
     visibility: visible;

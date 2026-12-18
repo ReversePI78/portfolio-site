@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio | 심지태</title>
   <meta name="description" content="심지태의 AI 및 게임 개발 프로젝트 포트폴리오">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <script type="module" src="./assets/js/theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@300..700&display=swap" rel="stylesheet">
@@ -20,61 +26,83 @@
 <body class="portfolio-page">
   <header class="portfolio-page-bar">
     <div class="portfolio-page-shell">
-      <a class="portfolio-page-back" href="./index.html#portfolio"><i class="bi bi-arrow-left" aria-hidden="true"></i> 취업 문서 홈</a>
-      <span class="portfolio-page-name" lang="en">Jitae Shim</span>
+      <a class="portfolio-page-back" href="./index.html#portfolio" aria-label="취업 문서 홈"><i class="bi bi-arrow-left" aria-hidden="true"></i> <span>취업 문서 홈</span></a>
+      <div class="portfolio-page-bar-center">
+        <h1 class="portfolio-page-title" lang="en" tabindex="-1">Portfolio</h1>
+        <nav class="portfolio-page-nav" aria-label="포트폴리오 선택">
+          <div class="portfolio-page-category">
+            <button class="portfolio-page-category-toggle" type="button" aria-expanded="false" aria-controls="portfolio-ai-options" lang="en">AI <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <div class="portfolio-page-dropdown" id="portfolio-ai-options" inert>
+              <div class="portfolio-page-options">
+                <button type="button" aria-pressed="false" aria-controls="ai">AI 포트폴리오</button>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-page-category">
+            <button class="portfolio-page-category-toggle" type="button" aria-expanded="false" aria-controls="portfolio-project-options" lang="en">Projects <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            <div class="portfolio-page-dropdown" id="portfolio-project-options" inert>
+              <div class="portfolio-page-options">
+                <button type="button" aria-pressed="true" aria-controls="infect-stellar" lang="en">Infect Stellar</button>
+                <button type="button" aria-pressed="false" aria-controls="pomunculus" lang="en">Pomunculus</button>
+                <button type="button" aria-pressed="false" aria-controls="tunic">Tunic 모작</button>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="theme-switch" role="group" aria-label="화면 테마">
+        <button type="button" data-theme-choice="light" aria-label="Light" aria-pressed="false" lang="en"><i class="bi bi-sun" aria-hidden="true"></i> <span>Light</span></button>
+        <button type="button" data-theme-choice="dark" aria-label="Dark" aria-pressed="true" lang="en"><i class="bi bi-moon-stars" aria-hidden="true"></i> <span>Dark</span></button>
+      </div>
     </div>
   </header>
 
   <main class="portfolio-page-shell portfolio-page-main">
     <div class="portfolio-page-intro motion-enter" data-reveal="up">
-      <span class="project-tech" lang="en">Unity Game Client Developer</span>
-      <h1 class="section-title" lang="en">Portfolio</h1>
-      <p>포트폴리오를 선택하면 아래에서 볼 수 있습니다.</p>
+      <nav class="portfolio-directory" aria-label="전체 포트폴리오 목록">
+        <section class="portfolio-directory-group" aria-labelledby="portfolio-directory-ai">
+          <h2 id="portfolio-directory-ai" lang="en">AI</h2>
+          <div class="portfolio-directory-options">
+            <button type="button" aria-pressed="false" aria-controls="ai">AI 포트폴리오</button>
+          </div>
+        </section>
+        <section class="portfolio-directory-group" aria-labelledby="portfolio-directory-projects">
+          <h2 id="portfolio-directory-projects" lang="en">Projects</h2>
+          <div class="portfolio-directory-options">
+            <button type="button" aria-pressed="true" aria-controls="infect-stellar" lang="en">Infect Stellar</button>
+            <button type="button" aria-pressed="false" aria-controls="pomunculus" lang="en">Pomunculus</button>
+            <button type="button" aria-pressed="false" aria-controls="tunic">Tunic 모작</button>
+          </div>
+        </section>
+      </nav>
     </div>
-
-    <nav class="portfolio-page-nav motion-enter" data-reveal="up" aria-label="포트폴리오 선택">
-      <div class="skill-group" role="group" aria-labelledby="portfolio-ai-label">
-        <h2 id="portfolio-ai-label"><i class="bi bi-stars" aria-hidden="true"></i> <span lang="en">AI</span></h2>
-        <div class="portfolio-page-options">
-          <button type="button" aria-pressed="false" aria-controls="ai">AI 포트폴리오</button>
-        </div>
-      </div>
-      <div class="skill-group" role="group" aria-labelledby="portfolio-projects-label">
-        <h2 id="portfolio-projects-label"><i class="bi bi-grid" aria-hidden="true"></i> 프로젝트</h2>
-        <div class="portfolio-page-options">
-          <button type="button" aria-pressed="true" aria-controls="infect-stellar" lang="en">Infect Stellar</button>
-          <button type="button" aria-pressed="false" aria-controls="pomunculus" lang="en">Pomunculus</button>
-          <button type="button" aria-pressed="false" aria-controls="tunic">Tunic 모작</button>
-        </div>
-      </div>
-    </nav>
 
     <div class="portfolio-page-details">
       <article id="ai" class="story-panel portfolio-page-detail" aria-labelledby="detail-ai-title" hidden>
         <div class="portfolio-page-detail-heading">
           <span class="project-tech" lang="en">AI</span>
-          <h2 id="detail-ai-title">AI 포트폴리오</h2>
+          <h2 id="detail-ai-title" tabindex="-1">AI 포트폴리오</h2>
         </div>
         <div class="portfolio-page-content"></div>
       </article>
       <div id="infect-stellar" class="portfolio-page-with-toc">
-        <nav class="nav-menu portfolio-case-toc" aria-labelledby="infect-stellar-toc-title">
-          <h2 id="infect-stellar-toc-title"><i class="bi bi-list-ul" aria-hidden="true"></i> 목차</h2>
+        <nav class="portfolio-case-toc" aria-labelledby="infect-stellar-toc-title">
+          <h2 id="infect-stellar-toc-title">목차</h2>
           <ul>
-            <li><button type="button" aria-controls="detail-infect-title">프로젝트 개요</button></li>
+            <li><button type="button" aria-controls="detail-infect-title">프로젝트 소개</button></li>
             <li><button type="button" aria-controls="infect-stellar-snapshots">① 스냅샷 보간·외삽을 통한 원격 플레이어 재생</button></li>
             <li><button type="button" aria-controls="infect-stellar-packing">② 비트 패킹과 바이너리 패킹을 활용한 송수신 데이터 최적화</button></li>
             <li><button type="button" aria-controls="infect-stellar-serialization">③ 관전 대상과의 거리에 따른 직렬화 빈도 조정</button></li>
           </ul>
+          <a class="portfolio-case-top" href="#"><i class="bi bi-arrow-up" aria-hidden="true"></i> 페이지 맨 위로</a>
         </nav>
         <article class="story-panel portfolio-page-detail" aria-labelledby="detail-infect-title">
           <div class="portfolio-page-detail-heading">
-            <span class="project-tech">프로젝트</span>
             <h2 id="detail-infect-title" tabindex="-1" lang="en">Infect Stellar</h2>
           </div>
           <div class="portfolio-page-content portfolio-case-study">
             <section class="portfolio-case-intro" aria-labelledby="infect-stellar-overview">
-              <img class="portfolio-case-cover" src="assets/img/portfolio/infect-stellar/cover.png" width="1280" height="720" loading="lazy" decoding="async" alt="우주에서 아이템을 든 우주인 두 명이 그려진 Infect Stellar 표지">
+              <iframe class="portfolio-case-cover" src="https://www.youtube-nocookie.com/embed/Pape22NTAmo" width="1280" height="720" title="Infect Stellar 게임 트레일러" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
               <div>
                 <h3 id="infect-stellar-overview">프로젝트 소개</h3>
                 <p><strong lang="en">INFECTSTELLA</strong>는 우주 기지에서 아이템을 모아 팔아 목표 골드를 벌고 탈출하는 1인칭 시점의 리썰류 멀티플레이 게임입니다.</p>
@@ -410,25 +438,25 @@ if (PhotonNetwork.SerializationRate != targetRate)
         </article>
       </div>
       <div id="pomunculus" class="portfolio-page-with-toc" hidden>
-        <nav class="nav-menu portfolio-case-toc" aria-labelledby="pomunculus-toc-title">
-          <h2 id="pomunculus-toc-title"><i class="bi bi-list-ul" aria-hidden="true"></i> 목차</h2>
+        <nav class="portfolio-case-toc" aria-labelledby="pomunculus-toc-title">
+          <h2 id="pomunculus-toc-title">목차</h2>
           <ul>
-            <li><button type="button" aria-controls="detail-pomunculus-title">프로젝트 개요</button></li>
+            <li><button type="button" aria-controls="detail-pomunculus-title">프로젝트 소개</button></li>
             <li><button type="button" aria-controls="pomunculus-culling">① CullingGroup을 활용한 환경 오브젝트 갱신 최적화</button></li>
             <li><button type="button" aria-controls="pomunculus-occlusion">② 카메라 절두체·장애물 AABB와 레이를 활용한 플레이어 시야 확보</button></li>
             <li><button type="button" aria-controls="pomunculus-status">③ 전략 패턴을 적용한 상태이상 시스템</button></li>
             <li><button type="button" aria-controls="pomunculus-seasons">④ Addressables + UniTask 기반 계절별 맵 레이어 동적 로드</button></li>
             <li><button type="button" aria-controls="pomunculus-feel">⑤ Feel 연출 갤러리 및 사용 피드백</button></li>
           </ul>
+          <a class="portfolio-case-top" href="#"><i class="bi bi-arrow-up" aria-hidden="true"></i> 페이지 맨 위로</a>
         </nav>
         <article class="story-panel portfolio-page-detail" aria-labelledby="detail-pomunculus-title">
           <div class="portfolio-page-detail-heading">
-            <span class="project-tech">프로젝트</span>
             <h2 id="detail-pomunculus-title" tabindex="-1" lang="en">Pomunculus</h2>
           </div>
           <div class="portfolio-page-content portfolio-case-study">
             <section class="portfolio-case-intro" aria-labelledby="pomunculus-overview">
-              <img class="portfolio-case-cover" src="assets/img/portfolio/pomunculus.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="물약병 머리의 캐릭터와 사계절 풍경이 담긴 Pomunculus 표지">
+              <iframe class="portfolio-case-cover" src="https://www.youtube-nocookie.com/embed/rT9nOordQcU" width="1280" height="720" title="Pomunculus 게임 트레일러" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
               <div>
                 <h3 id="pomunculus-overview">프로젝트 소개</h3>
                 <p>지역 보스를 토벌하고 최종 보스에 도전하는 쿼터뷰 오픈 월드 생존 게임입니다. 디벨로켓 에듀 기업 협약 프로젝트입니다.</p>
@@ -1170,23 +1198,23 @@ if (handle.IsValid()) Addressables.Release(handle);</code></pre>
         </article>
       </div>
       <div id="tunic" class="portfolio-page-with-toc" hidden>
-        <nav class="nav-menu portfolio-case-toc" aria-labelledby="tunic-toc-title">
-          <h2 id="tunic-toc-title"><i class="bi bi-list-ul" aria-hidden="true"></i> 목차</h2>
+        <nav class="portfolio-case-toc" aria-labelledby="tunic-toc-title">
+          <h2 id="tunic-toc-title">목차</h2>
           <ul>
-            <li><button type="button" aria-controls="detail-tunic-title">프로젝트 개요</button></li>
+            <li><button type="button" aria-controls="detail-tunic-title">프로젝트 소개</button></li>
             <li><button type="button" aria-controls="tunic-player-hfsm">① HFSM을 적용한 플레이어 상태 패턴</button></li>
             <li><button type="button" aria-controls="tunic-boss-graph">② Behavior Graph (Behavior Tree)를 활용한 보스 행동 패턴</button></li>
             <li><button type="button" aria-controls="tunic-combat-mvp">③ MVP 패턴을 통한 전투 수치와 게이지 표시 분리</button></li>
           </ul>
+          <a class="portfolio-case-top" href="#"><i class="bi bi-arrow-up" aria-hidden="true"></i> 페이지 맨 위로</a>
         </nav>
         <article class="story-panel portfolio-page-detail" aria-labelledby="detail-tunic-title">
           <div class="portfolio-page-detail-heading">
-            <span class="project-tech">프로젝트</span>
             <h2 id="detail-tunic-title" tabindex="-1">Tunic 모작</h2>
           </div>
           <div class="portfolio-page-content portfolio-case-study">
             <section class="portfolio-case-intro" aria-labelledby="tunic-overview">
-              <img class="portfolio-case-cover" src="assets/img/portfolio/tunic/cover.png" width="1920" height="1200" loading="lazy" decoding="async" alt="Tunic 모작의 게임 시작 화면">
+              <iframe class="portfolio-case-cover" src="https://www.youtube-nocookie.com/embed/C8dkR1fG-J4" width="1280" height="720" title="Tunic 모작 기술 영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
               <div>
                 <h3 id="tunic-overview">프로젝트 소개</h3>
                 <p>콘솔 게임 <span lang="en">Tunic</span>을 참고한 쿼터뷰 시점의 소울라이크 게임입니다. 일반 몬스터 구역과 보스 구역, 두 씬으로 구성되며 최종 보스 처치가 목표입니다.</p>

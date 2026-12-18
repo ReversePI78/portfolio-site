@@ -14,22 +14,25 @@ const navItems = Array.from(document.querySelectorAll('#navmenu a'), link => ({
   section: document.getElementById(link.hash.slice(1)),
 }));
 const scrollTop = document.querySelector('#scroll-top');
+const wideLayout = window.matchMedia('(min-width: 1200px)');
 
 function setMenuOpen(open) {
   header.classList.toggle('header-show', open);
+  header.inert = !open;
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? '목차 닫기' : '목차 열기');
   menuIcon.classList.toggle('bi-list', !open);
   menuIcon.classList.toggle('bi-x', open);
+  updateNavigation();
 }
 
 menuButton.addEventListener('click', () => {
-  setMenuOpen(!header.classList.contains('header-show'));
+  setMenuOpen(header.inert);
 });
 
 sidebarLinks.forEach(link => {
   link.addEventListener('click', () => {
-    if (header.classList.contains('header-show')) {
+    if (!wideLayout.matches) {
       setMenuOpen(false);
       document.getElementById(link.hash.slice(1)).focus({ preventScroll: true });
     }
@@ -37,13 +40,11 @@ sidebarLinks.forEach(link => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && header.classList.contains('header-show')) {
+  if (event.key === 'Escape' && !header.inert) {
     setMenuOpen(false);
     menuButton.focus();
   }
 });
-
-window.matchMedia('(min-width: 1200px)').addEventListener('change', () => setMenuOpen(false));
 
 function updateNavigation() {
   const atBottom = window.scrollY > 0 &&
@@ -136,6 +137,7 @@ const storyTablist = document.createElement('div');
 storyTablist.className = 'story-tabs';
 storyTablist.setAttribute('role', 'tablist');
 storyTablist.setAttribute('aria-label', 'Story 분류');
+storyTablist.setAttribute('aria-orientation', 'vertical');
 
 const storyTabs = storyPanels.map(panel => {
   const heading = panel.querySelector('h3');
@@ -168,8 +170,8 @@ storyTabs.forEach((tab, index) => {
   tab.addEventListener('keydown', event => {
     let next;
     switch (event.key) {
-      case 'ArrowRight': next = (index + 1) % storyTabs.length; break;
-      case 'ArrowLeft': next = (index + storyTabs.length - 1) % storyTabs.length; break;
+      case 'ArrowDown': next = (index + 1) % storyTabs.length; break;
+      case 'ArrowUp': next = (index + storyTabs.length - 1) % storyTabs.length; break;
       case 'Home': next = 0; break;
       case 'End': next = storyTabs.length - 1; break;
       default: return;

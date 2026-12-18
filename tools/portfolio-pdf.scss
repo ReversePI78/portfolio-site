@@ -161,9 +161,8 @@ a { color: t.$accent-blue; text-underline-offset: .2em; }
 .about-profile-details > *, .about-records li span { display: block; }
 .about-profile-details strong { font-size: 22pt; }
 .about-profile-name, .about-records span, .about-records time { color: var(--muted); }
-.about-profile-role { margin-top: t.$space-1; color: t.$heading; }
 .about-birthdate { margin-top: t.$space-2; color: t.$accent-blue; }
-.about-birthdate .bi { margin-right: t.$space-1; }
+.about-birthdate .bi, .about-birthdate-label { margin-right: t.$space-1; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .about-records, .contact-social { list-style: none; padding: 0; }
 .about-records li { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: t.$space-1 t.$space-3; }

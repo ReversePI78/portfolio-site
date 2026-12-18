@@ -7,14 +7,14 @@
 }
 #main > section:not(#hero) {
   padding: clamp(64px, 8vw, 112px) 0;
-  border-top: 1px solid t.$divider;
+  border-top: 1px solid var(--divider);
 }
 #main > section > .container {
   max-width: 1120px;
   padding-inline: clamp(20px, 3vw, 40px);
 }
 .section-alt {
-  background: var(--body);
+  background: var(--section-alt);
 }
 .section-title {
   counter-increment: section;
@@ -22,7 +22,7 @@
   align-items: baseline;
   gap: t.$space-3;
   margin: 0 0 clamp(24px, 3vw, 40px);
-  color: t.$heading;
+  color: var(--heading);
   font: 700 clamp(28px, 2.6vw, 36px)/1.25 t.$system-font;
   text-align: left;
   // &::before {
@@ -40,20 +40,20 @@
   line-height: 1.5;
 }
 .about-card {
-  --about-accent: #{t.$accent-blue};
+  --about-accent: var(--accent-blue);
   min-width: 0;
   padding: t.$space-5;
   @include m.surface;
 }
 .about-awards {
-  --about-accent: #f4ca83;
+  --about-accent: var(--award-accent);
 }
 .about-card-title {
   display: flex;
   align-items: center;
   gap: t.$space-3;
   margin: 0 0 t.$space-4;
-  color: t.$heading;
+  color: var(--heading);
   font-size: 18px;
   font-weight: 700;
   i {
@@ -61,7 +61,7 @@
     flex: none;
     @include m.square(38px);
     border-radius: t.$radius-md;
-    background: #334257;
+    background: var(--about-icon);
     color: var(--about-accent);
     font-size: 18px;
   }
@@ -77,7 +77,7 @@
   width: 180px;
   max-width: 100%;
   height: auto;
-  border: 1px solid t.$surface-border;
+  border: 1px solid var(--surface-border);
   border-radius: t.$radius-lg;
 }
 .about-profile-details {
@@ -85,32 +85,37 @@
 
   strong {
     display: block;
-    color: t.$heading;
+    color: var(--heading);
     font-size: clamp(24px, 2.4vw, 30px);
     font-weight: 700;
     line-height: 1.2;
   }
 }
-.about-profile-name, .about-profile-role {
+.about-profile-name {
   display: block;
   margin-top: t.$space-1;
-}
-.about-profile-name {
   color: var(--muted);
-}
-.about-profile-role {
-  color: t.$heading;
 }
 .about-birthdate {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: t.$space-1;
+  gap: t.$space-1 t.$space-2;
   margin-top: t.$space-2;
   color: var(--about-accent);
 
+  i { font-size: 20px; }
+
   time {
-    @include m.mono-label(14px);
+    @include m.mono-label(20px);
+    color: var(--heading);
+    font-weight: 700;
   }
+}
+.about-birthdate-label {
+  font-size: 13px;
+  font-weight: 600;
 }
 .about-records {
   display: grid;
@@ -127,14 +132,14 @@
   li + li {
     margin-top: t.$space-3;
     padding-top: t.$space-3;
-    border-top: 1px solid t.$surface-border;
+    border-top: 1px solid var(--surface-border);
   }
 }
 .about-records strong, .about-records li > div > span:not(.visually-hidden) {
   display: block;
 }
 .about-records strong {
-  color: t.$heading;
+  color: var(--heading);
   font-size: 17px;
   font-weight: 700;
 }

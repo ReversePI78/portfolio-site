@@ -2,33 +2,21 @@
 @use 'mixins' as m;
 
 @include m.up(xl) {
-  #main {
+  .header-show ~ #main {
     margin-left: var(--sidebar-width);
   }
-  #footer {
+  .header-show ~ #footer {
     position: fixed;
     inset: auto auto 0 0;
     z-index: 11;
     width: var(--sidebar-width);
-    border-right: 1px solid t.$divider;
+    border-right: 1px solid var(--divider);
   }
 }
 @include m.below(xl) {
   .header {
     width: min(var(--sidebar-width), 90vw);
-    padding-bottom: 25px;
-    transform: translateX(-100%);
-    transition: transform .18s ease;
-  }
-  .header:not(.header-show) #sidebar-content {
-    visibility: hidden;
-  }
-  .header.header-show {
-    transform: none;
-  }
-}
-@include m.below(md) {
-  #hero {
-    padding-block: 128px 48px;
+    padding-top: calc(44px + 2 * #{t.$space-4});
+    padding-bottom: t.$space-5;
   }
 }

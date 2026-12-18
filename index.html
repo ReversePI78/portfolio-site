@@ -7,6 +7,12 @@
   <title>Unity 게임 클라이언트 개발자 포트폴리오</title>
   <meta name="description" content="Unity 게임 클라이언트 개발자 취업용 포트폴리오">
   <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <script type="module" src="./assets/js/theme.js"></script>
+  <script>
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
       history.scrollRestoration = 'manual';
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
@@ -27,13 +33,28 @@
        License: https://bootstrapmade.com/license/ -->
 </head>
 <body>
-  <button type="button" class="header-toggle d-xl-none" aria-controls="sidebar-content" aria-expanded="false" aria-label="목차 열기"><i class="bi bi-list" aria-hidden="true"></i></button>
-  <header id="header" class="header">
+  <div class="home-controls">
+    <div class="theme-switch" role="group" aria-label="화면 테마">
+      <button type="button" data-theme-choice="light" aria-pressed="false" lang="en"><i class="bi bi-sun" aria-hidden="true"></i> Light</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="true" lang="en"><i class="bi bi-moon-stars" aria-hidden="true"></i> Dark</button>
+    </div>
+    <button type="button" class="header-toggle" aria-controls="header" aria-expanded="true" aria-label="목차 닫기"><i class="bi bi-x" aria-hidden="true"></i></button>
+  </div>
+  <header id="header" class="header header-show">
     <div id="sidebar-content">
       <div class="profile">
         <img class="profile-photo" src="assets/img/sidebar-profile.png" alt="심지태 프로필 사진" width="112" height="112" decoding="async">
         <a class="profile-name" href="#hero">심지태 <span lang="en">Jitae Shim</span></a>
-        <p class="profile-title">Unity 게임 클라이언트 개발자</p>
+        <div class="profile-contacts">
+          <a class="profile-contact" href="tel:01033770026">
+            <i class="bi bi-telephone" aria-hidden="true"></i>
+            <span>010-3377-0026</span>
+          </a>
+          <a class="profile-contact" href="mailto:ReversePI78@gmail.com">
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <span>ReversePI78@gmail.com</span>
+          </a>
+        </div>
         <div class="social-links">
           <a class="github" href="https://github.com/ReversePI78" target="_blank" rel="noopener" aria-label="GitHub (새 탭)"><i class="bi bi-github" aria-hidden="true"></i></a>
           <a class="notion" href="https://app.notion.com/p/427a2b6210b3814e9b10c89b70d7b082?source=copy_link" target="_blank" rel="noopener" aria-label="Notion (새 탭)">
@@ -94,8 +115,11 @@
               <div class="about-profile-details">
                 <strong>심지태</strong>
                 <span class="about-profile-name" lang="en">Jitae Shim</span>
-                <span class="about-profile-role">Unity 게임 클라이언트 개발자</span>
-                <div class="about-birthdate"><i class="bi bi-calendar3" aria-hidden="true"></i><span class="visually-hidden">생년월일: </span><time datetime="2000-05-01">2000.05.01</time></div>
+                <div class="about-birthdate">
+                  <i class="bi bi-cake" aria-hidden="true"></i>
+                  <span class="about-birthdate-label">생년월일</span>
+                  <time datetime="2000-05-01">2000.05.01</time>
+                </div>
               </div>
             </div>
           </div>
@@ -121,7 +145,7 @@
       <div class="container">
         <div class="portfolio-section-heading">
           <h2 class="section-title" id="portfolio-title" lang="en">Portfolio</h2>
-          <a class="portfolio-open" href="./portfolio.html" target="_blank" rel="noopener" aria-describedby="project-link-description">전체 포트폴리오 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="portfolio-open" href="./portfolio.html">전체 포트폴리오 <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="portfolio-filters" role="group" aria-label="포트폴리오 분류" hidden>
           <button type="button" data-portfolio-filter="all" aria-controls="portfolio-grid" aria-pressed="true" lang="en">All</button>

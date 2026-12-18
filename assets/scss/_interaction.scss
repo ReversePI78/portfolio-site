@@ -1,0 +1,57 @@
+@use 'mixins' as m;
+
+@media (hover: hover) {
+  .theme-switch button:hover,
+  .portfolio-open:hover {
+    border-color: var(--accent-purple);
+    background: color-mix(in srgb, var(--accent-purple) 13%, var(--surface));
+    color: var(--accent-lavender);
+  }
+
+  .portfolio-directory-options button:hover {
+    border-color: var(--accent-orange);
+    background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
+    color: var(--accent-orange);
+  }
+
+  .portfolio-filters button:not([aria-pressed='true']):hover {
+    background: var(--switch-active);
+    color: var(--accent-lavender);
+  }
+
+  .story-tab:hover,
+  .portfolio-case-toc :is(button, .portfolio-case-top):hover {
+    border-color: color-mix(in srgb, var(--accent-orange) 45%, var(--surface-border));
+    border-inline-start-color: var(--accent-orange);
+    background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
+    color: var(--accent-orange);
+  }
+
+  #navmenu a:not([aria-current='location']):hover {
+    border-color: var(--accent-orange);
+    background: var(--surface);
+    color: var(--heading);
+  }
+
+  .pdf-download:hover {
+    background: color-mix(in srgb, var(--pdf-accent) 14%, var(--pdf-background));
+  }
+  :is(.hero-cta, .header-toggle, .scroll-top):hover { filter: brightness(1.12); }
+
+  .story-reference:hover { border-color: var(--accent-blue); }
+  .portfolio-case-figure a:hover img { border-color: var(--accent-purple); }
+  .portfolio-case-disclosure summary:hover,
+  .contact-panel a:hover,
+  .profile-contact:hover { text-decoration: underline; text-decoration-color: currentColor; }
+}
+
+@include m.motion {
+  .portfolio-directory-options button, .portfolio-open, .story-tab,
+  .portfolio-case-toc :is(button, .portfolio-case-top),
+  #navmenu a,
+  .pdf-download, .portfolio-filters button, .story-reference,
+  .portfolio-case-figure a img {
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .hero-cta, .header-toggle { transition: filter .16s ease; }
+}
