@@ -80,8 +80,22 @@ function selectEntry(selected) {
 
 const defaultEntry = entries.find(entry => entry.button.getAttribute('aria-pressed') === 'true');
 let activeTocEntry;
+let tocScrollTimer;
+
+function setActiveTocEntry(entry) {
+  if (activeTocEntry === entry) return;
+  activeTocEntry?.button.removeAttribute('aria-current');
+  entry?.button.setAttribute('aria-current', 'location');
+  activeTocEntry = entry;
+}
+
+function finishTocScroll() {
+  clearTimeout(tocScrollTimer);
+  tocScrollTimer = undefined;
+}
 
 function updateTocLocation() {
+  if (tocScrollTimer !== undefined) return;
   const atBottom = window.scrollY > 0 &&
     Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 1;
   const activeLine = pageBar.offsetHeight + 44;
@@ -90,13 +104,11 @@ function updateTocLocation() {
     return height > 0 && (top <= activeLine || (atBottom && top < window.innerHeight));
   });
 
-  if (activeTocEntry === visibleEntry) return;
-  activeTocEntry?.button.removeAttribute('aria-current');
-  visibleEntry?.button.setAttribute('aria-current', 'location');
-  activeTocEntry = visibleEntry;
+  setActiveTocEntry(visibleEntry);
 }
 
 function selectEntryFromLocation() {
+  finishTocScroll();
   const url = new URL(location.href);
   const selected = entries.find(entry => entry.panel.id === url.searchParams.get('item')) ?? defaultEntry;
   const anchor = url.hash ? document.getElementById(url.hash.slice(1)) : null;
@@ -108,7 +120,15 @@ function selectEntryFromLocation() {
 
 selectEntryFromLocation();
 window.addEventListener('popstate', selectEntryFromLocation);
-window.addEventListener('scroll', updateTocLocation, { passive: true });
+window.addEventListener('scroll', () => {
+  if (tocScrollTimer === undefined) {
+    updateTocLocation();
+    return;
+  }
+  clearTimeout(tocScrollTimer);
+  tocScrollTimer = setTimeout(finishTocScroll, 150);
+}, { passive: true });
+document.addEventListener('scrollend', finishTocScroll);
 window.addEventListener('resize', updateTocLocation);
 
 for (const entry of entries) {
@@ -120,20 +140,24 @@ for (const entry of entries) {
     history.replaceState(history.state, '', url);
     pageTitle.focus({ preventScroll: true });
     setOpenCategory(null);
+    finishTocScroll();
     window.scrollTo({ top: 0, behavior: 'instant' });
     updateTocLocation();
   });
 }
 
-for (const { button, heading } of tocEntries) {
+for (const entry of tocEntries) {
+  const { button, heading } = entry;
   button.addEventListener('click', () => {
     const url = new URL(location.href);
     if (url.hash !== `#${heading.id}`) {
       url.hash = heading.id;
       history.pushState(history.state, '', url);
     }
+    clearTimeout(tocScrollTimer);
+    tocScrollTimer = setTimeout(finishTocScroll, 150);
+    setActiveTocEntry(entry);
     heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ behavior: 'instant' });
-    updateTocLocation();
+    heading.scrollIntoView();
   });
 }

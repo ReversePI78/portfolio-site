@@ -45,8 +45,8 @@
     text-transform: uppercase;
   }
   button[aria-pressed='true'] {
-    background: var(--filter-active);
-    color: #fff;
+    background: var(--switch-active);
+    color: var(--accent-lavender);
   }
 }
 #portfolio-grid > [hidden] {
