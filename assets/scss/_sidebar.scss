@@ -110,11 +110,6 @@
 
   @each $brand, $background, $foreground in $brands {
     .profile & > .#{$brand},
-    &:not(.portfolio-case-links) > .#{$brand}:is(:hover, :focus-visible) {
-      border-color: $background;
-      background: $background;
-      color: $foreground;
-    }
     &.portfolio-case-links > .#{$brand} {
       @if $brand == notion {
         color: var(--heading);
@@ -135,14 +130,6 @@
   @include m.motion {
     a {
       transition: background-color .15s ease, border-color .15s ease, color .15s ease;
-    }
-
-    @media (hover: hover) {
-      .profile & > a {
-        transition: scale .15s ease;
-
-        &:hover { scale: 1.08; }
-      }
     }
   }
 }

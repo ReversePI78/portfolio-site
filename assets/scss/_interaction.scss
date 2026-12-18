@@ -15,8 +15,8 @@
   }
 
   .portfolio-filters button:not([aria-pressed='true']):hover {
-    background: var(--switch-active);
-    color: var(--accent-lavender);
+    background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
+    color: var(--accent-orange);
   }
 
   .story-tab:hover,
