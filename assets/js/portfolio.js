@@ -82,11 +82,16 @@ const defaultEntry = entries.find(entry => entry.button.getAttribute('aria-press
 let activeTocEntry;
 let tocScrollTimer;
 
+function setActiveTocEntry(entry) {
+  if (activeTocEntry === entry) return;
+  activeTocEntry?.button.removeAttribute('aria-current');
+  entry?.button.setAttribute('aria-current', 'location');
+  activeTocEntry = entry;
+}
+
 function finishTocScroll() {
-  if (tocScrollTimer === undefined) return;
   clearTimeout(tocScrollTimer);
   tocScrollTimer = undefined;
-  updateTocLocation();
 }
 
 function updateTocLocation() {
@@ -99,13 +104,11 @@ function updateTocLocation() {
     return height > 0 && (top <= activeLine || (atBottom && top < window.innerHeight));
   });
 
-  if (activeTocEntry === visibleEntry) return;
-  activeTocEntry?.button.removeAttribute('aria-current');
-  visibleEntry?.button.setAttribute('aria-current', 'location');
-  activeTocEntry = visibleEntry;
+  setActiveTocEntry(visibleEntry);
 }
 
 function selectEntryFromLocation() {
+  finishTocScroll();
   const url = new URL(location.href);
   const selected = entries.find(entry => entry.panel.id === url.searchParams.get('item')) ?? defaultEntry;
   const anchor = url.hash ? document.getElementById(url.hash.slice(1)) : null;
@@ -137,12 +140,14 @@ for (const entry of entries) {
     history.replaceState(history.state, '', url);
     pageTitle.focus({ preventScroll: true });
     setOpenCategory(null);
+    finishTocScroll();
     window.scrollTo({ top: 0, behavior: 'instant' });
     updateTocLocation();
   });
 }
 
-for (const { button, heading } of tocEntries) {
+for (const entry of tocEntries) {
+  const { button, heading } = entry;
   button.addEventListener('click', () => {
     const url = new URL(location.href);
     if (url.hash !== `#${heading.id}`) {
@@ -151,6 +156,7 @@ for (const { button, heading } of tocEntries) {
     }
     clearTimeout(tocScrollTimer);
     tocScrollTimer = setTimeout(finishTocScroll, 150);
+    setActiveTocEntry(entry);
     heading.focus({ preventScroll: true });
     heading.scrollIntoView();
   });
