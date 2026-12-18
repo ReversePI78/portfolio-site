@@ -80,8 +80,17 @@ function selectEntry(selected) {
 
 const defaultEntry = entries.find(entry => entry.button.getAttribute('aria-pressed') === 'true');
 let activeTocEntry;
+let tocScrollTimer;
+
+function finishTocScroll() {
+  if (tocScrollTimer === undefined) return;
+  clearTimeout(tocScrollTimer);
+  tocScrollTimer = undefined;
+  updateTocLocation();
+}
 
 function updateTocLocation() {
+  if (tocScrollTimer !== undefined) return;
   const atBottom = window.scrollY > 0 &&
     Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 1;
   const activeLine = pageBar.offsetHeight + 44;
@@ -108,7 +117,15 @@ function selectEntryFromLocation() {
 
 selectEntryFromLocation();
 window.addEventListener('popstate', selectEntryFromLocation);
-window.addEventListener('scroll', updateTocLocation, { passive: true });
+window.addEventListener('scroll', () => {
+  if (tocScrollTimer === undefined) {
+    updateTocLocation();
+    return;
+  }
+  clearTimeout(tocScrollTimer);
+  tocScrollTimer = setTimeout(finishTocScroll, 150);
+}, { passive: true });
+document.addEventListener('scrollend', finishTocScroll);
 window.addEventListener('resize', updateTocLocation);
 
 for (const entry of entries) {
@@ -132,8 +149,9 @@ for (const { button, heading } of tocEntries) {
       url.hash = heading.id;
       history.pushState(history.state, '', url);
     }
+    clearTimeout(tocScrollTimer);
+    tocScrollTimer = setTimeout(finishTocScroll, 150);
     heading.focus({ preventScroll: true });
     heading.scrollIntoView();
-    updateTocLocation();
   });
 }
