@@ -266,38 +266,26 @@ iframe.portfolio-case-cover { aspect-ratio: 16 / 9; }
   font-size: clamp(30px, 4vw, 40px);
 }
 .portfolio-case-toc {
-  @include m.surface;
-  padding: t.$space-2;
-  background: var(--sidebar);
+  padding: t.$space-3;
   h2 {
+    margin: 0 0 t.$space-5;
+    color: var(--heading);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+  }
+  ul {
+    display: grid;
+    gap: t.$space-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  button { width: 100%; }
+  .portfolio-case-top {
     display: flex;
     align-items: center;
     gap: t.$space-2;
-    margin: t.$space-1 t.$space-1 t.$space-3;
-    color: var(--heading);
-    font-size: 16px;
-    font-weight: 700;
-  }
-  ul { gap: t.$space-2; }
-  button {
-    width: 100%;
-    padding: t.$space-2;
-    border: 1px solid var(--surface-border);
-    background: var(--body);
-    font-size: 14px;
-    line-height: 1.45;
-    text-align: start;
-    &[aria-current='location'] { border-color: var(--accent-purple); }
-  }
-  .portfolio-case-top {
-    justify-content: center;
-    gap: t.$space-2;
     margin-top: t.$space-3;
-    border: 1px solid var(--surface-border);
-    background: var(--body);
-    color: var(--heading);
-    font-size: 14px;
-    i { color: var(--accent-lavender); }
   }
 }
 .portfolio-case-section + .portfolio-case-section {

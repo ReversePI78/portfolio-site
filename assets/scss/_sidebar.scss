@@ -101,7 +101,6 @@
     @include m.square(18px);
   }
 
-  // 프로필과 프로젝트 링크는 기본 상태부터 브랜드 색을 표시합니다.
   $brands: (
     (github, #6e40aa, null),
     (itchio, #fa5c5c, #191a20),
@@ -111,11 +110,19 @@
 
   @each $brand, $background, $foreground in $brands {
     .profile & > .#{$brand},
-    &.portfolio-case-links > .#{$brand},
-    .#{$brand}:is(:hover, :focus-visible) {
+    &:not(.portfolio-case-links) > .#{$brand}:is(:hover, :focus-visible) {
       border-color: $background;
       background: $background;
       color: $foreground;
+    }
+    &.portfolio-case-links > .#{$brand} {
+      @if $brand == notion {
+        color: var(--heading);
+      } @else {
+        color: color-mix(in srgb, #{$background} 60%, var(--heading));
+      }
+      border-color: currentColor;
+      background: transparent;
     }
   }
 

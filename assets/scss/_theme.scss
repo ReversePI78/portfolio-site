@@ -76,7 +76,7 @@ $light: (
   }
 }
 
-:root, .header, #footer, .portfolio-case-toc {
+:root, .header, #footer {
   color-scheme: dark;
   @include palette($dark);
 }

@@ -60,7 +60,7 @@
   display: grid;
   gap: t.$space-2;
 }
-.story-tab {
+.story-tab, .portfolio-case-toc :is(button, .portfolio-case-top) {
   min-height: 48px;
   padding: t.$space-2 clamp(t.$space-2, 1.4cqi, t.$space-4);
   border: 1px solid var(--surface-border);
@@ -70,7 +70,7 @@
   color: var(--muted);
   font: 600 clamp(13px, 2.2cqi, 15px)/1.5 t.$system-font;
   text-align: start;
-  &[aria-selected='true'] {
+  &:is([aria-selected='true'], [aria-current='location']) {
     border-inline-start-color: var(--accent-orange);
     background: var(--surface);
     color: var(--accent-orange);
