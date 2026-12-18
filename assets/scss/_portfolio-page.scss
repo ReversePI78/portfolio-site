@@ -97,9 +97,9 @@
     overflow-wrap: anywhere;
     cursor: pointer;
     &[aria-pressed='true'] {
-      border-color: var(--accent-purple);
-      background: var(--switch-active);
-      color: var(--accent-lavender);
+      border-color: var(--accent-orange);
+      background: var(--surface);
+      color: var(--accent-orange);
     }
   }
 }
@@ -123,12 +123,14 @@
   i { font-size: 11px; }
   &[aria-expanded='true'] i { transform: rotate(180deg); }
 }
-.portfolio-page-back, .portfolio-page-category-toggle {
-  border-radius: t.$radius-lg;
-  &:is(:hover, :focus-visible, [aria-expanded='true']) {
-    background: var(--switch-active);
-    color: var(--accent-lavender);
-  }
+.portfolio-page-back, .portfolio-page-category-toggle { border-radius: t.$radius-lg; }
+.portfolio-page-back:is(:hover, :focus-visible) {
+  background: var(--switch-active);
+  color: var(--accent-lavender);
+}
+.portfolio-page-category-toggle:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
+  color: var(--accent-orange);
 }
 .portfolio-page-dropdown {
   display: grid;
@@ -160,7 +162,7 @@
   font: 600 15px/1.4 t.$system-font;
   text-align: start;
   &:is(:hover, :focus-visible, [aria-pressed='true']) {
-    color: var(--accent-lavender);
+    color: var(--accent-orange);
     text-decoration: underline;
     text-underline-offset: .22em;
   }

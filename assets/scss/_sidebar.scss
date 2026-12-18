@@ -102,10 +102,10 @@
   }
 
   $brands: (
-    (github, #6e40aa, null),
+    (github, #6e40aa, #fff),
     (itchio, #fa5c5c, #191a20),
     (notion, #f5f3ee, #191a20),
-    (youtube, #c90016, null),
+    (youtube, #c90016, #fff),
   );
 
   @each $brand, $background, $foreground in $brands {
@@ -123,6 +123,12 @@
       }
       border-color: currentColor;
       background: transparent;
+
+      &:is(:hover, :focus-visible) {
+        border-color: $background;
+        background: $background;
+        color: $foreground;
+      }
     }
   }
 
@@ -132,8 +138,7 @@
     }
 
     @media (hover: hover) {
-      .profile & > a,
-      &.portfolio-case-links > a {
+      .profile & > a {
         transition: scale .15s ease;
 
         &:hover { scale: 1.08; }
