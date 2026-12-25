@@ -39,33 +39,22 @@ export function composePortfolio(pdfSource, siteUrl) {
     return node;
   };
   const title = id => text(`#${id}-title`);
-  const cover = el('div', '', 'cover-content');
-  const mark = el('div', '', 'cover-mark');
-  const logo = copy(get('.steam-intro-mark img'));
-  logo.alt = 'Steam 로고';
-  mark.append(logo);
   const greeting = copy(get('.hero-greeting-lines'));
   greeting.removeAttribute('aria-hidden');
-  greeting.firstElementChild.replaceChildren(
-    el('span', '게임의 재미를', 'hero-typed'),
-    ' 코드로 구현하는',
-  );
-  const headline = el('h1');
+  const headline = el('p', '', 'about-greeting');
   headline.append(greeting);
-  const intro = el('div', '', 'cover-greeting');
-  intro.append(headline, el('p', 'Unity 게임 클라이언트 개발자', 'cover-role'));
-  const actions = el('div', '', 'cover-actions');
+  const intro = el('div', '', 'about-intro');
   const homeLink = link('홈페이지에서 보기', siteUrl);
+  homeLink.className = 'home-link';
   const homeIcon = el('i', '', 'bi bi-box-arrow-up-right');
   homeIcon.setAttribute('aria-hidden', 'true');
   homeLink.append(homeIcon);
-  actions.append(homeLink);
-  intro.append(actions);
-  cover.append(mark, intro);
+  intro.append(headline, el('p', 'Unity 게임 클라이언트 개발자', 'about-role'), homeLink);
 
   const projects = all('#portfolio-grid .project-card').map(card => {
-    const item = link('', get('.project-detail-link', card).getAttribute('href'));
-    item.className = 'project';
+    const item = el('article', '', 'project');
+    const body = copy(get('.project-body', card));
+    const detailLink = get('.project-detail-link', body);
     const media = get('.project-media', card);
     const sourceImage = get('img', media);
     if (sourceImage || media.dataset.printCover) {
@@ -74,42 +63,45 @@ export function composePortfolio(pdfSource, siteUrl) {
         image.dataset.pdfSrc = media.dataset.printCover;
         image.alt = media.dataset.coverLabel;
       }
-      item.append(image);
+      const coverLink = link('', detailLink.href);
+      coverLink.className = 'project-cover';
+      coverLink.append(image);
+      item.append(coverLink);
     }
-    const body = copy(get('.project-body', card));
-    get('.project-detail-link', body).remove();
-    const highlights = copy(get('.project-highlights', card));
-    for (const link of all('a', highlights)) link.replaceWith(...link.childNodes);
-    body.append(highlights);
-    const icon = el('i', '', 'bi bi-box-arrow-up-right');
-    icon.setAttribute('aria-hidden', 'true');
-    get('h3', body).append(icon);
-    item.append(body);
+    item.append(body, copy(get('.project-highlights', card)));
     return item;
   });
 
+  const storyPages = [];
+  for (const panel of all('#story .story-panel')) {
+    const group = { topic: panel.id, title: text('h3', panel), blocks: all('.story-entry:not([data-pdf-exclude])', panel).map(copy) };
+    if (!group.blocks.length) continue;
+    const previousGroups = storyPages.at(-1);
+    const previousTopic = previousGroups?.at(-1).topic;
+    if (group.topic === 'story-motivation' && previousTopic === 'story-weaknesses') {
+      previousGroups.push(group);
+    } else {
+      storyPages.push([group]);
+    }
+  }
+
   const flow = [
-    { label: 'Home', blocks: [cover] },
-    { label: title('about'), blocks: all('#about .about-card').map(copy) },
+    { label: title('about'), blocks: [intro, ...all('#about .about-card').map(copy)] },
     { label: title('portfolio'), blocks: projects, headingLink: copy(get('.portfolio-open')) },
-    { label: title('skills'), blocks: all('#skills .skill-group').map(copy) },
-    ...all('#story .story-panel').map(panel => ({
-      label: title('story'), subtitle: text('h3', panel),
-      blocks: all('.story-entry', panel).map(copy),
-    })),
+    { label: title('skills'), blocks: all('#skills .skill-group').map(copy), panelClass: 'skill-groups' },
+    ...storyPages.map(groups => ({ label: title('story'), groups, panelClass: 'story-panel' })),
   ];
-  flow.at(-1).credits = copy(get('#footer .credits'));
 
   // 먼저 모든 묶음을 렌더링해 사용하는 이미지와 글꼴을 로드할 수 있게 합니다.
   const staging = el('div', '', 'staging');
-  staging.append(...flow.flatMap(section => section.blocks));
+  staging.append(...flow.flatMap(section => section.blocks ?? section.groups.flatMap(group => group.blocks)));
   document.body.append(staging);
-  window.portfolioPrint = flow;
+  window.portfolioPrint = { flow, credits: copy(get('#footer .credits')) };
   return [...new Set(all('[data-pdf-src]', staging).map(image => image.dataset.pdfSrc))];
 }
 
 export async function paginatePortfolio(assets) {
-  const flow = window.portfolioPrint;
+  const { flow, credits } = window.portfolioPrint;
   await Promise.all([...document.images].map(async image => {
     image.src = assets[image.dataset.pdfSrc];
     await image.decode();
@@ -126,14 +118,7 @@ export async function paginatePortfolio(assets) {
     page.dataset.section = section.label;
     const header = document.createElement('header');
     const title = document.createElement('h2');
-    if (section.subtitle) {
-      const label = document.createElement('span');
-      label.className = 'story-label';
-      label.textContent = section.label;
-      title.append(label, ` ${section.subtitle}`);
-    } else {
-      title.textContent = section.label;
-    }
+    title.textContent = section.label;
     const headingRow = document.createElement('div');
     headingRow.className = 'heading-row';
     headingRow.append(title);
@@ -147,8 +132,13 @@ export async function paginatePortfolio(assets) {
     header.append(headingRow);
     const content = document.createElement('div');
     content.className = 'sheet-content';
+    let target = content;
+    if (section.panelClass) {
+      target = document.createElement('div');
+      target.className = section.panelClass;
+      content.append(target);
+    }
     const footer = document.createElement('footer');
-    if (section.credits) footer.append(section.credits.cloneNode(true));
     const number = document.createElement('span');
     number.className = 'page-number';
     number.textContent = String(pages.length + 1).padStart(2, '0');
@@ -156,7 +146,7 @@ export async function paginatePortfolio(assets) {
     page.append(header, content, footer);
     document.body.append(page);
     pages.push(page);
-    return content;
+    return { content, target };
   }
 
   function fits(content) {
@@ -169,48 +159,77 @@ export async function paginatePortfolio(assets) {
       });
   }
 
-  function tryPlace(content, block) {
-    content.append(block);
+  function tryPlace(content, target, block) {
+    target.append(block);
     if (fits(content)) return true;
     block.remove();
     return false;
   }
 
-  for (const section of flow) {
-    let content = newPage(section, false);
-    for (const block of section.blocks) {
-      if (tryPlace(content, block)) continue;
-      if (content.childElementCount) {
-        content = newPage(section, true);
-        if (tryPlace(content, block)) continue;
+  function placeStory(section) {
+    let { content, target } = newPage(section, false);
+    for (const group of section.groups) {
+      function addGroup() {
+        const container = document.createElement('section');
+        container.className = 'story-section';
+        const heading = document.createElement('h3');
+        heading.textContent = group.title;
+        container.append(heading);
+        target.append(container);
+        return container;
       }
-      if (section.label !== 'Story') throw new Error(`PDF 한 페이지에 배치할 수 없는 블록: ${section.label}`);
 
-      // 한 Story 항목이 빈 페이지에도 안 들어갈 때만 문단 사이에서 분리합니다.
-      const heading = block.firstElementChild;
-      const paragraphs = [...block.children].slice(1).map(node => [node]);
-      if (paragraphs.length > 1 && paragraphs.at(-1)[0].matches('ul')) paragraphs.at(-2).push(...paragraphs.pop());
-      let group;
-      for (const nodes of paragraphs) {
-        if (!group) {
-          group = block.cloneNode(false);
-          group.append(heading.cloneNode(true));
-          content.append(group);
+      let container = addGroup();
+      for (const block of group.blocks) {
+        if (tryPlace(content, container, block)) continue;
+        if (container.childElementCount > 1 || container.previousElementSibling) {
+          if (container.childElementCount === 1) container.remove();
+          ({ content, target } = newPage(section, true));
+          container = addGroup();
+          if (tryPlace(content, container, block)) continue;
         }
-        group.append(...nodes);
-        if (fits(content)) continue;
-        nodes.forEach(node => node.remove());
-        if (group.childElementCount === 1) throw new Error(`PDF 한 페이지에 배치할 수 없는 문단: ${heading.textContent}`);
-        content = newPage(section, true);
-        group = block.cloneNode(false);
-        const repeatedHeading = heading.cloneNode(true);
-        repeatedHeading.append(' (계속)');
-        group.append(repeatedHeading, ...nodes);
-        if (!tryPlace(content, group)) throw new Error(`PDF 한 페이지에 배치할 수 없는 문단: ${heading.textContent}`);
+
+        // 빈 쪽에도 들어가지 않는 항목은 소제목을 반복하고 문단 사이에서 나눕니다.
+        const heading = block.firstElementChild;
+        const paragraphs = [...block.children].slice(1).map(node => [node]);
+        if (paragraphs.length > 1 && paragraphs.at(-1)[0].matches('ul')) paragraphs.at(-2).push(...paragraphs.pop());
+        let part = block.cloneNode(false);
+        part.append(heading.cloneNode(true));
+        container.append(part);
+        for (const nodes of paragraphs) {
+          part.append(...nodes);
+          if (fits(content)) continue;
+          nodes.forEach(node => node.remove());
+          if (part.childElementCount === 1) throw new Error(`PDF 한 페이지에 배치할 수 없는 문단: ${heading.textContent}`);
+          ({ content, target } = newPage(section, true));
+          container = addGroup();
+          part = block.cloneNode(false);
+          const repeatedHeading = heading.cloneNode(true);
+          repeatedHeading.append(' (계속)');
+          part.append(repeatedHeading, ...nodes);
+          if (!tryPlace(content, container, part)) throw new Error(`PDF 한 페이지에 배치할 수 없는 문단: ${heading.textContent}`);
+        }
       }
     }
   }
+
+  for (const section of flow) {
+    if (section.groups) {
+      placeStory(section);
+      continue;
+    }
+    let { content, target } = newPage(section, false);
+    for (const block of section.blocks) {
+      if (tryPlace(content, target, block)) continue;
+      if (target.childElementCount) {
+        ({ content, target } = newPage(section, true));
+        if (tryPlace(content, target, block)) continue;
+      }
+      throw new Error(`PDF 한 페이지에 배치할 수 없는 블록: ${section.label}`);
+    }
+  }
   document.querySelector('.staging').remove();
+  pages.at(-1).querySelector('footer').prepend(credits);
   for (const page of pages) {
     const content = page.querySelector('.sheet-content');
     const bounds = content.getBoundingClientRect();
@@ -227,5 +246,6 @@ export async function paginatePortfolio(assets) {
       throw new Error(`Skills 카드 밖으로 벗어난 칩: ${chip.textContent}`);
     }
   }
-  return pages.map(page => page.querySelector('h2').textContent.trim());
+  return pages.map(page => [...page.querySelectorAll('h2, .story-section > h3')]
+    .map(heading => heading.textContent.trim()).join(' / '));
 }

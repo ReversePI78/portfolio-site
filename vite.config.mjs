@@ -4,7 +4,7 @@ import { generatePortfolioPdf } from './tools/portfolio-pdf.mjs';
 
 const publicDirectory = fileURLToPath(new URL('./public/', import.meta.url));
 const imageDirectory = normalizePath(fileURLToPath(new URL('./assets/img/', import.meta.url)));
-const pdfSources = new Set(['./index.html', './tools/portfolio-pdf.scss', './assets/scss/_tokens.scss']
+const pdfSources = new Set(['./index.html', './tools/portfolio-pdf.scss', './assets/scss/_tokens.scss', './assets/scss/_theme.scss']
   .map(path => normalizePath(fileURLToPath(new URL(path, import.meta.url)))));
 
 export default defineConfig(async ({ command, isPreview }) => {
