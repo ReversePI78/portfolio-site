@@ -64,7 +64,7 @@ export function composePortfolio(pdfSource, siteUrl) {
   cover.append(mark, intro);
 
   const projects = all('#portfolio-grid .project-card').map(card => {
-    const item = link('', card.getAttribute('href'));
+    const item = link('', get('.project-detail-link', card).getAttribute('href'));
     item.className = 'project';
     const media = get('.project-media', card);
     const sourceImage = get('img', media);
@@ -77,6 +77,8 @@ export function composePortfolio(pdfSource, siteUrl) {
       item.append(image);
     }
     const body = copy(get('.project-body', card));
+    get('.project-detail-link', body).remove();
+    body.append(copy(get('.project-highlights', card)));
     const icon = el('i', '', 'bi bi-box-arrow-up-right');
     icon.setAttribute('aria-hidden', 'true');
     get('h3', body).append(icon);
