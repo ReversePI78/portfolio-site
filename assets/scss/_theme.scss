@@ -77,7 +77,7 @@ $light: (
   }
 }
 
-:root, #footer {
+:root {
   color-scheme: dark;
   @include palette($dark);
 }
