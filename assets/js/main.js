@@ -185,6 +185,26 @@ document.querySelectorAll('.story-copy[data-tabs]').forEach(group => {
   selectTab(0);
 });
 
+const storyPopupLayout = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+for (const link of document.querySelectorAll('#story a.story-reference[href^="https://"]')) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || !storyPopupLayout.matches) return;
+
+    const width = Math.min(960, screen.availWidth - 48);
+    const height = Math.min(760, screen.availHeight - 48);
+    const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
+    const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
+    const popup = window.open('about:blank', '_blank', `popup,width=${width},height=${height},left=${left},top=${top}`);
+    if (!popup || popup.closed) return;
+
+    // 원본 사이트로 이동하기 전에 부모 창 접근을 끊습니다.
+    popup.opener = null;
+    popup.location.replace(link.href);
+    event.preventDefault();
+  });
+}
+
 const portfolioFilters = document.querySelector('.portfolio-filters');
 const portfolioButtons = portfolioFilters.querySelectorAll('[data-portfolio-filter]');
 const portfolioCards = [...document.querySelectorAll('#portfolio-grid > [data-portfolio-category]')];
