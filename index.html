@@ -72,11 +72,10 @@
           <li><a href="#about" lang="en"><i class="bi bi-person-badge" aria-hidden="true"></i>About</a></li>
           <li><a href="#portfolio" lang="en"><i class="bi bi-grid" aria-hidden="true"></i>Portfolio</a></li>
           <li><a href="#skills" lang="en"><i class="bi bi-code-slash" aria-hidden="true"></i>Skills</a></li>
+          <li><a href="#ai-use-cases" lang="en"><i class="bi bi-robot" aria-hidden="true"></i>AI Use Cases</a></li>
           <li><a href="#story" lang="en"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Story</a></li>
-          <li><a href="#contact" lang="en"><i class="bi bi-envelope" aria-hidden="true"></i>Contacts</a></li>
         </ul>
       </nav>
-      <a class="pdf-download sidebar-download" href="./downloads/portfolio.pdf" download="심지태_게임클라이언트_포트폴리오.pdf"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF 다운로드</a>
     </div>
   </header>
 
@@ -219,46 +218,49 @@
     <section id="skills" aria-labelledby="skills-title" tabindex="-1" lang="en">
       <div class="container">
         <h2 class="section-title" id="skills-title">Skills</h2>
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-          <div class="col" data-reveal="up">
-            <div class="skill-group">
-              <h3>Game Engines</h3>
-              <ul class="skill-list">
-                <li><i class="bi bi-unity" aria-hidden="true"></i>Unity</li>
-              </ul>
-            </div>
+        <div class="skill-groups">
+          <div class="skill-group" data-reveal="up">
+            <h3>Game Engines</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-unity" aria-hidden="true"></i>Unity</li>
+            </ul>
           </div>
-          <div class="col" data-reveal="up">
-            <div class="skill-group">
-              <h3>Languages</h3>
-              <ul class="skill-list flex-column align-items-start">
-                <li><i class="bi bi-filetype-cs" aria-hidden="true"></i>C#</li>
-                <li><i class="bi bi-filetype-py" aria-hidden="true"></i>Python</li>
-                <li><i class="bi bi-cup-hot" aria-hidden="true"></i>JAVA</li>
-              </ul>
-            </div>
+          <div class="skill-group" data-reveal="up">
+            <h3>Languages</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-filetype-cs" aria-hidden="true"></i>C#</li>
+              <li><i class="bi bi-filetype-py" aria-hidden="true"></i>Python</li>
+              <li><i class="bi bi-cup-hot" aria-hidden="true"></i>JAVA</li>
+            </ul>
           </div>
-          <div class="col" data-reveal="up">
-            <div class="skill-group">
-              <h3>Network</h3>
-              <ul class="skill-list">
-                <li><i class="bi bi-diagram-3" aria-hidden="true"></i>Photon Pun2</li>
-              </ul>
-            </div>
+          <div class="skill-group" data-reveal="up">
+            <h3>Network</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-diagram-3" aria-hidden="true"></i>Photon Pun2</li>
+            </ul>
           </div>
-          <div class="col" data-reveal="up">
-            <div class="skill-group">
-              <h3>Tools</h3>
-              <ul class="skill-list">
-                <li><i class="bi bi-git" aria-hidden="true"></i>Git</li>
-                <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i>CI/CD(Jenkins)</li>
-                <li><i class="bi bi-robot" aria-hidden="true"></i>Codex(Claude)</li>
-                <li><i class="bi bi-grid" aria-hidden="true"></i>Aesprite</li>
-                <li><i class="bi bi-code-slash" aria-hidden="true"></i>VSCode</li>
-                <li><i class="bi bi-code-slash" aria-hidden="true"></i>Visual Studio</li>
-              </ul>
-            </div>
+          <div class="skill-group" data-reveal="up">
+            <h3>Tools</h3>
+            <ul class="skill-list">
+              <li><i class="bi bi-git" aria-hidden="true"></i>Git</li>
+              <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i>CI/CD(Jenkins)</li>
+              <li><i class="bi bi-robot" aria-hidden="true"></i>Codex(Claude)</li>
+              <li><i class="bi bi-grid" aria-hidden="true"></i>Aesprite</li>
+              <li><i class="bi bi-code-slash" aria-hidden="true"></i>VSCode</li>
+              <li><i class="bi bi-code-slash" aria-hidden="true"></i>Visual Studio</li>
+            </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-use-cases" aria-labelledby="ai-use-cases-title" tabindex="-1">
+      <div class="container">
+        <h2 class="section-title" id="ai-use-cases-title" lang="en">AI Use Cases</h2>
+        <div class="story-copy" data-tabs="AI Use Cases 분류" data-reveal="up">
+          <div class="story-panel" id="ai-case-1" data-tab-label="사례 1"></div>
+          <div class="story-panel" id="ai-case-2" data-tab-label="사례 2" hidden></div>
+          <div class="story-panel" id="ai-case-3" data-tab-label="사례 3" hidden></div>
         </div>
       </div>
     </section>
@@ -266,7 +268,7 @@
     <section id="story" aria-labelledby="story-title" tabindex="-1">
       <div class="container">
         <h2 class="section-title" id="story-title" lang="en">Story</h2>
-        <div class="story-copy" data-reveal="up">
+        <div class="story-copy" data-tabs="Story 분류" data-reveal="up">
           <div class="story-panel" id="story-activities">
             <h3>자기소개</h3>
             <div class="story-entry">
@@ -342,43 +344,6 @@
               <h4>안정적인 기능 구현과 개발 생산성 향상에 기여하겠습니다</h4>
               <p>개인 프로젝트의 개발과 출시를 통해 개발 범위와 일정을 관리하는 역량을 쌓았으며, 팀 프로젝트를 통해 협업과 유지보수성을 고려한 코드 설계 경험을 갖추었습니다. 또한 AI 하네스를 직접 구성하고 활용하며 개발 과정의 효율을 높이기 위한 방법을 꾸준히 모색해 왔습니다.</p>
               <p>이러한 경험과 역량을 바탕으로 [회사명과 부서]의 코드 구조와 개발 파이프라인을 빠르게 파악하겠습니다. 팀의 개발 기준과 프로젝트의 설계 의도에 맞춰 기능을 구현하고, 확장성과 유지보수성을 고려한 코드 설계 및 검증을 통해 게임의 완성도와 팀의 개발 생산성 향상에 기여하겠습니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section-alt" aria-labelledby="contact-title" tabindex="-1">
-      <div class="container">
-        <h2 class="section-title" id="contact-title" lang="en">Contacts</h2>
-        <div class="row row-cols-1 row-cols-md-3 g-4" data-reveal="up">
-          <div class="col">
-            <div class="contact-panel">
-              <div class="contact-heading"><i class="bi bi-telephone" aria-hidden="true"></i><h3>전화번호</h3></div>
-              <span class="contact-phone">010-3377-0026</span>
-            </div>
-          </div>
-          <div class="col">
-            <div class="contact-panel">
-              <div class="contact-heading"><i class="bi bi-envelope" aria-hidden="true"></i><h3>이메일</h3></div>
-              <a href="mailto:ReversePI78@gmail.com">ReversePI78@gmail.com</a>
-            </div>
-          </div>
-          <div class="col">
-            <div class="contact-panel">
-              <div class="contact-heading"><i class="bi bi-link-45deg" aria-hidden="true"></i><h3>소셜 링크</h3></div>
-              <ul class="contact-social list-unstyled">
-                <li><a href="https://github.com/ReversePI78" lang="en"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a></li>
-                <li><a href="https://itch.io/profile/reversepi" lang="en">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                    <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M2 8l3-4h14l3 4v1a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0V8Z"/>
-                    <path d="M9 13h6c2 0 3 4 1 4h-1l-1-1h-4l-1 1H8c-2 0-1-4 1-4Z" fill="currentColor" stroke="none"/>
-                  </svg>
-                  <span>itch.io</span>
-                </a></li>
-                <li><a href="https://store.steampowered.com/search/?developer=ReversePI" lang="en"><i class="bi bi-steam" aria-hidden="true"></i><span>Steam</span></a></li>
-                <li><a href="https://www.youtube.com/@ReversePI" lang="en"><i class="bi bi-youtube" aria-hidden="true"></i><span>YouTube</span></a></li>
-              </ul>
             </div>
           </div>
         </div>

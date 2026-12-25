@@ -131,58 +131,59 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '0px 0px -24px 0px' });
 document.querySelectorAll('#main > section:not(#hero) [data-reveal]').forEach(element => revealObserver.observe(element));
 
-const story = document.querySelector('.story-copy');
-const storyPanels = [...story.querySelectorAll('.story-panel')];
-const storyTablist = document.createElement('div');
-storyTablist.className = 'story-tabs';
-storyTablist.setAttribute('role', 'tablist');
-storyTablist.setAttribute('aria-label', 'Story 분류');
-storyTablist.setAttribute('aria-orientation', 'vertical');
+document.querySelectorAll('.story-copy[data-tabs]').forEach(group => {
+  const panels = [...group.querySelectorAll(':scope > .story-panel')];
+  const tablist = document.createElement('div');
+  tablist.className = 'story-tabs';
+  tablist.setAttribute('role', 'tablist');
+  tablist.setAttribute('aria-label', group.dataset.tabs);
+  tablist.setAttribute('aria-orientation', 'vertical');
 
-const storyTabs = storyPanels.map(panel => {
-  const heading = panel.querySelector('h3');
-  const tab = document.createElement('button');
-  tab.type = 'button';
-  tab.id = `${panel.id}-tab`;
-  tab.className = 'story-tab';
-  tab.textContent = heading.textContent;
-  tab.setAttribute('role', 'tab');
-  tab.setAttribute('aria-controls', panel.id);
-  panel.setAttribute('role', 'tabpanel');
-  panel.setAttribute('aria-labelledby', tab.id);
-  panel.tabIndex = 0;
-  heading.hidden = true;
-  storyTablist.append(tab);
-  return tab;
-});
-
-function selectStoryTab(index) {
-  storyTabs.forEach((tab, i) => {
-    const selected = i === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    storyPanels[i].hidden = !selected;
+  const tabs = panels.map(panel => {
+    const heading = panel.querySelector(':scope > h3');
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = `${panel.id}-tab`;
+    tab.className = 'story-tab';
+    tab.textContent = panel.dataset.tabLabel ?? heading.textContent;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    if (heading && !panel.dataset.tabLabel) heading.hidden = true;
+    tablist.append(tab);
+    return tab;
   });
-}
 
-storyTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectStoryTab(index));
-  tab.addEventListener('keydown', event => {
-    let next;
-    switch (event.key) {
-      case 'ArrowDown': next = (index + 1) % storyTabs.length; break;
-      case 'ArrowUp': next = (index + storyTabs.length - 1) % storyTabs.length; break;
-      case 'Home': next = 0; break;
-      case 'End': next = storyTabs.length - 1; break;
-      default: return;
-    }
-    event.preventDefault();
-    selectStoryTab(next);
-    storyTabs[next].focus();
+  function selectTab(index) {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(index));
+    tab.addEventListener('keydown', event => {
+      let next;
+      switch (event.key) {
+        case 'ArrowDown': next = (index + 1) % tabs.length; break;
+        case 'ArrowUp': next = (index + tabs.length - 1) % tabs.length; break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      selectTab(next);
+      tabs[next].focus();
+    });
   });
+  group.prepend(tablist);
+  selectTab(0);
 });
-story.prepend(storyTablist);
-selectStoryTab(0);
 
 const portfolioFilters = document.querySelector('.portfolio-filters');
 const portfolioButtons = portfolioFilters.querySelectorAll('[data-portfolio-filter]');

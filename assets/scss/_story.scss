@@ -2,8 +2,11 @@
 @use 'mixins' as m;
 
 /* Skills: 분류별 카드와 기술 칩 */
+.skill-groups {
+  display: grid;
+  gap: t.$space-4;
+}
 .skill-group {
-  height: 100%;
   padding: t.$space-5;
   @include m.surface;
 }
@@ -141,6 +144,9 @@
     margin-top: 0;
     padding: clamp(t.$space-3, 4cqi, t.$space-6);
   }
+}
+#ai-use-cases .story-panel {
+  min-block-size: 10rem;
 }
 @include m.motion {
   .story-panel[role='tabpanel']:not([hidden]) {

@@ -84,17 +84,6 @@ export function composePortfolio(pdfSource, siteUrl) {
     return item;
   });
 
-  const contacts = all('#contact .contact-panel').map(copy);
-  const social = contacts.map(panel => get('.contact-social', panel)).find(Boolean);
-  const notion = get('#sidebar-content .social-links .notion');
-  if (social && notion && !all('a', social).some(item => item.href === new URL(notion.getAttribute('href'), siteUrl).href)) {
-    const item = el('li');
-    const notionLink = copy(notion);
-    notionLink.append(el('span', 'Notion'));
-    item.append(notionLink);
-    social.append(item);
-  }
-
   const flow = [
     { label: 'Home', blocks: [cover] },
     { label: title('about'), blocks: all('#about .about-card').map(copy) },
@@ -104,8 +93,8 @@ export function composePortfolio(pdfSource, siteUrl) {
       label: title('story'), subtitle: text('h3', panel),
       blocks: all('.story-entry', panel).map(copy),
     })),
-    { label: title('contact'), blocks: contacts, credits: copy(get('#footer .credits')) },
   ];
+  flow.at(-1).credits = copy(get('#footer .credits'));
 
   // 먼저 모든 묶음을 렌더링해 사용하는 이미지와 글꼴을 로드할 수 있게 합니다.
   const staging = el('div', '', 'staging');
