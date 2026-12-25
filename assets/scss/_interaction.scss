@@ -18,9 +18,12 @@
   .project-detail-link:hover,
   .portfolio-case-toc :is(button, .portfolio-case-top):hover {
     border-color: color-mix(in srgb, var(--accent-orange) 45%, var(--surface-border));
-    border-inline-start-color: var(--accent-orange);
     background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
     color: var(--accent-orange);
+  }
+  .story-tab:hover,
+  .portfolio-case-toc :is(button, .portfolio-case-top):hover {
+    border-inline-start-color: var(--accent-orange);
   }
 
   #navmenu a:not([aria-current='location']):hover {

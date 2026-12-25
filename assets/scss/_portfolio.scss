@@ -134,7 +134,6 @@
   margin-top: auto;
   padding: t.$space-2 t.$space-3;
   @include m.surface(t.$radius-md);
-  border-inline-start: 3px solid var(--accent-orange);
   color: var(--accent-orange);
   font-size: 14px;
   font-weight: 700;
