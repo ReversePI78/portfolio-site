@@ -34,6 +34,7 @@ $dark: map.merge(t.$theme, (
 ));
 
 $light: (
+  'sidebar': #fff,
   'body': #f6f7fc,
   'section-alt': #eff1f9,
   'text': #17181c,
@@ -76,7 +77,7 @@ $light: (
   }
 }
 
-:root, .header, #footer {
+:root, #footer {
   color-scheme: dark;
   @include palette($dark);
 }

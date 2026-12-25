@@ -115,21 +115,6 @@
   border-top: 1px solid var(--hero-actions-border);
   background: var(--hero-actions);
 }
-.pdf-download {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: t.$space-2;
-  min-height: 48px;
-  max-width: 100%;
-  padding: t.$space-2 t.$space-4;
-  border: 1px solid var(--pdf-accent);
-  border-radius: t.$radius-md;
-  background: var(--pdf-background);
-  color: var(--pdf-accent);
-  font: 700 1rem/1.35 t.$system-font;
-  text-align: center;
-}
 .hero-cta {
   display: inline-flex;
   align-items: center;

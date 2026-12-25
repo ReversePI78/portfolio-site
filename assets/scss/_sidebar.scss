@@ -32,6 +32,22 @@
 #sidebar-content .nav-menu {
   padding-top: t.$space-1;
 }
+.pdf-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: t.$space-2;
+  min-height: 48px;
+  max-width: 100%;
+  margin-top: auto;
+  padding: t.$space-2 t.$space-4;
+  border: 1px solid var(--pdf-accent);
+  border-radius: t.$radius-md;
+  background: var(--pdf-background);
+  color: var(--pdf-accent);
+  font: 700 1rem/1.35 t.$system-font;
+  text-align: center;
+}
 .profile {
   padding: 0 t.$space-2 t.$space-5;
   border-bottom: 1px solid var(--divider);
@@ -43,7 +59,7 @@
   margin: 0 auto t.$space-4;
   border: 2px solid var(--surface-border);
   border-radius: 50%;
-  background: #262a33;
+  background: var(--media-placeholder);
   object-fit: contain;
   object-position: center;
 }
