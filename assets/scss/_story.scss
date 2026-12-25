@@ -5,6 +5,9 @@
 .skill-groups {
   display: grid;
   gap: t.$space-6;
+  padding: clamp(t.$space-4, 3vw, t.$space-6);
+  border: 1px solid var(--surface-border);
+  border-radius: t.$radius-lg;
 }
 .skill-group h3 {
   margin: 0 0 t.$space-3;
