@@ -78,7 +78,9 @@ export function composePortfolio(pdfSource, siteUrl) {
     }
     const body = copy(get('.project-body', card));
     get('.project-detail-link', body).remove();
-    body.append(copy(get('.project-highlights', card)));
+    const highlights = copy(get('.project-highlights', card));
+    for (const link of all('a', highlights)) link.replaceWith(...link.childNodes);
+    body.append(highlights);
     const icon = el('i', '', 'bi bi-box-arrow-up-right');
     icon.setAttribute('aria-hidden', 'true');
     get('h3', body).append(icon);

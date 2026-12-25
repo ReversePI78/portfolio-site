@@ -27,7 +27,7 @@
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/scss/main.scss" rel="stylesheet">
   <script src="assets/js/main.js" defer></script>
-  <script type="module" src="./assets/js/project-covers.js"></script>
+  <script type="module" src="./assets/js/project-preview.js"></script>
   <!-- iPortfolio · BootstrapMade.com
        https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
        License: https://bootstrapmade.com/license/ -->
@@ -152,8 +152,8 @@
         </div>
         <div id="portfolio-grid" data-reveal="up">
           <article class="project-card" data-portfolio-category="projects" aria-labelledby="project-pomunculus-title">
-            <div class="project-media">
-              <img src="assets/img/portfolio/pomunculus.jpg" alt="물약병 머리의 캐릭터가 판타지 풍경을 달리는 게임 표지" width="1920" height="1080" loading="lazy" decoding="async">
+            <div class="project-media" data-print-cover="assets/img/portfolio/pomunculus.jpg" data-cover-label="Pomunculus 게임 트레일러 대표 이미지">
+              <iframe src="https://www.youtube-nocookie.com/embed/rT9nOordQcU?playsinline=1" title="Pomunculus 게임 트레일러" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
             </div>
             <div class="project-body">
               <p class="project-tech" lang="en">Unity · C#</p>
@@ -163,17 +163,17 @@
               <a class="project-detail-link" href="./portfolio.html?item=pomunculus" target="_blank" rel="noopener" aria-describedby="project-link-description"><span><span lang="en">Pomunculus</span> 상세 보기</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
             </div>
             <ul class="project-highlights" role="list" aria-label="핵심 기술 및 구현 기능">
-              <li><span lang="en">CullingGroup</span></li>
-              <li>카메라 절두체 · AABB</li>
-              <li>전략 패턴</li>
-              <li lang="en">Addressables</li>
-              <li lang="en">UniTask</li>
-              <li><span lang="en">Feel</span> 기반 연출</li>
+              <li><a href="./portfolio.html?item=pomunculus#pomunculus-culling"><span lang="en">CullingGroup</span></a></li>
+              <li><a href="./portfolio.html?item=pomunculus#pomunculus-occlusion">카메라 절두체 · AABB</a></li>
+              <li><a href="./portfolio.html?item=pomunculus#pomunculus-status">전략 패턴</a></li>
+              <li><a href="./portfolio.html?item=pomunculus#pomunculus-seasons"><span lang="en">Addressables</span></a></li>
+              <li><a href="./portfolio.html?item=pomunculus#pomunculus-seasons"><span lang="en">UniTask</span></a></li>
+              <li><a href="./portfolio.html?item=pomunculus#pomunculus-feel"><span lang="en">Feel</span> 기반 연출</a></li>
             </ul>
           </article>
           <article class="project-card" data-portfolio-category="projects" aria-labelledby="project-infect-title">
-            <div class="project-media" data-pdf="assets/docs/infect-stellar.pdf" data-print-cover="assets/img/portfolio/infect-stellar/cover.png" data-cover-label="Infect Stellar 대표 이미지">
-              <i class="bi bi-image" aria-hidden="true"></i><span>Infect Stellar</span>
+            <div class="project-media" data-print-cover="assets/img/portfolio/infect-stellar/cover.png" data-cover-label="Infect Stellar 게임 트레일러 대표 이미지">
+              <iframe src="https://www.youtube-nocookie.com/embed/Pape22NTAmo?playsinline=1" title="Infect Stellar 게임 트레일러" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
             </div>
             <div class="project-body">
               <p class="project-tech" lang="en">Unity · C#</p>
@@ -183,16 +183,16 @@
               <a class="project-detail-link" href="./portfolio.html?item=infect-stellar" target="_blank" rel="noopener" aria-describedby="project-link-description"><span><span lang="en">Infect Stellar</span> 상세 보기</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
             </div>
             <ul class="project-highlights" role="list" aria-label="핵심 기술 및 구현 기능">
-              <li lang="en">Photon PUN2</li>
-              <li>스냅샷</li>
-              <li>비트 패킹</li>
-              <li>바이너리 패킹</li>
-              <li>보간·외삽 기반 플레이어 네트워크 동기화</li>
+              <li><a href="./portfolio.html?item=infect-stellar#infect-stellar-snapshots"><span lang="en">Photon PUN2</span></a></li>
+              <li><a href="./portfolio.html?item=infect-stellar#infect-stellar-snapshots">스냅샷</a></li>
+              <li><a href="./portfolio.html?item=infect-stellar#infect-stellar-packing">비트 패킹</a></li>
+              <li><a href="./portfolio.html?item=infect-stellar#infect-stellar-packing">바이너리 패킹</a></li>
+              <li><a href="./portfolio.html?item=infect-stellar#infect-stellar-snapshots">보간·외삽 기반 플레이어 네트워크 동기화</a></li>
             </ul>
           </article>
           <article class="project-card" data-portfolio-category="projects" aria-labelledby="project-tunic-title">
-            <div class="project-media" data-pdf="assets/docs/tunic.pdf" data-print-cover="assets/img/portfolio/tunic/cover.png" data-cover-label="Tunic 모작 게임 시작 화면">
-              <i class="bi bi-image" aria-hidden="true"></i><span>Tunic 모작</span>
+            <div class="project-media" data-print-cover="assets/img/portfolio/tunic/cover.png" data-cover-label="Tunic 모작 기술 영상 대표 이미지">
+              <iframe src="https://www.youtube-nocookie.com/embed/C8dkR1fG-J4?playsinline=1" title="Tunic 모작 기술 영상" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
             </div>
             <div class="project-body">
               <p class="project-tech" lang="en">Unity · C#</p>
@@ -202,13 +202,28 @@
               <a class="project-detail-link" href="./portfolio.html?item=tunic" target="_blank" rel="noopener" aria-describedby="project-link-description"><span><span lang="en">Tunic</span> 모작 상세 보기</span><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
             </div>
             <ul class="project-highlights" role="list" aria-label="핵심 기술 및 구현 기능">
-              <li><span lang="en">HFSM</span></li>
-              <li><span lang="en">Behavior Graph</span></li>
-              <li><span lang="en">MVP</span> 패턴</li>
+              <li><a href="./portfolio.html?item=tunic#tunic-player-hfsm"><span lang="en">HFSM</span></a></li>
+              <li><a href="./portfolio.html?item=tunic#tunic-boss-graph"><span lang="en">Behavior Graph</span></a></li>
+              <li><a href="./portfolio.html?item=tunic#tunic-combat-mvp"><span lang="en">MVP</span> 패턴</a></li>
             </ul>
           </article>
         </div>
         <span id="project-link-description" hidden>포트폴리오 전용 페이지를 새 탭에서 엽니다.</span>
+        <dialog class="project-preview" id="project-preview" aria-labelledby="project-preview-title">
+          <div class="project-preview-panel">
+            <div class="project-preview-header">
+              <h3 id="project-preview-title"></h3>
+              <form method="dialog">
+                <button class="project-preview-close" type="submit" autofocus><i class="bi bi-x-lg" aria-hidden="true"></i> 닫기</button>
+              </form>
+            </div>
+            <div class="project-preview-content portfolio-case-study" tabindex="0" aria-label="기술 상세 내용">
+              <p class="project-preview-status" role="status" hidden></p>
+              <a class="project-preview-source" hidden>포트폴리오에서 해당 파트 열기</a>
+              <div class="project-preview-section"></div>
+            </div>
+          </div>
+        </dialog>
       </div>
     </section>
 

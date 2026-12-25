@@ -76,21 +76,16 @@
 }
 .project-media {
   position: relative;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 6px;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
   overflow: hidden;
   border-bottom: 1px solid var(--surface-border);
   background: var(--media-placeholder);
-  color: var(--muted);
-  text-align: center;
-  i {
-    font-size: 28px;
-  }
-  :is(img, canvas) {
+
+  iframe {
     @include m.cover-media;
+    border: 0;
+    &:focus-visible { outline-offset: -3px; }
   }
 }
 .project-body {
@@ -166,8 +161,9 @@
   border-top: 1px solid var(--surface-border);
   list-style: none;
 
-  li {
-    max-width: 100%;
+  li { min-width: 0; max-width: 100%; }
+  a {
+    display: block;
     padding: t.$space-1 t.$space-2;
     border: 1px solid var(--surface-border);
     border-radius: t.$radius-sm;
@@ -177,5 +173,66 @@
     font-weight: 600;
     line-height: 1.4;
     overflow-wrap: anywhere;
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--accent-lavender);
+        color: var(--accent-lavender);
+      }
+    }
   }
 }
+
+html:has(.project-preview[open]) { overflow: hidden; }
+.project-preview {
+  width: min(50rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: 85dvh;
+  padding: 0;
+  overflow: hidden;
+  @include m.surface;
+  color: var(--text);
+
+  &::backdrop { background: #0b101cb8; }
+}
+.project-preview-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(85dvh - 2px);
+}
+.project-preview-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-3;
+  padding: t.$space-3 clamp(t.$space-4, 3vw, t.$space-5);
+  border-bottom: 1px solid var(--surface-border);
+
+  h3 {
+    margin: 0;
+    color: var(--accent-orange);
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: 700;
+  }
+}
+.project-preview-close {
+  min-height: 44px;
+  padding-inline: t.$space-3;
+  @include m.surface(t.$radius-md);
+  color: var(--heading);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.project-preview-content.portfolio-case-study {
+  --case-figure-width: 100%;
+  display: block;
+  min-height: 0;
+  padding: clamp(t.$space-4, 3vw, t.$space-5);
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &:focus-visible { outline-offset: -3px; }
+}
+.project-preview-status { color: var(--muted); }
+.project-preview-source { color: var(--accent-blue); text-decoration: underline; }

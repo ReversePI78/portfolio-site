@@ -40,7 +40,7 @@ sidebarLinks.forEach(link => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !header.inert) {
+  if (event.key === 'Escape' && !header.inert && !document.querySelector('dialog[open]')) {
     setMenuOpen(false);
     menuButton.focus();
   }

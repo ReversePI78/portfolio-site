@@ -44,21 +44,25 @@ function highlight(code) {
   code.replaceChildren(fragment);
 }
 
-for (const pre of document.querySelectorAll('.portfolio-case-disclosure > pre[aria-label="C# 코드"]')) {
-  const code = pre.querySelector('code');
-  if (!code) continue;
-  highlight(code);
-  const editor = document.createElement('div');
-  editor.className = 'portfolio-code-editor';
-  const header = document.createElement('div');
-  header.className = 'portfolio-code-header';
-  header.setAttribute('aria-hidden', 'true');
-  const tab = document.createElement('span');
-  tab.className = 'portfolio-code-tab';
-  const icon = document.createElement('i');
-  icon.className = 'bi bi-filetype-cs';
-  tab.append(icon, 'C#');
-  header.append(tab);
-  pre.before(editor);
-  editor.append(header, pre);
+export function enhancePortfolioCode(root) {
+  for (const pre of root.querySelectorAll('.portfolio-case-disclosure > pre[aria-label="C# 코드"]')) {
+    const code = pre.querySelector('code');
+    if (!code) continue;
+    highlight(code);
+    const editor = document.createElement('div');
+    editor.className = 'portfolio-code-editor';
+    const header = document.createElement('div');
+    header.className = 'portfolio-code-header';
+    header.setAttribute('aria-hidden', 'true');
+    const tab = document.createElement('span');
+    tab.className = 'portfolio-code-tab';
+    const icon = document.createElement('i');
+    icon.className = 'bi bi-filetype-cs';
+    tab.append(icon, 'C#');
+    header.append(tab);
+    pre.before(editor);
+    editor.append(header, pre);
+  }
 }
+
+enhancePortfolioCode(document);
