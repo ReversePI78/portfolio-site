@@ -1,19 +1,15 @@
 @use 'tokens' as t;
 @use 'mixins' as m;
 
-/* Skills: 분류별 카드와 기술 칩 */
+/* Skills: 분류 제목과 기술 칩 */
 .skill-groups {
   display: grid;
-  gap: t.$space-4;
-}
-.skill-group {
-  padding: t.$space-5;
-  @include m.surface;
+  gap: t.$space-6;
 }
 .skill-group h3 {
-  margin: 0 0 t.$space-4;
+  margin: 0 0 t.$space-3;
   color: var(--teal);
-  @include m.mono-label(14px);
+  @include m.mono-label(22px);
   text-transform: uppercase;
 }
 .skill-list {
