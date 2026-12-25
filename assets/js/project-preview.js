@@ -6,7 +6,7 @@ const content = dialog.querySelector('.project-preview-content');
 const sectionHost = dialog.querySelector('.project-preview-section');
 const status = dialog.querySelector('.project-preview-status');
 const sourceLink = dialog.querySelector('.project-preview-source');
-const links = document.querySelectorAll('#portfolio-grid .project-highlights a, #story .story-reference');
+const links = document.querySelectorAll('#portfolio-grid .project-highlights a');
 let portfolioDocument;
 let revision = 0;
 
@@ -26,27 +26,17 @@ function loadPortfolio(url) {
 async function showPreview(link) {
   const current = ++revision;
   const url = new URL(link.href);
-  const storyEntry = link.closest('.story-entry');
-  title.textContent = link.textContent.trim();
-  sourceLink.href = url.href;
-  sourceLink.target = storyEntry ? '_blank' : '_self';
-  sourceLink.textContent = storyEntry ? '원문 열기 (새 탭)' : '포트폴리오에서 해당 파트 열기';
-  sourceLink.hidden = !storyEntry;
-  sectionHost.replaceChildren();
-  status.hidden = Boolean(storyEntry);
-  status.textContent = storyEntry ? '' : '기술 상세 내용을 불러오는 중입니다.';
-
-  if (storyEntry) {
-    for (const node of storyEntry.querySelectorAll(':scope > h4, :scope > p')) {
-      sectionHost.append(node.cloneNode(true));
-    }
-  }
-  dialog.showModal();
-  content.scrollTop = 0;
-  if (storyEntry) return;
-
   const project = url.searchParams.get('item');
   const anchor = url.hash.slice(1);
+  title.textContent = link.textContent.trim();
+  sourceLink.href = url.href;
+  sourceLink.hidden = true;
+  sectionHost.replaceChildren();
+  status.hidden = false;
+  status.textContent = '기술 상세 내용을 불러오는 중입니다.';
+  dialog.showModal();
+  content.scrollTop = 0;
+
   try {
     url.search = url.hash = '';
     const portfolio = await loadPortfolio(url);
