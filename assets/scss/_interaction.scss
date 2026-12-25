@@ -15,6 +15,7 @@
   }
 
   .story-tab:hover,
+  .project-detail-link:hover,
   .portfolio-case-toc :is(button, .portfolio-case-top):hover {
     border-color: color-mix(in srgb, var(--accent-orange) 45%, var(--surface-border));
     border-inline-start-color: var(--accent-orange);

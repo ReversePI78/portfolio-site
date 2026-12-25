@@ -134,7 +134,8 @@
   margin-top: auto;
   padding: t.$space-2 t.$space-3;
   @include m.surface(t.$radius-md);
-  color: var(--accent-lavender);
+  border-inline-start: 3px solid var(--accent-orange);
+  color: var(--accent-orange);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.45;
@@ -142,15 +143,7 @@
   i { flex: none; }
 
   &:focus-visible {
-    border-color: var(--accent-purple);
-    background: var(--switch-active);
-  }
-  @media (hover: hover) {
-    &:hover {
-      border-color: var(--accent-purple);
-      background: var(--switch-active);
-      color: var(--accent-lavender);
-    }
+    outline-color: var(--accent-orange);
   }
   @include m.motion {
     transition: background-color .16s ease, border-color .16s ease;
