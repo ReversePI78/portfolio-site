@@ -134,6 +134,7 @@
   margin-top: auto;
   padding: t.$space-2 t.$space-3;
   @include m.surface(t.$radius-md);
+  border-color: var(--accent-orange);
   color: var(--accent-orange);
   font-size: 14px;
   font-weight: 700;
@@ -144,8 +145,14 @@
   &:focus-visible {
     outline-color: var(--accent-orange);
   }
+  @media (hover: hover) {
+    &:hover {
+      background: color-mix(in srgb, var(--accent-orange) 9%, var(--surface));
+      color: var(--accent-orange);
+    }
+  }
   @include m.motion {
-    transition: background-color .16s ease, border-color .16s ease;
+    transition: background-color .16s ease;
   }
 }
 .project-highlights {
